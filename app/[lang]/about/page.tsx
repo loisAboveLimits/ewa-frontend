@@ -167,7 +167,9 @@ export default async function About() {
 
         <div className="spacer-40"></div>
 
-        <DrupalDirectors />
+        <div className="container mx-auto px-4">
+          <DrupalDirectors />
+        </div>
 
         <div className="spacer-40"></div>
       </section>
@@ -181,7 +183,9 @@ export default async function About() {
 
         <div className="spacer-40"></div>
 
-        <DrupalManagement />
+        <div className="container mx-auto px-4">
+          <DrupalManagement />
+        </div>
 
         <div className="spacer-80"></div>
       </section>

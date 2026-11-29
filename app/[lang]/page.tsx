@@ -61,7 +61,6 @@ export default async function Home() {
 
       {/*<!--programs: a tab per program type (Drupal taxonomy "programs") + its programs as cards (lib/homePrograms.ts)-->*/}
       <section id="programs">
-        <div className="spacer-40"></div>
         <div className="container mx-auto px-4">
           <SectionTitle>{getHomePrograms(locale).heading}</SectionTitle>
           <div className="spacer-40"></div>
@@ -76,11 +75,10 @@ export default async function Home() {
           <SectionTitle>{t.pages.media.title}</SectionTitle>
         </div>
 
-        <div className="spacer-40"></div>
-
-        <DrupalStories category="all" />
-
-         <div className="spacer-80"></div>
+       
+        <div className="container mx-auto px-4">
+          <DrupalStories category="all" />
+        </div>
       </section>
 
       {/*<!--testimonies-->*/}
@@ -90,8 +88,6 @@ export default async function Home() {
         <div className="container mx-auto px-4">
           <SectionTitle>{t.home.testimonialsTitle}</SectionTitle>
         </div>
-
-        <div className="spacer-40"></div>
 
         {/* testimonies from Drupal by language — slider on phones, rotating orbit from tablets up.
             The built-in team is shown if Drupal has none. */}

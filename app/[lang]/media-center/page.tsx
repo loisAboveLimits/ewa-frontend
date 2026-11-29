@@ -73,7 +73,9 @@ export default async function MediaCenter() {
         <div className="spacer-40"></div>
 
         {/* main images of the Success Stories posts (term 3), each linking to its story */}
-        <DrupalStories />
+        <div className="container mx-auto px-4">
+          <DrupalStories />
+        </div>
 
          <div className="spacer-40"></div>
       </section>
