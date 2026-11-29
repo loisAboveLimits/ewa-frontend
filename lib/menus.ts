@@ -8,6 +8,18 @@ export const MENUS = {
   footer: "frontend-footer",
 } as const;
 
+/**
+ * The "?query#fragment" of a Drupal menu link (e.g. "?type=9" of /programs?type=9, "#values" of
+ * /about#values). Drupal's "path" field has neither — they're only in the full url.
+ */
+function queryAndHash(url?: string): string {
+  if (!url) return "";
+  const q = url.indexOf("?");
+  const h = url.indexOf("#");
+  const start = q >= 0 && (h < 0 || q < h) ? q : h;
+  return start >= 0 ? url.slice(start) : "";
+}
+
 /** One link, ready for the localized <Link>. */
 export type NavItem = {
   key: string;
@@ -41,12 +53,10 @@ export async function getNavMenu(menu: string, locale: Locale): Promise<NavItem[
     const convert = (items: DrupalMenuItem[]): NavItem[] =>
       items.map((item) => {
         const target = enById.get(item.id) ?? item;
-        // Drupal's "path" has no #fragment (e.g. /about#values) — take it from the full url
-        const hash = target.url?.includes("#") ? target.url.slice(target.url.indexOf("#")) : "";
         return {
           key: item.id,
           label: item.title,
-          href: target.external ? target.url : (target.path || "#") + hash,
+          href: target.external ? target.url : (target.path || "#") + queryAndHash(target.url),
           external: target.external,
           children: convert(item.children),
         };

@@ -6,7 +6,13 @@ import { getProgramsData } from "@/lib/programsApi";
 
 export const generateMetadata = () => pageMetadata("programs");
 
-export default async function Programs() {
+type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+
+export default async function Programs({ searchParams }: PageProps) {
+  // a menu link to another filter (/programs?type=9 → ?type=11) while on this page starts the
+  // browser again with that filter (its own filter clicks only update the address, no reload)
+  const sp = await searchParams;
+  const filterKey = ["type", "industry", "duration", "eligibility", "q", "page"].map((k) => String(sp[k] ?? "")).join("|");
   const { locale, t } = await getI18n();
   // programs + taxonomy filters from Drupal (built-in sample list if Drupal is down)
   const { programs, filters } = await getProgramsData(locale);
@@ -35,7 +41,7 @@ export default async function Programs() {
         <div className="container mx-auto px-4">
 
           {/* search, filter (collapsible on small screens) and the programs, 6 per page */}
-          <ProgramsBrowser programs={programs} filters={filters} />
+          <ProgramsBrowser key={filterKey} programs={programs} filters={filters} />
 
         </div>
 
