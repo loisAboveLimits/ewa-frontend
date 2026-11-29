@@ -698,11 +698,16 @@ html[data-loading="true"] body > :not(header):not(.ewa-preloader):not(script) {
 /* ---------- partner logo ticker (components/ui/LogoTicker.tsx) ----------
    Constant speed instead of Swiper's ease-out between slides */
 .logo-ticker .swiper-wrapper { transition-timing-function: linear !important; }
-/* About › Sponsors: logos at most 90px tall on large screens (kept in proportion) */
+/* every logo ticker (Home, About › Sponsors, Why EWA): logos at most 90px tall on large screens
+   (kept in proportion), 20px closer together (6px instead of 16px padding on each side) */
 @media (min-width: 1024px) {
-  #sponsors .logo-ticker img { max-height: 90px; object-fit: contain; }
-  /* 20px closer together: 6px instead of 16px padding on each side of a logo */
-  #sponsors .logo-ticker .swiper-slide > div { padding-inline: 6px; }
+  .logo-ticker img { max-height: 90px; object-fit: contain; }
+  .logo-ticker .swiper-slide > div { padding-inline: 6px; }
+}
+/* Home › partners strip: another 20px closer — no padding (−12px) and the logo box 4px wider
+   on each side (−8px), so the gap between logos goes from 28px to 8px */
+@media (min-width: 1024px) {
+  #partners .logo-ticker .swiper-slide > div { padding-inline: 0; margin-inline: -4px; }
 }
 
 /* DrupalSection with showTitle/showSubTitle off renders <div class="drpl-view-section">…</div>.

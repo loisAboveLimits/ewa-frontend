@@ -105,35 +105,9 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
   const close = () => setMenuOpen(false);
 
   /* ---------- liquid glass (desktop bar) ----------
-     1. the light on the glass follows the pointer (--mx / --my on .nav-pill)
-     2. a glass "drop" glides under the link you point at and stretches as it moves,
-        then settles back under the current page's link */
+     the light on the glass follows the pointer (--mx / --my on .nav-pill). The links get the
+     same glass pill on hover as the dropdown links (header.css), with no gliding animation. */
   const pillRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const [drop, setDrop] = useState<{ x: number; w: number; on: boolean; moving: boolean }>({ x: 0, w: 0, on: false, moving: false });
-  const dropTimer = useRef<number>(0);
-  const moveDropTo = (el: Element | null) => {
-    const nav = navRef.current;
-    if (!nav || !el) return setDrop((d) => ({ ...d, on: false }));
-    const target = (el.matches(".nav-item") ? el.querySelector(".nav-anchor > a") : el) ?? el;
-    const n = nav.getBoundingClientRect();
-    const r = target.getBoundingClientRect();
-    const pad = 16;
-    setDrop((d) => ({ x: r.left - n.left - pad, w: r.width + pad * 2, on: true, moving: d.on && Math.abs(d.x - (r.left - n.left - pad)) > 2 }));
-    window.clearTimeout(dropTimer.current);
-    dropTimer.current = window.setTimeout(() => setDrop((d) => ({ ...d, moving: false })), 260);
-  };
-  const dropHome = () => moveDropTo(navRef.current?.querySelector(":scope > a.active, :scope > .nav-item:has(> .nav-anchor > a.active)") ?? null);
-  // start under the current page's link; follow it when the page or the layout changes
-  useEffect(() => {
-    const t = window.setTimeout(dropHome, 50);
-    window.addEventListener("resize", dropHome);
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("resize", dropHome);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname, menu.length]);
   const onPillMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const pill = pillRef.current;
     if (!pill) return;
@@ -241,21 +215,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
             <nav
               className="desktop-nav"
               aria-label={t.header.mainNav}
-              ref={navRef}
-              onPointerOver={(e) => {
-                const item = (e.target as HTMLElement).closest(".desktop-nav > a, .desktop-nav > .nav-item");
-                if (item && navRef.current?.contains(item)) moveDropTo(item);
-              }}
-              onPointerLeave={dropHome}
-              onFocus={(e) => moveDropTo((e.target as HTMLElement).closest(".desktop-nav > a, .desktop-nav > .nav-item"))}
-              onBlur={dropHome}
             >
-              {/* the liquid glass drop under the pointed / current link */}
-              <span
-                aria-hidden="true"
-                className={`nav-drop ${drop.on ? "on" : ""} ${drop.moving ? "moving" : ""}`}
-                style={{ width: drop.w, transform: `translateX(${drop.x}px)` }}
-              />
               {navItems.map((item) => {
                 const link = (
                   <Link
