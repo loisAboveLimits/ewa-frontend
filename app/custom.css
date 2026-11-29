@@ -729,3 +729,455 @@ section.banner:has(~ * .reveal) {
     transition: none;
   }
 }
+/* =====================================================================
+   Home — Programs tabs (components/home/ProgramsTabs.tsx)
+   Full container width, lined up with the section title. The tabs sit half
+   over the top edge of the panel; the selected one is teal and joins it.
+   ===================================================================== */
+.home-programs {
+  --hp-tab-h: 42px;
+  position: relative;
+}
+.hp-tabs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.hp-tab {
+  position: relative;
+  min-height: var(--hp-tab-h);
+  padding: 0.45rem 0.75rem;
+  color: #13999c;
+  font-size: 17px !important;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: #fff;
+  border: 1px solid #13999c;
+  border-radius: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.35s ease, color 0.35s ease, border-radius 0.35s ease, box-shadow 0.35s ease;
+}
+.hp-tab:not(.is-active):hover {
+  background: #eef8f8;
+  box-shadow: 0 6px 14px -10px rgba(19, 153, 156, 0.6);
+}
+/* selected: teal, square bottom, flows into the panel below */
+.hp-tab.is-active {
+  color: #fff;
+  background: #13999c;
+  border-color: #13999c;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.hp-tab.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: -1px;
+  top: calc(100% - 1px);
+  height: calc(var(--hp-tab-h) / 2 + 2px);
+  background: #13999c;
+}
+.hp-tab:focus-visible {
+  outline: 2px solid #ee7a52;
+  outline-offset: 2px;
+}
+
+/* the panel starts at the middle of the tabs */
+.hp-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--hp-tab-h) / -2);
+  padding: calc(var(--hp-tab-h) / 2 + clamp(1.5rem, 3.5vw, 2.75rem)) clamp(1.25rem, 4vw, 3rem) clamp(1.5rem, 3.5vw, 2.75rem);
+  color: #fff;
+  background: #13999c;
+  border-radius: 1.25rem;
+}
+.hp-panel-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  animation: hp-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+}
+/* switching tabs: old content fades / drifts out, the new one (re-mounted) fades in */
+.hp-panel-inner.is-fading {
+  opacity: 0;
+  transform: translateY(6px);
+  filter: blur(2px);
+}
+@keyframes hp-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.hp-title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(24px, 2.6vw, 32px) !important;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.hp-desc {
+  margin: 1rem 0 1.5rem;
+  color: #fff !important;
+  font-size: clamp(15px, 1.35vw, 17px) !important;
+  line-height: 1.35 !important;
+}
+.hp-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 0.55rem;
+  padding-inline: 2.5rem 1.6rem;
+  color: #fff !important;
+  font-size: 18px !important;
+  font-weight: 700;
+  background: #ee7a52;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hp-explore:hover {
+  background: #e5683d;
+  transform: translateY(-2px);
+}
+.hp-explore svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* course slider: the far edge fades into the panel until the last card is reached */
+.hp-slider {
+  min-width: 0;
+}
+.hp-swiper {
+  -webkit-mask-image: linear-gradient(to right, #000 78%, transparent);
+  mask-image: linear-gradient(to right, #000 78%, transparent);
+  transition: -webkit-mask-image 0.3s ease, mask-image 0.3s ease;
+}
+[dir="rtl"] .hp-swiper {
+  -webkit-mask-image: linear-gradient(to left, #000 78%, transparent);
+  mask-image: linear-gradient(to left, #000 78%, transparent);
+}
+.hp-slider.at-end .hp-swiper {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+/* every card as tall as the tallest one */
+.hp-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+.hp-card {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  height: auto !important;
+  width: 215px !important;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 0.9rem;
+  user-select: none;
+}
+.hp-card-img {
+  display: block;
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+.hp-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.9rem 1rem 1.1rem;
+}
+.hp-card-btn {
+  margin-top: auto;
+}
+.hp-card-title {
+  margin: 0;
+  min-height: 2.4em;
+  color: #13999c;
+  font-size: 15px !important;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.hp-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  margin: 0.35rem 0 0.75rem;
+  color: #13999c !important;
+  font-size: 9px !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+}
+.hp-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 1rem;
+  color: #fff !important;
+  font-size: 11px !important;
+  font-weight: 700;
+  background: #ee7a52;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+}
+.hp-card-btn:hover {
+  background: #e5683d;
+}
+.hp-card-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.hp-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.hp-nav-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #13999c;
+  background: #fff;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hp-nav-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+}
+.hp-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.hp-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.hp-nav-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* tablets: shorter tab labels */
+@media (max-width: 1023px) {
+  .hp-tab {
+    font-size: 15px !important;
+  }
+  .hp-panel-inner {
+    grid-template-columns: 1fr;
+  }
+}
+/* phones: tabs scroll sideways */
+@media (max-width: 767px) {
+  .hp-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hp-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .hp-tab {
+    flex: 0 0 auto;
+    padding-inline: 1rem;
+  }
+  .hp-card {
+    width: 200px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-panel-inner { animation: none; transition: none; }
+  .hp-explore, .hp-tab, .hp-nav-btn { transition: none; }
+}
+
+/* =====================================================================
+   Home — About boxes: buttons as pills like the design
+   (the HTML comes from Drupal, section node 2)
+   ===================================================================== */
+#about .box-green .flex.justify-end,
+#about .box-orange .flex.justify-end {
+  justify-content: flex-start;
+}
+#about .box-green a.btn,
+#about .box-orange a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.4rem !important;
+  color: #fff !important;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#about .box-green a.btn { background: #ee7a52; }
+#about .box-orange a.btn { background: #13999c; }
+#about .box-green a.btn:hover { background: #e5683d; transform: translateY(-2px); }
+#about .box-orange a.btn:hover { background: #0f8487; transform: translateY(-2px); }
+/* swap the orange round arrow icon for a plain white arrow */
+#about .box-green a.btn img,
+#about .box-orange a.btn img {
+  display: none;
+}
+#about .box-green a.btn::after,
+#about .box-orange a.btn::after {
+  content: "→";
+  font-weight: 400;
+}
+[dir="rtl"] #about .box-green a.btn::after,
+[dir="rtl"] #about .box-orange a.btn::after {
+  content: "←";
+}
+/* "EWA in Numbers" heading in italics, as in the design */
+#about .box-mixed .sub-title {
+  font-style: italic;
+}
+
+/* =====================================================================
+   Home banner (only the home page uses these classes)
+   - title: white first line, orange last line (PageBanner accentLastLine)
+   - buttons: light glass pills like the menu bar (components/home/BannerActions.tsx)
+   ===================================================================== */
+.banner-caption .home-hero-title {
+  color: #fff;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0, 50, 52, 0.25);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
+}
+.hero-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.35rem;
+  color: #fff !important;
+  font-size: 15px !important;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 9999px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 8px 0 14px -12px rgba(255, 255, 255, 0.6),
+    inset -8px 0 14px -12px rgba(255, 255, 255, 0.6),
+    0 8px 22px -14px rgba(0, 0, 0, 0.35);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hero-pill:hover,
+.hero-pill:focus-visible {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+  border-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 8px 0 14px -12px rgba(255, 255, 255, 0.8),
+    inset -8px 0 14px -12px rgba(255, 255, 255, 0.8),
+    0 12px 26px -14px rgba(0, 0, 0, 0.4);
+}
+.hero-pill:active {
+  transform: scale(0.97);
+}
+.hero-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 639px) {
+  .hero-pill {
+    padding: 0.5rem 1.1rem;
+    font-size: 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-pill { transition: none; }
+  .hero-pill:hover, .hero-pill:focus-visible, .hero-pill:active { transform: none; }
+}
+
+/* home banner: teal wash over the photo, as in the design (only the banner with the home title) */
+section.banner:has(.home-hero-title) .banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(19, 154, 157, 0.72) 0%, rgba(19, 154, 157, 0.5) 45%, rgba(19, 154, 157, 0.38) 100%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Programs page — filter counts and the filtering effect              */
+/* (components/filter/ProgramsBrowser.tsx, Filter.tsx)                  */
+/* ------------------------------------------------------------------ */
+.filter-term { padding-block: 3px; transition: opacity .25s ease; }
+.filter-term.is-empty { opacity: .45; }
+.filter-count {
+  min-width: 26px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #eaf4f4;
+  color: #139a9d;
+  font-size: 12px !important;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  transition: background-color .25s ease, color .25s ease;
+}
+.filter-term:has(input:checked) .filter-count { background: #139a9d; color: #fff; }
+
+/* new results come in one after another (delay set inline per card) … */
+.prog-item { animation: prog-in .5s cubic-bezier(.2, .75, .25, 1) both; }
+/* … after the old ones have faded out */
+.prog-grid.is-leaving .prog-item { animation: prog-out .2s ease-in forwards; animation-delay: 0s !important; }
+.prog-empty { animation: prog-fade .35s ease both; }
+.prog-empty.is-leaving { animation: prog-out .2s ease-in forwards; }
+.prog-chip { animation: prog-fade .25s ease both; }
+
+@keyframes prog-in {
+  from { opacity: 0; transform: translateY(22px) scale(.95); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes prog-out {
+  to { opacity: 0; transform: translateY(-10px) scale(.97); filter: blur(2px); }
+}
+@keyframes prog-fade {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prog-item, .prog-empty, .prog-chip,
+  .prog-grid.is-leaving .prog-item, .prog-empty.is-leaving { animation: none; }
+}
+
+/* Program detail page — Drupal "Content" field (app/[lang]/programs/[slug]/page.tsx) */
+.program-content > * + * { margin-top: 1rem; }
+.program-content h3 { font-size: 1.35em; font-weight: 700; line-height: 1.2; color: #14989A; margin-top: 1.75rem; }
+.program-content ul { display: grid; gap: .5rem 1.5rem; padding: 0; list-style: none; }
+@media (min-width: 640px) { .program-content ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.program-content li { position: relative; padding-inline-start: 1.5rem; }
+.program-content li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: .55em;
+  width: .6rem; height: .6rem; border-radius: 999px; background: #F07B52;
+}
+.program-content a { color: #F07B52; text-decoration: underline; text-underline-offset: 3px; }

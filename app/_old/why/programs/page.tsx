@@ -1,6 +1,5 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
-import FilterPrograms from "@/components/filter/Filter";
 import ProgramsSlider from "@/components/filter/ProgramsSlider";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 
@@ -36,7 +35,7 @@ export default async function Programs() {
 
             {/* slider first on phones so the programs are visible straight away */}
             <div className="order-2 lg:order-1 lg:w-[30%] lg:p-8 flex flex-col">
-              <FilterPrograms />
+              {/* the filter now needs Drupal data — see app/[lang]/programs/page.tsx */}
             </div>
 
             <div className="order-1 lg:order-2 lg:w-[70%] lg:p-8 flex flex-col min-w-0">

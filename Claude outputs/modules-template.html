@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Modules HTML</title>
+<style>
+  :root { --teal:#14989A; --mint:#BCE3E2; --orange:#F07B52; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color:#1d3b3c; background:#fff; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { color: var(--teal); margin: 0 0 8px; }
+  .lead { margin: 0 0 24px; }
+  pre { background:#0f2b2c; color:#e8f6f6; padding:16px; border-radius:12px; overflow:auto; font-size:13px; line-height:1.5; }
+  code { font-family: ui-monospace, Consolas, monospace; }
+  .rules li { margin: 4px 0; }
+  h2.section { color: var(--teal); margin-top: 40px; }
+  /* preview — the same look as the program page accordion */
+  .program-modules h3 { margin: 18px 0 0; padding: 18px 28px; background: var(--mint); color: var(--teal);
+    border-radius: 30px 30px 0 30px; font-size: 22px; }
+  .program-modules h4 { margin: 0; padding: 14px 28px 6px; background: var(--mint); color: var(--teal); font-size: 17px; }
+  .program-modules ul { margin: 0; padding: 0 28px 14px; list-style: none; background: var(--mint); }
+  .program-modules ul:last-of-type { border-radius: 0 0 0 30px; }
+  .program-modules li { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-bottom:1px solid #fff; color: var(--teal); }
+  .program-modules li strong { color: var(--orange); white-space: nowrap; }
+  .program-modules li strong::after { content: " credits"; font-weight: 400; color: var(--teal); }
+  [dir="rtl"] .program-modules li strong::after { content: " ساعات معتمدة"; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Program "Modules" field — HTML format</h1>
+  <p class="lead">Paste this into the <strong>Modules</strong> field of a Program (text format <em>Full HTML</em>, "Source" view in the editor).
+  The program page shows each module as an accordion; courses and their items are listed inside it.</p>
+
+  <h2 class="section">Rules</h2>
+  <ul class="rules">
+    <li><code>&lt;h3&gt;</code> — one per <strong>module</strong> (the accordion title), e.g. <code>Module 1: Health, Safety &amp; Environment</code></li>
+    <li><code>&lt;h4&gt;</code> — one per <strong>course</strong> inside the module, e.g. <code>Course 1: Workplace Safety</code></li>
+    <li><code>&lt;ul&gt;&lt;li&gt;</code> — the course's <strong>items</strong>; put the credits at the end in <code>&lt;strong&gt;</code>: <code>&lt;li&gt;Hazard identification &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;</code></li>
+    <li>Arabic: the same tags in the Arabic translation (<code>الوحدة 1: …</code>, <code>المقرر 1: …</code>).</li>
+    <li>No other tags or styles are needed — the website adds the design.</li>
+  </ul>
+
+  <h2 class="section">Template</h2>
+<pre><code>&lt;h3&gt;Module 1: Module title&lt;/h3&gt;
+&lt;h4&gt;Course 1: Course title&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Item name &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Item name &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Item name &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: Course title&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Item name &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3&gt;Module 2: Module title&lt;/h3&gt;
+…</code></pre>
+
+  <h2 class="section">Example — Facilities Management (English)</h2>
+<pre><code>&lt;h3&gt;Module 1: Health, Safety &amp;amp; Environment&lt;/h3&gt;
+&lt;h4&gt;Course 1: Workplace Safety&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Hazard identification and risk assessment &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Personal protective equipment &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Permit-to-work systems &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: Emergency Response&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Fire prevention and control &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;First aid essentials &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Evacuation and incident reporting &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Module 2: Technical Foundations&lt;/h3&gt;
+&lt;h4&gt;Course 1: Applied Mathematics&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Algebra and trigonometry for technicians &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Units, measurement and conversions &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Reading graphs and data &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: Technical English &amp;amp; Drawing&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Technical English communication &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Reading engineering drawings &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Technical report writing &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Module 3: Maintenance Management&lt;/h3&gt;
+&lt;h4&gt;Course 1: Maintenance Strategies&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Preventive and predictive maintenance &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Root cause analysis &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Computerised maintenance systems (CMMS) &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: Facility Operations&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;HVAC and building services &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Energy efficiency in buildings &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Contractor and team coordination &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Module 4: Mechanical Systems&lt;/h3&gt;
+&lt;h4&gt;Course 1: Rotating Equipment&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Pumps and compressors &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Bearings, seals and lubrication &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Alignment and vibration basics &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: Workshop Practice&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Hand and power tools &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Fitting and assembly &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Welding and cutting basics &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Module 5: Career &amp;amp; Workplace Skills&lt;/h3&gt;
+&lt;h4&gt;Course 1: Professional Skills&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Teamwork and communication &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Time management &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Workplace ethics &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;Course 2: On-the-Job Training&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Site placement &lt;strong&gt;4&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Logbook and assessments &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Final competency assessment &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  <div class="program-modules">
+<h3>Module 1: Health, Safety &amp; Environment</h3>
+<h4>Course 1: Workplace Safety</h4>
+<ul>
+  <li>Hazard identification and risk assessment <strong>2</strong></li>
+  <li>Personal protective equipment <strong>1</strong></li>
+  <li>Permit-to-work systems <strong>2</strong></li>
+</ul>
+<h4>Course 2: Emergency Response</h4>
+<ul>
+  <li>Fire prevention and control <strong>2</strong></li>
+  <li>First aid essentials <strong>1</strong></li>
+  <li>Evacuation and incident reporting <strong>1</strong></li>
+</ul>
+<h3>Module 2: Technical Foundations</h3>
+<h4>Course 1: Applied Mathematics</h4>
+<ul>
+  <li>Algebra and trigonometry for technicians <strong>3</strong></li>
+  <li>Units, measurement and conversions <strong>2</strong></li>
+  <li>Reading graphs and data <strong>1</strong></li>
+</ul>
+<h4>Course 2: Technical English &amp; Drawing</h4>
+<ul>
+  <li>Technical English communication <strong>3</strong></li>
+  <li>Reading engineering drawings <strong>2</strong></li>
+  <li>Technical report writing <strong>1</strong></li>
+</ul>
+<h3>Module 3: Maintenance Management</h3>
+<h4>Course 1: Maintenance Strategies</h4>
+<ul>
+  <li>Preventive and predictive maintenance <strong>3</strong></li>
+  <li>Root cause analysis <strong>2</strong></li>
+  <li>Computerised maintenance systems (CMMS) <strong>2</strong></li>
+</ul>
+<h4>Course 2: Facility Operations</h4>
+<ul>
+  <li>HVAC and building services <strong>3</strong></li>
+  <li>Energy efficiency in buildings <strong>2</strong></li>
+  <li>Contractor and team coordination <strong>2</strong></li>
+</ul>
+<h3>Module 4: Mechanical Systems</h3>
+<h4>Course 1: Rotating Equipment</h4>
+<ul>
+  <li>Pumps and compressors <strong>3</strong></li>
+  <li>Bearings, seals and lubrication <strong>2</strong></li>
+  <li>Alignment and vibration basics <strong>2</strong></li>
+</ul>
+<h4>Course 2: Workshop Practice</h4>
+<ul>
+  <li>Hand and power tools <strong>2</strong></li>
+  <li>Fitting and assembly <strong>2</strong></li>
+  <li>Welding and cutting basics <strong>2</strong></li>
+</ul>
+<h3>Module 5: Career &amp; Workplace Skills</h3>
+<h4>Course 1: Professional Skills</h4>
+<ul>
+  <li>Teamwork and communication <strong>1</strong></li>
+  <li>Time management <strong>1</strong></li>
+  <li>Workplace ethics <strong>1</strong></li>
+</ul>
+<h4>Course 2: On-the-Job Training</h4>
+<ul>
+  <li>Site placement <strong>4</strong></li>
+  <li>Logbook and assessments <strong>2</strong></li>
+  <li>Final competency assessment <strong>2</strong></li>
+</ul>
+  </div>
+
+  <h2 class="section">Example — إدارة المرافق (Arabic)</h2>
+<pre><code>&lt;h3&gt;الوحدة 1: الصحة والسلامة والبيئة&lt;/h3&gt;
+&lt;h4&gt;المقرر 1: السلامة في بيئة العمل&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;تحديد المخاطر وتقييمها &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;معدات الحماية الشخصية &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أنظمة تصاريح العمل &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;المقرر 2: الاستجابة للطوارئ&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;الوقاية من الحريق ومكافحته &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أساسيات الإسعافات الأولية &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;الإخلاء والإبلاغ عن الحوادث &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;الوحدة 2: الأسس التقنية&lt;/h3&gt;
+&lt;h4&gt;المقرر 1: الرياضيات التطبيقية&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;الجبر وحساب المثلثات للفنيين &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;الوحدات والقياس والتحويلات &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;قراءة الرسوم البيانية والبيانات &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;المقرر 2: اللغة الإنجليزية الفنية والرسم&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;التواصل باللغة الإنجليزية الفنية &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;قراءة الرسومات الهندسية &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;كتابة التقارير الفنية &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;الوحدة 3: إدارة الصيانة&lt;/h3&gt;
+&lt;h4&gt;المقرر 1: استراتيجيات الصيانة&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;الصيانة الوقائية والتنبؤية &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;تحليل الأسباب الجذرية &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أنظمة إدارة الصيانة المحوسبة &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;المقرر 2: تشغيل المرافق&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;التكييف وخدمات المباني &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;كفاءة الطاقة في المباني &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;تنسيق المقاولين وفرق العمل &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;الوحدة 4: الأنظمة الميكانيكية&lt;/h3&gt;
+&lt;h4&gt;المقرر 1: المعدات الدوارة&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;المضخات والضواغط &lt;strong&gt;3&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;المحامل والموانع والتزييت &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أساسيات المحاذاة والاهتزاز &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;المقرر 2: التدريب في الورشة&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;العدد اليدوية والكهربائية &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;التركيب والتجميع &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أساسيات اللحام والقطع &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;الوحدة 5: المهارات المهنية&lt;/h3&gt;
+&lt;h4&gt;المقرر 1: المهارات المهنية&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;العمل الجماعي والتواصل &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;إدارة الوقت &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;أخلاقيات العمل &lt;strong&gt;1&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h4&gt;المقرر 2: التدريب على رأس العمل&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;التدريب الميداني &lt;strong&gt;4&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;سجل التدريب والتقييمات &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;تقييم الكفاءة النهائي &lt;strong&gt;2&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+  <div class="program-modules" dir="rtl" lang="ar">
+<h3>الوحدة 1: الصحة والسلامة والبيئة</h3>
+<h4>المقرر 1: السلامة في بيئة العمل</h4>
+<ul>
+  <li>تحديد المخاطر وتقييمها <strong>2</strong></li>
+  <li>معدات الحماية الشخصية <strong>1</strong></li>
+  <li>أنظمة تصاريح العمل <strong>2</strong></li>
+</ul>
+<h4>المقرر 2: الاستجابة للطوارئ</h4>
+<ul>
+  <li>الوقاية من الحريق ومكافحته <strong>2</strong></li>
+  <li>أساسيات الإسعافات الأولية <strong>1</strong></li>
+  <li>الإخلاء والإبلاغ عن الحوادث <strong>1</strong></li>
+</ul>
+<h3>الوحدة 2: الأسس التقنية</h3>
+<h4>المقرر 1: الرياضيات التطبيقية</h4>
+<ul>
+  <li>الجبر وحساب المثلثات للفنيين <strong>3</strong></li>
+  <li>الوحدات والقياس والتحويلات <strong>2</strong></li>
+  <li>قراءة الرسوم البيانية والبيانات <strong>1</strong></li>
+</ul>
+<h4>المقرر 2: اللغة الإنجليزية الفنية والرسم</h4>
+<ul>
+  <li>التواصل باللغة الإنجليزية الفنية <strong>3</strong></li>
+  <li>قراءة الرسومات الهندسية <strong>2</strong></li>
+  <li>كتابة التقارير الفنية <strong>1</strong></li>
+</ul>
+<h3>الوحدة 3: إدارة الصيانة</h3>
+<h4>المقرر 1: استراتيجيات الصيانة</h4>
+<ul>
+  <li>الصيانة الوقائية والتنبؤية <strong>3</strong></li>
+  <li>تحليل الأسباب الجذرية <strong>2</strong></li>
+  <li>أنظمة إدارة الصيانة المحوسبة <strong>2</strong></li>
+</ul>
+<h4>المقرر 2: تشغيل المرافق</h4>
+<ul>
+  <li>التكييف وخدمات المباني <strong>3</strong></li>
+  <li>كفاءة الطاقة في المباني <strong>2</strong></li>
+  <li>تنسيق المقاولين وفرق العمل <strong>2</strong></li>
+</ul>
+<h3>الوحدة 4: الأنظمة الميكانيكية</h3>
+<h4>المقرر 1: المعدات الدوارة</h4>
+<ul>
+  <li>المضخات والضواغط <strong>3</strong></li>
+  <li>المحامل والموانع والتزييت <strong>2</strong></li>
+  <li>أساسيات المحاذاة والاهتزاز <strong>2</strong></li>
+</ul>
+<h4>المقرر 2: التدريب في الورشة</h4>
+<ul>
+  <li>العدد اليدوية والكهربائية <strong>2</strong></li>
+  <li>التركيب والتجميع <strong>2</strong></li>
+  <li>أساسيات اللحام والقطع <strong>2</strong></li>
+</ul>
+<h3>الوحدة 5: المهارات المهنية</h3>
+<h4>المقرر 1: المهارات المهنية</h4>
+<ul>
+  <li>العمل الجماعي والتواصل <strong>1</strong></li>
+  <li>إدارة الوقت <strong>1</strong></li>
+  <li>أخلاقيات العمل <strong>1</strong></li>
+</ul>
+<h4>المقرر 2: التدريب على رأس العمل</h4>
+<ul>
+  <li>التدريب الميداني <strong>4</strong></li>
+  <li>سجل التدريب والتقييمات <strong>2</strong></li>
+  <li>تقييم الكفاءة النهائي <strong>2</strong></li>
+</ul>
+  </div>
+</main>
+</body>
+</html>

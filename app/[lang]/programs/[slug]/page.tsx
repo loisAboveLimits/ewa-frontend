@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { notFound } from "next/navigation";
 import Image from "next/image";
+import { getProgram } from "@/lib/programsApi";
 import Link from "@/components/i18n/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
@@ -62,9 +65,66 @@ function buildModules(t: Dictionary["programDetail"]): Module[] {
   }));
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { locale } = await getI18n();
-  return { title: programs[locale].title, description: programs[locale].subtitle };
+type PageProps = { params: Promise<{ slug: string }> };
+
+/** Everything the page shows, from Drupal or (when Drupal can't be reached) the sample above. */
+type ProgramView = {
+  title: string;
+  subtitle: string;
+  /** HTML (Drupal Content field) or plain text (sample) */
+  html?: string;
+  description?: string;
+  duration: string;
+  type: string;
+  eligibility: string;
+  nextIntake: string;
+  credits: string;
+  location: string;
+  mapLink: { url: string; title: string } | null;
+  image: string;
+  applyHref: string;
+  modules: Module[];
+};
+
+/** Cached per request, so the metadata and the page share one Drupal call. */
+const loadProgram = cache(async (slug: string) => {
+  const { locale, t } = await getI18n();
+  const live = await getProgram(slug, locale);
+  if (live === null) notFound();
+  if (live === undefined) {
+    // Drupal not reachable / no programs endpoint: the built-in sample program
+    return {
+      ...programs[locale],
+      ...programMeta,
+      mapLink: null,
+      modules: buildModules(t.programDetail),
+    } satisfies ProgramView;
+  }
+  const subtitle =
+    live.subTitle ||
+    [live.terms.program_type?.name, live.terms.industry?.name].filter(Boolean).join(" - ");
+  return {
+    title: live.title,
+    subtitle,
+    html: live.content,
+    description: live.summary,
+    duration: live.terms.duration?.name ?? "—",
+    type: live.terms.program_type?.name ?? "—",
+    eligibility: live.terms.eligibility?.name ?? "—",
+    nextIntake: live.nextIntake ?? "—",
+    credits: live.credits ?? "—",
+    location: live.location ?? "—",
+    mapLink: live.mapLink,
+    image: live.image,
+    applyHref: programMeta.applyHref,
+    modules: live.modules,
+  } satisfies ProgramView;
+});
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const program = await loadProgram(slug);
+  return { title: program.title, description: program.description || program.subtitle };
 }
 
 /* ------------------------------------------------------------------ */
@@ -138,11 +198,12 @@ function DetailItem({ label, value }: { label: string; value: string }) {
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
-export default async function ProgramDetail() {
-  const { locale, t } = await getI18n();
+export default async function ProgramDetail({ params }: PageProps) {
+  const { slug } = await params;
+  const { t } = await getI18n();
   const d = t.programDetail;
-  const program = { ...programs[locale], ...programMeta };
-  const modules = buildModules(d);
+  const program: ProgramView = await loadProgram(slug);
+  const modules = program.modules;
 
   return (
     <div className="w-full wrapper bg-white">
@@ -179,6 +240,8 @@ export default async function ProgramDetail() {
                   fill
                   priority
                   sizes="(min-width: 1024px) 66vw, 100vw"
+                  // Drupal images load as they are: Next 16 refuses to optimize images from localhost
+                  unoptimized={/^(https?:\/\/|\/drupal-files\/)/.test(program.image)}
                   className="object-cover"
                 />
               </div>
@@ -197,16 +260,41 @@ export default async function ProgramDetail() {
 
             {/* Description */}
             <div className="lg:col-span-8">
-              <p className="text-base md:text-lg font-semibold leading-relaxed text-[#14989A]">
-                {program.description}
-              </p>
+              {program.html ? (
+                // Drupal "Content" field: intro, "What you will learn" list, career paths
+                <div
+                  className="program-content text-base md:text-lg font-semibold leading-relaxed text-[#14989A]"
+                  dangerouslySetInnerHTML={{ __html: program.html }}
+                />
+              ) : (
+                <p className="text-base md:text-lg font-semibold leading-relaxed text-[#14989A]">
+                  {program.description}
+                </p>
+              )}
             </div>
 
             {/* Details + CTA */}
             <div className="lg:col-span-4 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:flex lg:flex-col lg:px-16">
               <DetailItem label={d.nextIntake} value={program.nextIntake} />
               <DetailItem label={d.credits} value={program.credits} />
-              <DetailItem label={d.location} value={program.location} />
+              <div>
+                <DetailItem label={d.location} value={program.location} />
+                {program.mapLink && (
+                  <a
+                    href={program.mapLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1.5 text-sm md:text-base font-semibold text-[#F07B52] underline-offset-4 hover:underline"
+                  >
+                    <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+                      <circle cx="12" cy="9.5" r="2.5" />
+                    </svg>
+                    {d.viewMap}
+                    <span className="sr-only"> ({d.opensNewTab})</span>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
 

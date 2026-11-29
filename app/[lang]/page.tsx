@@ -2,11 +2,12 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import DrupalStories from "@/components/stories/DrupalStories";
 import ContactForm from "@/components/Contact";
-import ContactBanner from "@/components/home/ContactBanner";
 import BannerActions from "@/components/home/BannerActions";
 import DrupalTestimonials from "@/components/orbit/DrupalTestimonials";
 import { getTeam } from "@/components/orbit/team";
-import DrupalProgramsRoulette from "@/components/roulette/DrupalProgramsRoulette";
+import ProgramsTabs from "@/components/home/ProgramsTabs";
+import { getHomePrograms, homeProgramsFromDrupal } from "@/lib/homePrograms";
+import { getProgramsData } from "@/lib/programsApi";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import LogoTicker from "@/components/ui/LogoTicker";
@@ -36,6 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const { locale, t } = await getI18n();
   const s = t.sections;
+  // Programs tabs: program types (taxonomy "programs") + their programs, from Drupal
+  const homePrograms = homeProgramsFromDrupal(locale, await getProgramsData(locale));
 
 
   return (
@@ -46,8 +49,9 @@ export default async function Home() {
         page="home"
         image="/imgs/banners/banner-home.png"
         align="center"
-        titleClassName="fnt-orange"
-        title={<>{t.home.bannerLine1}<br />{t.home.bannerLine2}</>}
+        titleClassName="home-hero-title"
+        accentLastLine
+        title={<><span className="text-white">{t.home.bannerLine1}</span><br /><span className="fnt-orange">{t.home.bannerLine2}</span></>}
         actions={<BannerActions locale={locale} />}
       />
 
@@ -55,38 +59,26 @@ export default async function Home() {
       {/*<!--about-->*/}
       <DrupalSection nid={2} id="about" showSubTitle={false} showTitle={false} />
 
-      {/*<!--partners-->*/}
-      <section id="partners">
-        {/* partner logos — ticker: right → left in English, left → right in Arabic */}
-        {/*<LogoTicker logos={[1, 2, 3, 4, 5, 6]} alt={t.common.partner} />*/}
-        <LogoTicker nid={21} alt={t.common.partner} scale={0.9} />
+      {/*<!--programs: a tab per program type (Drupal taxonomy "programs") + its programs as cards (lib/homePrograms.ts)-->*/}
+      <section id="programs">
+        <div className="spacer-40"></div>
+        <div className="container mx-auto px-4">
+          <SectionTitle>{getHomePrograms(locale).heading}</SectionTitle>
+          <div className="spacer-40"></div>
+          <ProgramsTabs programs={homePrograms} />
+        </div>
         <div className="spacer-80"></div>
       </section>
 
-      {/*<!--courses-->*/}
-        <section id="courses">
-          <div className="spacer-20"></div>
-          <div className="container mx-auto px-4">
-            {/* program types from the Drupal "Programs" taxonomy (built-in list if Drupal is down) */}
-            <DrupalProgramsRoulette />
-          </div>
-          <div className="spacer-20"></div>
-        </section>
-
-      {/*<!--stories-->*/}
+      {/*<!--media center: newest posts of every category, panorama slider (title + excerpt on hover)-->*/}
       <section id="stories">
-        <div className="spacer-20"></div>
-
         <div className="container mx-auto px-4">
-          <SectionTitle>
-            {s.storiesA}<br />{s.storiesB} <span className="fnt-orange">{s.storiesHighlight}</span>
-          </SectionTitle>
+          <SectionTitle>{t.pages.media.title}</SectionTitle>
         </div>
 
         <div className="spacer-40"></div>
 
-        {/* Success Stories posts from Drupal (title + excerpt on hover), built-in photos if none */}
-        <DrupalStories />
+        <DrupalStories category="all" />
 
          <div className="spacer-80"></div>
       </section>
@@ -96,9 +88,7 @@ export default async function Home() {
         <div className="spacer-20"></div>
 
         <div className="container mx-auto px-4">
-          <SectionTitle>
-            {s.testimonialsA}<br />{s.testimonialsB} <span className="fnt-orange">{s.testimonialsHighlight}</span> {s.testimonialsC}
-          </SectionTitle>
+          <SectionTitle>{t.home.testimonialsTitle}</SectionTitle>
         </div>
 
         <div className="spacer-40"></div>
@@ -116,6 +106,14 @@ export default async function Home() {
          <div className="spacer-80"></div>
       </section>
 
+
+      {/*<!--partners-->*/}
+      <section id="partners">
+        {/* partner logos — ticker: right → left in English, left → right in Arabic */}
+        {/*<LogoTicker logos={[1, 2, 3, 4, 5, 6]} alt={t.common.partner} />*/}
+        <LogoTicker nid={21} alt={t.common.partner} scale={0.9} />
+        <div className="spacer-80"></div>
+      </section>
 
       {/*<!--contact-->
       <section id="contact">
@@ -137,7 +135,7 @@ export default async function Home() {
       </section>
       */}
 
-      {/*<!--contact banner: "Contact Us — stay connected" → Contact page-->*/}
+      {/*<!--contact banner: "Contact Us — stay connected" → Contact page (not in the new home design)-->
       <section id="contact-banner">
         <div className="container mx-auto px-4">
           <ContactBanner locale={locale} />
@@ -145,6 +143,7 @@ export default async function Home() {
 
         <div className="spacer-80"></div>
       </section>
+      */}
 
     </div>
   );

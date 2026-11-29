@@ -31,7 +31,13 @@ export const pageNids: Partial<Record<PageKey, string>> = {
   gallery: "20",
 };
 
-export type BannerData = { image?: string; title?: ReactNode; subtitle?: ReactNode };
+export type BannerData = {
+  image?: string;
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  /** the title as cleaned-up HTML (lines split by <br>) — for banners that style each line */
+  titleHtml?: string;
+};
 
 /**
  * Banner details of a page from Drupal, in the visitor's language.
@@ -45,6 +51,7 @@ export async function getBanner(page: PageKey, locale: Locale): Promise<BannerDa
     return {
       image: imageOf(node),
       title: html(node.field_main_title) ?? html(node.title),
+      titleHtml: cleanHtml(node.field_main_title) || cleanHtml(node.title) || undefined,
       subtitle: html(node.field_sub_title),
     };
   }
@@ -91,12 +98,17 @@ const imageOf = (node: DrupalPage) => (node.banner ? absoluteUrl(node.banner.tri
  * inside <h1>/<p>); paragraphs become line breaks and inline markup (<br>, <strong>,
  * <span class="fnt-orange">…) is kept.
  */
-function html(value?: string): ReactNode | undefined {
+function cleanHtml(value?: string): string {
   const clean = (value ?? "")
     .replace(/<\/p>\s*<p[^>]*>/gi, "<br>")
     .replace(/<\/?p[^>]*>/gi, "")
     .trim();
-  if (!clean.replace(/<br\s*\/?>/gi, "").trim()) return undefined;
+  return clean.replace(/<br\s*\/?>/gi, "").trim() ? clean : "";
+}
+
+function html(value?: string): ReactNode | undefined {
+  const clean = cleanHtml(value);
+  if (!clean) return undefined;
   return <span dangerouslySetInnerHTML={{ __html: clean }} />;
 }
 

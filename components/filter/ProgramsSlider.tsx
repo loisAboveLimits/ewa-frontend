@@ -38,7 +38,7 @@ const swiperVars = {
 /* ------------------------------------------------------------------ */
 /* Card                                                                */
 /* ------------------------------------------------------------------ */
-function ProgramCard({ program }: { program: Program }) {
+export function ProgramCard({ program }: { program: Program }) {
   return (
     <Link
       href={program.link}
@@ -52,6 +52,8 @@ function ProgramCard({ program }: { program: Program }) {
             alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+            // Drupal images load as they are: Next 16 refuses to optimize images from localhost
+            unoptimized={/^(https?:\/\/|\/drupal-files\/)/.test(program.image)}
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         </div>
@@ -70,7 +72,7 @@ function ProgramCard({ program }: { program: Program }) {
       <div className="relative flex flex-1 flex-col px-6 pb-6 pt-7">
         <h3 className="text-[20px]! font-bold leading-[1.1]! text-neutral-900">{program.title}</h3>
         <span className="mt-1.5 block text-[12px]! font-bold leading-tight text-[#ef5a24]">{program.category}</span>
-        <span className="mt-1.5 block pe-7 text-[15px]! leading-[1.25]! text-neutral-800">{program.description}</span>
+        <span className="mt-1.5 line-clamp-3 pe-7 text-[15px]! leading-[1.25]! text-neutral-800">{program.description}</span>
 
         <Image
           src="/imgs/icons/title.svg"

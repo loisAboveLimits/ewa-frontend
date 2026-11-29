@@ -2,11 +2,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import ProgramsBrowser from "@/components/filter/ProgramsBrowser";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
+import { getProgramsData } from "@/lib/programsApi";
 
 export const generateMetadata = () => pageMetadata("programs");
 
 export default async function Programs() {
-  const { t } = await getI18n();
+  const { locale, t } = await getI18n();
+  // programs + taxonomy filters from Drupal (built-in sample list if Drupal is down)
+  const { programs, filters } = await getProgramsData(locale);
 
   return (
 
@@ -31,8 +34,8 @@ export default async function Programs() {
 
         <div className="container mx-auto px-4">
 
-          {/* search, filter (collapsible on small screens) and the programs slider */}
-          <ProgramsBrowser />
+          {/* search, filter (collapsible on small screens) and the programs, 6 per page */}
+          <ProgramsBrowser programs={programs} filters={filters} />
 
         </div>
 

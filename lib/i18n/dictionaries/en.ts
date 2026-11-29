@@ -153,6 +153,7 @@ export const en = {
   home: {
     bannerLine1: "Empowering Generation",
     bannerLine2: "Powering The Nation",
+    testimonialsTitle: "Testimonials",
     aboutKicker: "About EWA",
     aboutTitle: "Academy for Quality",
     aboutText:
@@ -313,6 +314,21 @@ export const en = {
     searchPlaceholder: "Search for a program...",
     search: "Search",
     noResults: "No programs match “{query}”.",
+    noMatch: "No programs match the selected filters.",
+    groups: {
+      program_type: "Program Type",
+      duration: "Duration",
+      industry: "Industry",
+      eligibility: "Eligibility",
+    },
+    clearFilters: "Clear all filters",
+    removeFilter: "Remove filter: {name}",
+    showing: "Showing {from}–{to} of {total} programs",
+    found: "{total} programs found",
+    pagination: "Programs pages",
+    previous: "Previous page",
+    next: "Next page",
+    pageN: "Page {n}",
     rouletteA: "EWA",
     rouletteB: "Programs",
     rouletteAria: "EWA programs",
@@ -331,6 +347,8 @@ export const en = {
     course: "Course {n}",
     moduleName: "[Module name]",
     creditsSuffix: "{n} credits",
+    viewMap: "View on map",
+    opensNewTab: "opens in a new tab",
   },
 
   media: {

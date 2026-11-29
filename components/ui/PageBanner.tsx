@@ -17,6 +17,8 @@ type Props = {
   page?: PageKey;
   /** Buttons under the title / subtitle (e.g. the home page call-to-action pills). */
   actions?: ReactNode;
+  /** Title lines in two colours: the last line orange, the lines above white (home page). */
+  accentLastLine?: boolean;
 };
 
 /**
@@ -25,10 +27,24 @@ type Props = {
  * Has a real height on every screen size (the old markup collapsed to 0px on phones
  * because the caption was absolutely positioned inside an `height: auto` section).
  */
-export default async function PageBanner({ page, align = "bottom", titleClassName = "", actions, ...fallback }: Props) {
+export default async function PageBanner({ page, align = "bottom", titleClassName = "", actions, accentLastLine, ...fallback }: Props) {
   const drupal = page ? await getBanner(page, await getLocale()) : {};
   const image = drupal.image || fallback.image;
-  const title = drupal.title ?? fallback.title;
+  let title = drupal.title ?? fallback.title;
+  // "Empowering Generation<br>Powering The Nation" → white first line, orange last line
+  if (accentLastLine && drupal.titleHtml) {
+    const lines = drupal.titleHtml.split(/<br\s*\/?>/i).map((l) => l.trim()).filter(Boolean);
+    if (lines.length > 1) {
+      const last = lines.pop()!;
+      title = (
+        <>
+          <span className="text-white" dangerouslySetInnerHTML={{ __html: lines.join("<br>") }} />
+          <br />
+          <span className="fnt-orange" dangerouslySetInnerHTML={{ __html: last }} />
+        </>
+      );
+    }
+  }
   const subtitle = drupal.subtitle ?? fallback.subtitle;
 
   return (

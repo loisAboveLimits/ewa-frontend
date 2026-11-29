@@ -151,6 +151,7 @@ export const ar: Dictionary = {
   home: {
     bannerLine1: "نُمكّن الأجيال",
     bannerLine2: "ونمدّ الوطن بالطاقة",
+    testimonialsTitle: "آراء رعاتنا وخريجينا",
     aboutKicker: "عن الأكاديمية",
     aboutTitle: "أكاديمية الجودة",
     aboutText:
@@ -310,6 +311,21 @@ export const ar: Dictionary = {
     searchPlaceholder: "ابحث عن برنامج...",
     search: "بحث",
     noResults: "لا توجد برامج تطابق «{query}».",
+    noMatch: "لا توجد برامج تطابق عوامل التصفية المختارة.",
+    groups: {
+      program_type: "نوع البرنامج",
+      duration: "المدة",
+      industry: "القطاع",
+      eligibility: "شروط القبول",
+    },
+    clearFilters: "مسح جميع عوامل التصفية",
+    removeFilter: "إزالة عامل التصفية: {name}",
+    showing: "عرض {from}–{to} من {total} برنامجًا",
+    found: "تم العثور على {total} برنامج",
+    pagination: "صفحات البرامج",
+    previous: "الصفحة السابقة",
+    next: "الصفحة التالية",
+    pageN: "الصفحة {n}",
     rouletteA: "برامج",
     rouletteB: "الأكاديمية",
     rouletteAria: "برامج الأكاديمية",
@@ -328,6 +344,8 @@ export const ar: Dictionary = {
     course: "المقرر {n}",
     moduleName: "[اسم الوحدة]",
     creditsSuffix: "{n} ساعات معتمدة",
+    viewMap: "عرض على الخريطة",
+    opensNewTab: "يفتح في علامة تبويب جديدة",
   },
 
   media: {
