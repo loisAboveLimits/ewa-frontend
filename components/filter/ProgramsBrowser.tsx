@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterPrograms from "@/components/filter/Filter";
 import ProgramsSlider, { ProgramSearch } from "@/components/filter/ProgramsSlider";
 
@@ -11,6 +11,11 @@ import ProgramsSlider, { ProgramSearch } from "@/components/filter/ProgramsSlide
  */
 export default function ProgramsBrowser() {
   const [query, setQuery] = useState("");
+  // search from the menu bar: /programs?q=solar
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q);
+  }, []);
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[30%_70%] lg:gap-0">

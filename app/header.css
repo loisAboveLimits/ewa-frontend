@@ -41,20 +41,6 @@
   text-underline-offset: 8px;
 }
 
-/* Small laptops: 6 links have to fit in 3/4 of the bar */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .desktop-nav a {
-    font-size: 15px !important;
-    white-space: nowrap;
-  }
-  .desktop-nav {
-    gap: 12px;
-  }
-  .bar-logo,
-  .bar-nav {
-    padding: 0.75em 0.5em;
-  }
-}
 
 /* Mobile + tablet bar */
 @media (max-width: 1023px) {
@@ -207,184 +193,6 @@
 }
 
 /* =====================================================================
-   "Welcome, Sign in" tab — hangs under the logo bar on the start side
-   (left in English, right in Arabic). Mirrors the orange language tab.
-   ===================================================================== */
-.login-tab-wrap {
-  display: flex;
-  justify-content: flex-start;
-}
-
-.login-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 34px;
-  padding-block: 0.35rem 0.45rem;
-  padding-inline: 1.1rem 1.75rem;
-  color: #fff;
-  font-size: 14px !important;
-  line-height: 1.2;
-  white-space: nowrap;
-  background-color: rgba(239, 89, 33, 1);
-  border-end-end-radius: 2rem;
-  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
-  transition: background-color 0.2s ease;
-}
-
-.login-tab:hover,
-.login-tab[aria-current="page"] {
-  background-color: rgba(220, 72, 22, 1);
-}
-
-.login-tab:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
-}
-
-.login-tab svg {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-  margin-inline-end: 0.2rem;
-}
-
-.login-tab-link {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Phones & tablets: smaller tab tucked under the rounded menu bar */
-@media (max-width: 1023px) {
-  .login-tab-wrap--mobile {
-    max-width: 720px;
-    margin: 0 auto;
-    padding-inline-start: 1.75rem;
-  }
-
-  .login-tab {
-    min-height: 30px;
-    padding-inline: 0.9rem 1.1rem;
-    font-size: 13px !important;
-    border-end-start-radius: 1rem;
-    border-end-end-radius: 1rem;
-  }
-
-  .login-tab svg {
-    width: 15px;
-    height: 15px;
-  }
-}
-
-/* =====================================================================
-   Desktop (≥1024px): smaller bar stuck to the top after 200px of scroll
-   (Header.tsx adds ".is-scrolled" to #main-navigation). Phones and
-   tablets keep their own bar unchanged.
-   ===================================================================== */
-@media (min-width: 1024px) {
-  #main-navigation {
-    transition: top 0.35s ease;
-  }
-  #main-navigation .bar-logo,
-  #main-navigation .bar-nav {
-    transition: padding 0.35s ease, background-color 0.35s ease;
-  }
-  #main-navigation .ewa-logo {
-    transition: max-width 0.35s ease;
-  }
-  #main-navigation .desktop-nav a {
-    transition: font-size 0.35s ease, opacity 0.2s ease;
-  }
-  #main-navigation .lang-switcher a,
-  #main-navigation .lang-switcher button,
-  #main-navigation .login-tab {
-    transition: padding 0.35s ease, font-size 0.35s ease, min-height 0.35s ease, border-radius 0.35s ease,
-      background-color 0.2s ease;
-  }
-
-  /* room above the bar for the language tab */
-  #main-navigation .nav-desktop {
-    --lang-tab-h: 32px;
-    padding-top: var(--lang-tab-h);
-    transition: padding-top 0.35s ease;
-  }
-  /* the language tab is positioned against the bar: above it normally, below it when scrolled.
-     It sits behind the bar while it slides from one side to the other. */
-  #main-navigation .nav-bar-row {
-    position: relative;
-    isolation: isolate;
-  }
-  #main-navigation .nav-bar-row > .lang-switcher {
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    z-index: -1;
-    transform: translateY(-100%);
-    pointer-events: none;
-    transition: top 0.35s ease, transform 0.35s ease;
-  }
-  #main-navigation .nav-bar-row > .lang-switcher > * {
-    pointer-events: auto;
-  }
-
-  /* scrolled */
-  #main-navigation.is-scrolled {
-    top: 0;
-  }
-  #main-navigation.is-scrolled .bar-logo,
-  #main-navigation.is-scrolled .bar-nav {
-    padding-block: 0.3em;
-    /* stronger colour so the links stay readable over the page content */
-    background-color: rgba(19, 154, 157, 0.92);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-  #main-navigation.is-scrolled .ewa-logo {
-    max-width: 42%;
-  }
-  #main-navigation.is-scrolled .desktop-nav a {
-    font-size: 16px !important;
-  }
-  /* the bar goes to the very top; the language tab hangs under it on the inline-end side,
-     like the sign-in tab on the other side */
-  #main-navigation.is-scrolled .nav-desktop {
-    padding-top: 0;
-  }
-  #main-navigation.is-scrolled .nav-bar-row > .lang-switcher {
-    top: 100%;
-    transform: translateY(0);
-  }
-  #main-navigation.is-scrolled .lang-switcher a,
-  #main-navigation.is-scrolled .lang-switcher button {
-    min-height: 26px;
-    padding: 0.15rem 0.95rem 0.25rem;
-    font-size: 13px;
-    border-radius: 0 0 1.25rem 1.25rem;
-    box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.35);
-  }
-  #main-navigation.is-scrolled .login-tab {
-    min-height: 26px;
-    padding-block: 0.15rem 0.25rem;
-    font-size: 12px !important;
-  }
-}
-
-/* small laptops already use 15px links — keep the scrolled size a bit smaller */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #main-navigation.is-scrolled .desktop-nav a {
-    font-size: 14px !important;
-  }
-}
-
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
-  #main-navigation,
-  #main-navigation * {
-    transition: none !important;
-  }
-}
-
-/* =====================================================================
    Dropdown menus (children of the Drupal "front" menu) — Header.tsx
    ===================================================================== */
 
@@ -412,8 +220,8 @@
     top: 100%;
     inset-inline-start: 0;
     z-index: 5;
-    /* gap from the link down to just under the bar (also a hover bridge) */
-    padding-top: 3.35rem;
+    /* gap from the link down to just under the glass bar (also a hover bridge) */
+    padding-top: 1.75rem;
     min-width: 230px;
     opacity: 0;
     visibility: hidden;
@@ -480,18 +288,8 @@
     translate: -4px 0;
   }
 
-  /* smaller bar after scrolling: the panel sits closer */
-  #main-navigation.is-scrolled .nav-dropdown {
-    padding-top: 2.05rem;
-  }
 }
 
-/* small laptops: the bar is shorter */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .nav-dropdown {
-    padding-top: 2.75rem;
-  }
-}
 
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   .nav-dropdown,
@@ -605,4 +403,627 @@
   .mobile-sub-toggle svg {
     transition: none;
   }
+}
+/* =====================================================================
+   Glass menu bar (desktop ≥1024px) — one rounded pill:
+   logo | links | account · search · language.  Header.tsx
+   The edge is a white gradient: brighter at the left and right ends.
+   After scrolling (".is-scrolled") the tint gets stronger and the white edge
+   runs evenly all the way round, so it reads over white page content.
+   ===================================================================== */
+@media (min-width: 1024px) {
+  #main-navigation {
+    top: 1.25rem;
+    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+  }
+
+  .nav-pill {
+    --glass-tint: rgba(255, 255, 255, 0.1);
+    --glass-edge: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 14%,
+      rgba(255, 255, 255, 0.18) 50%,
+      rgba(255, 255, 255, 0.35) 86%, rgba(255, 255, 255, 0.95) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2.25rem);
+    max-width: 1320px;
+    min-height: 72px;
+    margin-inline: auto;
+    padding: 0.55rem clamp(1.25rem, 2.2vw, 2rem);
+    border-radius: 9999px;
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 30px -18px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  /* the white edge (a 1.5px gradient ring) */
+  .nav-pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--glass-edge);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  /* scrolled over the page: stronger teal glass, white edge on all sides */
+  #main-navigation.is-scrolled .nav-pill {
+    --glass-tint: rgba(19, 154, 157, 0.72);
+    --glass-edge: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 14px 34px -16px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-pill-logo {
+    display: block;
+    flex-shrink: 0;
+    width: clamp(150px, 14vw, 190px);
+  }
+  .nav-pill .ewa-logo {
+    max-width: 100%;
+  }
+
+  .nav-pill .desktop-nav {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.75rem, 1.6vw, 2rem);
+    min-width: 0;
+  }
+  .nav-pill .desktop-nav a {
+    width: auto;
+    font-size: clamp(14px, 1.15vw, 16px) !important;
+    font-weight: 400;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .nav-pill .desktop-nav .nav-item {
+    width: auto;
+  }
+
+  .nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+  }
+}
+
+/* round icon buttons (account, search, language) — desktop bar and phone bar */
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.nav-icon:hover,
+.nav-icon.is-on,
+.nav-icon[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.18);
+}
+.nav-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* search field that drops under the desktop bar */
+.nav-search {
+  display: grid;
+  grid-template-rows: 0fr;
+  max-width: 640px;
+  margin: 0.6rem auto 0;
+  margin-inline-end: max(0px, calc((100% - 1320px) / 2));
+  opacity: 0;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease;
+}
+.nav-search > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.nav-search.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.nav-search-form {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.1rem;
+  padding-inline: 1.1rem 0.35rem;
+  color: #fff;
+  background: rgba(19, 154, 157, 0.75);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 9999px;
+}
+.nav-search-form svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.nav-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  color: #fff;
+  font-size: 16px !important;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+.nav-search-form input::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+.nav-search-form button {
+  padding: 0.5rem 1.2rem;
+  color: #fff;
+  font-size: 15px !important;
+  font-weight: 700;
+  background: rgba(239, 89, 33, 1);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+.nav-search-form button:hover {
+  background: rgba(220, 72, 22, 1);
+}
+
+/* phones / tablets: search at the top of the opened menu */
+.mobile-search {
+  padding: 4px 0 14px;
+}
+
+/* phones / tablets: the bar is glass too, white edge all round once scrolled */
+@media (max-width: 1023px) {
+  .nav-mobile {
+    background: rgba(255, 255, 255, 0.1);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  #main-navigation.is-scrolled .nav-mobile {
+    background: rgba(19, 154, 157, 0.72);
+    border-color: rgba(255, 255, 255, 0.85);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 30px -16px rgba(0, 0, 0, 0.4);
+  }
+  .nav-mobile.open,
+  #main-navigation.is-scrolled .nav-mobile.open {
+    background: rgba(19, 154, 157, 0.97);
+  }
+  .nav-mobile-bar .nav-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .nav-mobile-bar .nav-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-mobile-bar .nav-icon {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =====================================================================
+   Liquid glass (Apple style) — on top of the glass bar above
+   - the background is bent like through thick glass (SVG filter #liquid-glass
+     in Header.tsx; Chrome / Edge — other browsers keep the plain frosted blur)
+   - light catches the rim (inset highlights) and a soft sheen follows the pointer
+   - a glass drop glides under the link you point at, stretching as it moves
+   ===================================================================== */
+@media (min-width: 1024px) {
+  .nav-pill {
+    --mx: 50%;
+    --my: 0%;
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: url(#liquid-glass) blur(10px) saturate(165%) brightness(1.05);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),     /* bright top rim */
+      inset 0 -1px 1px rgba(255, 255, 255, 0.18),    /* faint bottom rim */
+      inset 10px 0 18px -14px rgba(255, 255, 255, 0.7),  /* left lens edge */
+      inset -10px 0 18px -14px rgba(255, 255, 255, 0.7), /* right lens edge */
+      0 12px 32px -18px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* sheen that follows the pointer */
+  .nav-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(240px 120px at var(--mx) var(--my), rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .nav-pill:hover::after {
+    opacity: 1;
+  }
+  /* the bar gives a little, like a soft glass slab, when pressed */
+  .nav-pill:active {
+    transform: scale(0.995);
+  }
+
+  #main-navigation.is-scrolled .nav-pill {
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+      inset 10px 0 18px -14px rgba(255, 255, 255, 0.8),
+      inset -10px 0 18px -14px rgba(255, 255, 255, 0.8),
+      0 0 0 1px rgba(255, 255, 255, 0.35),
+      0 16px 36px -16px rgba(0, 0, 0, 0.45);
+  }
+
+  /* glass drop under the pointed / current link */
+  .nav-pill .desktop-nav {
+    position: relative;
+    isolation: isolate;
+  }
+  .nav-drop {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: -1;
+    height: 44px;
+    margin-top: -22px;
+    border-radius: 9999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1));
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+      0 6px 16px -8px rgba(0, 0, 0, 0.3);
+    -webkit-backdrop-filter: blur(6px) saturate(180%);
+    backdrop-filter: blur(6px) saturate(180%);
+    opacity: 0;
+    scale: 0.85 0.7;
+    pointer-events: none;
+    transition:
+      transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1),
+      width 0.55s cubic-bezier(0.34, 1.4, 0.64, 1),
+      opacity 0.25s ease,
+      scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .nav-drop.on {
+    opacity: 1;
+    scale: 1 1;
+  }
+  /* stretches and flattens while gliding, like a drop of liquid */
+  .nav-drop.on.moving {
+    scale: 1.12 0.82;
+  }
+  /* links sit above the drop; the page underline marker is replaced by the drop */
+  .nav-pill .desktop-nav a.active {
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .nav-pill .desktop-nav > a:hover,
+  .nav-pill .desktop-nav .nav-anchor > a:hover {
+    opacity: 1;
+  }
+
+  /* icons: a small glass bubble on hover, squish on press */
+  .nav-pill .nav-icon {
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .nav-pill .nav-icon:hover,
+  .nav-pill .nav-icon.is-on {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 4px 12px -6px rgba(0, 0, 0, 0.3);
+    transform: scale(1.08);
+  }
+  .nav-pill .nav-icon:active {
+    transform: scale(0.92);
+  }
+}
+
+/* phones / tablets: same bending glass and rim light on the bar */
+@media (max-width: 1023px) {
+  .nav-mobile {
+    backdrop-filter: url(#liquid-glass) blur(10px) saturate(165%) brightness(1.05);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.55),
+      inset 8px 0 16px -12px rgba(255, 255, 255, 0.6),
+      inset -8px 0 16px -12px rgba(255, 255, 255, 0.6);
+  }
+  .nav-mobile-bar .nav-icon:active {
+    transform: scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill,
+  .nav-pill::before,
+  .nav-pill::after,
+  .nav-drop,
+  .nav-search,
+  .nav-icon {
+    transition: none !important;
+  }
+  .nav-drop.on.moving {
+    scale: 1 1;
+  }
+}
+
+/* =====================================================================
+   One liquid glass for everything in the menu: the bar, the gliding drop
+   under the links, and the dropdown panels. Same fill, rim light, white
+   edge and bending blur — set once here (--lg-*), teal-tinted for all of
+   them once the page is scrolled.
+   ===================================================================== */
+#main-navigation {
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.1));
+  --lg-edge: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 14%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.4) 86%, rgba(255, 255, 255, 0.95) 100%);
+  --lg-rim:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    inset 10px 0 18px -14px rgba(255, 255, 255, 0.75),
+    inset -10px 0 18px -14px rgba(255, 255, 255, 0.75);
+  --lg-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.4);
+}
+#main-navigation.is-scrolled {
+  --lg-fill: linear-gradient(180deg, rgba(43, 172, 174, 0.84), rgba(19, 154, 157, 0.74));
+  --lg-edge: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85));
+  --lg-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 1024px) {
+  /* the bar: content on top, glass on the .nav-glass layer */
+  .nav-pill {
+    isolation: isolate;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--lg-shadow);
+  }
+  #main-navigation.is-scrolled .nav-pill {
+    background: none;
+    box-shadow: var(--lg-shadow);
+  }
+  .nav-glass,
+  .nav-dropdown-panel {
+    background: var(--lg-fill);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: url(#liquid-glass) blur(10px) saturate(165%) brightness(1.05);
+    box-shadow: var(--lg-rim);
+    transition: background 0.35s ease;
+  }
+  .nav-glass {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  /* white edge ring + pointer sheen stay above the glass layer */
+  .nav-pill::before {
+    background: var(--lg-edge);
+    z-index: 0;
+  }
+  .nav-pill::after {
+    z-index: 0;
+  }
+  .nav-pill > :not(.nav-glass) {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* the drop under the links: same glass, a little brighter so it stands out on the bar */
+  .nav-drop {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+    box-shadow: var(--lg-rim), 0 6px 16px -8px rgba(0, 0, 0, 0.3);
+  }
+
+  /* dropdown panels: the same glass as the bar, with its white edge */
+  .nav-dropdown-panel {
+    position: relative;
+    gap: 0.2rem;
+    padding: 1rem;
+    border: 0;
+    border-radius: 1.75rem;
+    box-shadow: var(--lg-rim), 0 18px 40px -20px rgba(0, 0, 0, 0.4);
+  }
+  .nav-dropdown-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--lg-edge);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  /* links in the panel: a small glass drop on hover, like the bar */
+  .desktop-nav .nav-dropdown a {
+    position: relative;
+    padding: 0.55rem 1rem;
+    border-radius: 9999px;
+    font-size: 16px !important;
+    transition:
+      background-color 0.25s ease,
+      box-shadow 0.25s ease,
+      scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .desktop-nav .nav-dropdown a:hover,
+  .desktop-nav .nav-dropdown a:focus-visible {
+    color: #fff;
+    translate: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.7),
+      inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+      0 6px 14px -8px rgba(0, 0, 0, 0.3);
+    scale: 1.03;
+  }
+  [dir="rtl"] .desktop-nav .nav-dropdown a:hover,
+  [dir="rtl"] .desktop-nav .nav-dropdown a:focus-visible {
+    translate: none;
+  }
+  .desktop-nav .nav-dropdown a:active {
+    scale: 0.97;
+  }
+  /* the panel opens with a soft liquid bounce */
+  .nav-dropdown {
+    transition: opacity 0.22s ease, translate 0.45s cubic-bezier(0.34, 1.45, 0.64, 1),
+      scale 0.45s cubic-bezier(0.34, 1.45, 0.64, 1), visibility 0s linear 0.45s;
+  }
+}
+
+/* phones / tablets: the bar and its opened menu use the same glass */
+@media (max-width: 1023px) {
+  .nav-mobile {
+    background: var(--lg-fill);
+    border: 0;
+    box-shadow: var(--lg-rim), 0 0 0 1px rgba(255, 255, 255, 0.6), var(--lg-shadow);
+  }
+  #main-navigation.is-scrolled .nav-mobile {
+    background: var(--lg-fill);
+    border: 0;
+    box-shadow: var(--lg-rim), 0 0 0 1px rgba(255, 255, 255, 0.85), var(--lg-shadow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-glass,
+  .nav-dropdown,
+  .desktop-nav .nav-dropdown a {
+    transition: none !important;
+  }
+}
+
+/* =====================================================================
+   Edge lights: two bright streaks on the bar's white edge — at the left and
+   right ends at the top of the page, travelling round the edge as the page
+   scrolls (positions from Header.tsx: --e1x/--e1y and --e2x/--e2y).
+   Readability at the top: a light teal tint in the glass and a soft shadow
+   under the logo and links, so they read over bright banner photos.
+   ===================================================================== */
+#main-navigation {
+  --lg-fill: linear-gradient(180deg, rgba(19, 154, 157, 0.34), rgba(19, 154, 157, 0.2));
+  --edge-base: rgba(255, 255, 255, 0.22);
+  --edge-lights:
+    radial-gradient(70px 70px at var(--e1x, 100%) var(--e1y, 50%), rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70px 70px at var(--e2x, 0%) var(--e2y, 50%), rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 70%);
+}
+#main-navigation.is-scrolled {
+  --edge-base: rgba(255, 255, 255, 0.4);
+}
+
+@media (min-width: 1024px) {
+  .nav-pill::before {
+    background: var(--edge-lights), linear-gradient(var(--edge-base), var(--edge-base));
+  }
+  /* logo and links readable on bright photos */
+  .nav-pill .desktop-nav a,
+  .nav-pill .nav-icon {
+    text-shadow: 0 1px 3px rgba(0, 40, 42, 0.45);
+  }
+  .nav-pill .nav-icon svg,
+  .nav-pill-logo img {
+    filter: drop-shadow(0 1px 2px rgba(0, 40, 42, 0.45));
+  }
+}
+
+/* phones / tablets: the same moving lights on the bar's edge */
+@media (max-width: 1023px) {
+  .nav-mobile {
+    position: relative;
+    box-shadow: var(--lg-rim), var(--lg-shadow);
+  }
+  #main-navigation.is-scrolled .nav-mobile {
+    box-shadow: var(--lg-rim), var(--lg-shadow);
+  }
+  .nav-mobile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: var(--edge-lights), linear-gradient(var(--edge-base), var(--edge-base));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .nav-mobile-logo img,
+  .nav-mobile-bar .nav-icon svg {
+    filter: drop-shadow(0 1px 2px rgba(0, 40, 42, 0.45));
+  }
+}
+
+/* =====================================================================
+   Edge = glare only (as in the design): no white line along the top or
+   bottom of the bar — just the two soft glares, which sit on the left and
+   right ends at the top of the page and glide round the edge on scroll.
+   ===================================================================== */
+#main-navigation,
+#main-navigation.is-scrolled {
+  --edge-base: rgba(255, 255, 255, 0);
+  /* no rim lines on the glass either (they drew a faint top / bottom line) */
+  --lg-rim: 0 0 0 0 rgba(255, 255, 255, 0);
+  --edge-lights:
+    radial-gradient(90px 80px at var(--e1x, 100%) var(--e1y, 50%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(90px 80px at var(--e2x, 0%) var(--e2y, 50%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 72%);
+}
+/* the dropdown panels keep a light edge of their own so they stay outlined */
+@media (min-width: 1024px) {
+  .nav-dropdown-panel {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 18px 40px -20px rgba(0, 0, 0, 0.4);
+  }
+  .nav-drop {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), 0 6px 16px -8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* The glare shape has to be built ON the element that holds the positions (--e1x … set by
+   Header.tsx on .nav-pill / .nav-mobile) — a custom property using var() is resolved where it
+   is declared, so declaring it on #main-navigation froze the glares at their start points. */
+.nav-pill,
+.nav-mobile {
+  --edge-lights:
+    radial-gradient(90px 80px at var(--e1x, 100%) var(--e1y, 50%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(90px 80px at var(--e2x, 0%) var(--e2y, 50%), rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.35) 40%, rgba(255, 255, 255, 0) 72%);
+}
+
+/* softer glares (the full-white one read too strong, most of all on the right end) */
+.nav-pill,
+.nav-mobile {
+  --edge-lights:
+    radial-gradient(80px 70px at var(--e1x, 100%) var(--e1y, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 42%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(80px 70px at var(--e2x, 0%) var(--e2y, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 42%, rgba(255, 255, 255, 0) 72%);
 }

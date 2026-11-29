@@ -49,6 +49,11 @@ export const en = {
     welcome: "Welcome,",
     signIn: "Sign in",
     hello: "Hello,",
+    /** icons in the menu bar */
+    account: "My account",
+    search: "Search",
+    searchPlaceholder: "Search for a program...",
+    searchGo: "Search",
   },
 
   footer: {

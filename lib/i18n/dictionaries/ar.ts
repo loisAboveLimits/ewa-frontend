@@ -48,6 +48,10 @@ export const ar: Dictionary = {
     welcome: "مرحبًا،",
     signIn: "تسجيل الدخول",
     hello: "أهلًا،",
+    account: "حسابي",
+    search: "بحث",
+    searchPlaceholder: "ابحث عن برنامج...",
+    searchGo: "بحث",
   },
 
   footer: {
