@@ -1,4 +1,5 @@
-/* Set --pano-bg to the section's background colour if it isn't white */
+/* Board of Directors (Directors.tsx) — and the hover panel shared with Our Management (Management.tsx).
+   Set --pano-bg to the section's background colour if it isn't white. */
 .panorama {
   --pano-bg: #fff;
   --arc: 36px; /* how deep the top/bottom curve cuts in at the centre */
@@ -9,22 +10,17 @@
 }
 
 .swiper {
-  perspective: 1200px;
   overflow: visible !important;
 }
 
-.slide {
-  transform-style: preserve-3d;
-}
-
+/* flat cards: the curve is a clip-path on the frame (paintPanoramaFlat) — the photo isn't stretched */
 .card {
+  position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  transform-origin: center;
-  backface-visibility: hidden;
-  transition-property: transform;
+  transition-property: clip-path;
   transition-timing-function: ease;
-  will-change: transform;
+  will-change: clip-path;
 }
 
 .img {
@@ -32,9 +28,84 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top; /* keep the faces in view */
   user-select: none;
+  transition: transform 0.6s ease;
 }
 
+/* ---------- hover panel: name and position (both sliders) ----------
+   Teal from the bottom of the photo, fading out upwards, with the name and position centred
+   at the bottom — slides up into place on hover (always shown on touch screens). */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  padding: 1rem 0.9rem clamp(1.4rem, 13%, 2.4rem); /* bottom clears the board's curved edge */
+  /* strong behind the text, gone before the face so the person stays clear */
+  background: linear-gradient(to top, rgba(19, 153, 156, 0.95) 0%, rgba(19, 153, 156, 0.8) 22%, rgba(19, 153, 156, 0.25) 42%, rgba(19, 153, 156, 0) 58%);
+  color: #fff;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12%);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none; /* drag the photo through it */
+}
+
+.overlayName {
+  margin: 0;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem) !important;
+  line-height: 1.2 !important;
+  color: #fff !important;
+  transform: translateY(8px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.overlayRole {
+  margin: 0;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(0.78rem, 0.9vw, 0.9rem) !important;
+  line-height: 1.3 !important;
+  color: #fff !important;
+  opacity: 0.92;
+  transform: translateY(8px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+
+.host:hover .overlay,
+.host:focus-within .overlay {
+  opacity: 1;
+  transform: none;
+}
+.host:hover .overlayName,
+.host:hover .overlayRole,
+.host:focus-within .overlayName,
+.host:focus-within .overlayRole {
+  transform: none;
+}
+.host:hover .img,
+.host:focus-within .img {
+  transform: scale(1.05);
+}
+
+/* while a strip is dragged: no panels, no zoom */
+.dragging .host:hover .overlay { opacity: 0; transform: translateY(12%); }
+.dragging .host:hover .img { transform: none; }
+
+/* phones / tablets (no hover): the panel is always shown */
+@media (hover: none) {
+  .overlay { opacity: 1; transform: none; }
+  .overlayName, .overlayRole { transform: none; }
+}
+
+/* ---------- board: curved top and bottom ---------- */
 /* White ellipses that bow into the strip at the middle */
 .arc {
   position: absolute;
@@ -108,4 +179,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none !important; }
+  .overlay, .overlayName, .overlayRole, .img { transition: opacity 0.2s ease !important; transform: none !important; }
 }

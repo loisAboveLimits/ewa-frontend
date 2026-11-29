@@ -18,12 +18,15 @@ export default function LogoTickerSlider({
   label,
   speed = 3000,
   scale = 1,
+  perView,
 }: {
   images: GalleryImage[];
   label: string;
   speed?: number;
   /** Logo size compared with the normal size, e.g. 0.97 = 3% smaller. */
   scale?: number;
+  /** Extra breakpoints: screen width → logos across, e.g. { 1400: 6, 1750: 7 }. */
+  perView?: Record<number, number>;
 }) {
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -53,7 +56,10 @@ export default function LogoTickerSlider({
         speed={speed}
         allowTouchMove={false}
         autoplay={reduceMotion ? false : { delay: 0, disableOnInteraction: false }}
-        breakpoints={{ 768: { slidesPerView: 5, spaceBetween: 16 } }}
+        breakpoints={{
+          768: { slidesPerView: 5, spaceBetween: 16 },
+          ...Object.fromEntries(Object.entries(perView ?? {}).map(([w, n]) => [w, { slidesPerView: n, spaceBetween: 16 }])),
+        }}
       >
         {items.map((image, i) => (
           <SwiperSlide key={`${image.src}-${i}`} aria-hidden={i >= images.length || undefined}>

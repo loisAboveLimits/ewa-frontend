@@ -698,6 +698,12 @@ html[data-loading="true"] body > :not(header):not(.ewa-preloader):not(script) {
 /* ---------- partner logo ticker (components/ui/LogoTicker.tsx) ----------
    Constant speed instead of Swiper's ease-out between slides */
 .logo-ticker .swiper-wrapper { transition-timing-function: linear !important; }
+/* About › Sponsors: logos at most 90px tall on large screens (kept in proportion) */
+@media (min-width: 1024px) {
+  #sponsors .logo-ticker img { max-height: 90px; object-fit: contain; }
+  /* 20px closer together: 6px instead of 16px padding on each side of a logo */
+  #sponsors .logo-ticker .swiper-slide > div { padding-inline: 6px; }
+}
 
 /* DrupalSection with showTitle/showSubTitle off renders <div class="drpl-view-section">…</div>.
    display: contents lets the Drupal markup take part in the parent's layout (flex/grid gaps),
@@ -1181,3 +1187,153 @@ section.banner:has(.home-hero-title) .banner-bg::after {
   width: .6rem; height: .6rem; border-radius: 999px; background: #F07B52;
 }
 .program-content a { color: #F07B52; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ------------------------------------------------------------------ */
+/* About › Our Team › Chairman Message (components/about/ChairmanMessage.tsx) */
+/* Design: title + name centred over a teal card that starts in line   */
+/* with the "Our Team" text; the round photo sits over the card's top  */
+/* end corner and sticks out past it; big light-orange quotes outside  */
+/* the card's top start and bottom end corners.                        */
+/* ------------------------------------------------------------------ */
+.cm-msg {
+  --d: 150px;            /* photo diameter */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+}
+.cm-head { text-align: center; margin-bottom: 1.5rem; }
+.cm-title {
+  color: #3aa5a6;
+  font-weight: 700;
+  font-size: 30px !important;
+  line-height: 1.15 !important;
+}
+.cm-name {
+  margin-top: .4rem;
+  color: #3aa5a6;
+  font-weight: 700;
+  font-size: 16px !important;
+}
+
+.cm-photo {
+  order: -1;
+  position: relative;
+  z-index: 3;
+  width: var(--d);
+  aspect-ratio: 1;
+  margin: 0 auto 1.25rem;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #3e8f90;
+}
+/* the chairman stands on the right of cm-msg.jpg: zoom in on him so his face is in the middle */
+.cm-photo img {
+  object-fit: cover;
+  object-position: 100% 0;
+  transform: scale(1.35);
+  transform-origin: 77% 46%;
+  scale: none !important; /* a portrait is never mirrored in Arabic (global rule flips images in RTL) */
+}
+
+.cm-card {
+  position: relative;
+  isolation: isolate;
+  padding: 2.5rem 1.5rem 2.25rem;
+  border-radius: 18px;
+  background: #5ab6b7;
+  color: #fff;
+  text-align: center;
+}
+/* oval dots along the top (public/imgs/bgs/chairman-message-bg.png — already fades out downwards) */
+.cm-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url("/imgs/bgs/chairman-message-bg.png") top center / 100% auto no-repeat;
+  pointer-events: none;
+}
+/* the dots are drawn for a wide card: on narrow screens keep them at their own size instead of shrinking */
+@media (max-width: 880px) {
+  .cm-card::before { background-size: 881px auto; }
+}
+[dir="rtl"] .cm-card::before { transform: scaleX(-1); }
+.cm-text { max-width: 640px; margin-inline: auto; }
+.cm-text p,
+.cm-text span { color: #fff !important; font-size: 15px !important; line-height: 1.5 !important; }
+.cm-text p { text-align: center !important; } /* also in Arabic (a global rule aligns paragraphs to the right) */
+.cm-text p + p { margin-top: .85em; }
+
+/* quotation marks */
+.cm-quote {
+  position: absolute;
+  z-index: 2;
+  color: #f9cdbd;
+  font-family: inherit; /* the site's sans font: heavy, slanted quotes like the design */
+  font-size: 110px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+.cm-quote-open { top: -.36em; inset-inline-start: .05em; }
+.cm-quote-close { bottom: -.6em; inset-inline-end: .05em; }
+[dir="rtl"] .cm-quote { transform: scaleX(-1); }
+
+/* from tablets: the design's layout */
+@media (min-width: 768px) {
+  .cm-msg {
+    --d: 180px;
+    display: block;
+    margin-top: 2rem;
+    /* in line with the "Our Team" text: leaf icon width + gap */
+    margin-inline-start: 46px;
+    padding-top: calc(var(--d) * .2);
+  }
+  /* card and title stop before the photo's middle, like the design */
+  .cm-head,
+  .cm-card { margin-inline-end: calc(var(--d) * .45); }
+  .cm-head { margin-bottom: 1.75rem; }
+  .cm-title { font-size: 36px !important; }
+  .cm-name { font-size: 18px !important; }
+  .cm-photo {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+    margin: 0;
+  }
+  .cm-card { padding: 3rem 9% 2.75rem; border-radius: 20px; }
+  .cm-text { max-width: none; }
+  .cm-text p,
+  .cm-text span { font-size: 16px !important; }
+  .cm-quote { font-size: 150px; }
+  .cm-quote-open { top: -.32em; inset-inline-start: -.22em; }
+  .cm-quote-close { bottom: -.6em; inset-inline-end: -.38em; }
+}
+@media (min-width: 1024px) {
+  .cm-msg { margin-inline-start: 56px; }
+}
+@media (min-width: 1100px) {
+  .cm-msg { --d: 230px; }
+  .cm-head { margin-bottom: 2rem; }
+  .cm-title { font-size: 46px !important; }
+  .cm-name { font-size: 21px !important; }
+  .cm-card { padding: 3.5rem 10% 3.25rem; border-radius: 22px; }
+  .cm-text p,
+  .cm-text span { font-size: 18px !important; }
+  .cm-quote { font-size: 210px; }
+}
+
+/* About › "Board of Directors" and "Our Management" titles (design: teal, light, italic, start-aligned) */
+.team-heading {
+  margin: 0;
+  color: #1a9fa1;
+  font-style: italic;
+  font-weight: 300 !important;
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  line-height: 1.2 !important;
+  text-align: start;
+}

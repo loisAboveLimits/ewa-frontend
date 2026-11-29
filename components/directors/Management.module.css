@@ -1,0 +1,44 @@
+/* Our Management (Management.tsx): tall portrait cards, white vignette on both sides.
+   Set --strip-bg to the section's background colour if it isn't white. */
+.strip {
+  --strip-bg: #fff;
+  --fade: 14%; /* width of the white fade at each side */
+  position: relative;
+  overflow: hidden;
+}
+
+/* white vignettes over the cards at both ends (they don't block dragging) */
+.strip::before,
+.strip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: var(--fade);
+  pointer-events: none;
+}
+.strip::before {
+  left: 0;
+  background: linear-gradient(to right, var(--strip-bg) 0%, color-mix(in srgb, var(--strip-bg) 75%, transparent) 35%, transparent 100%);
+}
+.strip::after {
+  right: 0;
+  background: linear-gradient(to left, var(--strip-bg) 0%, color-mix(in srgb, var(--strip-bg) 75%, transparent) 35%, transparent 100%);
+}
+
+.swiper {
+  overflow: visible !important;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 3 / 5; /* tall portraits like the design */
+  overflow: hidden;
+  background: #8ccbcb;
+}
+
+@media (max-width: 767px) {
+  .strip { --fade: 10%; }
+  .card { aspect-ratio: 3 / 4.4; }
+}

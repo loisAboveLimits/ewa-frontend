@@ -189,10 +189,16 @@ export const en = {
     chairmanA: "Chairman",
     chairmanB: "Message",
     chairmanAlt: "Chairman",
+    chairmanTitle: "Chairman Message",
+    chairmanName: "Eng. Thamer bin Saud Al-Sharhan",
     chairmanHeading: "Welcome to our learning, teaching, and training programs.",
-    chairmanText:
+    chairmanMessage: [
+      "It is a pleasure and an honor to address you on behalf of The Energy and Water Academy (EWA). I strongly believe that investing in human capital is the foundation of sustainable progress. Our commitment to developing highly skilled national professionals reflects our vision of supporting the Kingdom's growing energy and water sectors through excellence in technical and vocational education.",
+      "As we continue to strengthen our partnerships with industry leaders, we remain focused on delivering innovative training programs that meet evolving market needs. Together, we aim to create lasting opportunities, empower future generations, and contribute to the ambitions of Saudi Vision 2030.",
+    ],    chairmanText:
       "It is a pleasure and an honor to address you on behalf of The Energy and Water Academy (EWA). I strongly believe that there can be no…",
     boardTitle: "Board of Directors",
+    managementTitle: "Our Management",
     timelineTitle: "Academic Timeline",
     timelineText: "Download our EWA Academic Calendar YYYY-YYYY for your copy and information.",
     sponsorsTitle: "Sponsors",

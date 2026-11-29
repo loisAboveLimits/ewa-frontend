@@ -24,6 +24,8 @@ export type TeamMember = {
   /** Content field (HTML), "" when empty */
   html: string;
   href: string;
+  /** Team Type term name in the requested language (e.g. "Board Member" / "عضو مجلس الإدارة"), "" when none */
+  teamType: string;
 };
 
 /** Same rule as the Drupal module's Slug::make — used only if an older module sends no slug. */
@@ -45,6 +47,7 @@ function toMember(m: TeamJson): TeamMember {
     imageAlt: m.image?.alt || name,
     html: m.content ? drupalHtml(m.content) : "",
     href: teamPath(slug),
+    teamType: typeof m.fields?.field_team_type === "string" ? (m.fields.field_team_type as string) : "",
   };
 }
 
@@ -78,4 +81,26 @@ export async function getTeamMembers(locale: Locale): Promise<TeamMember[] | nul
     console.error("Drupal team members could not be loaded", error);
     return null;
   }
+}
+
+/** Team Types (English names in Drupal, vocabulary "teams") shown in each About page slider. "Employee" is in neither. */
+const BOARD_TYPES = ["Board Member"];
+const MANAGEMENT_TYPES = ["Management", "CEO"];
+
+export type TeamGroups = { board: TeamMember[]; management: TeamMember[] };
+
+/**
+ * Team members split for the About page: Board of Directors and Our Management, in the visitor's
+ * language, oldest first. The Team Type is read from the English list (the Arabic list has the
+ * Arabic term names). null when Drupal can't be reached.
+ */
+export async function getTeamGroups(locale: Locale): Promise<TeamGroups | null> {
+  const members = await getTeamMembers(locale);
+  if (!members) return null;
+  const english = locale === "en" ? members : await getTeamMembers("en");
+  const typeOf = new Map((english ?? []).map((m) => [m.id, m.teamType]));
+  const nid = (m: TeamMember) => Number(m.id.replace(/\D/g, "")) || 0;
+  const sorted = [...members].sort((a, b) => nid(a) - nid(b));
+  const inTypes = (types: string[]) => (m: TeamMember) => types.includes(typeOf.get(m.id) ?? "");
+  return { board: sorted.filter(inTypes(BOARD_TYPES)), management: sorted.filter(inTypes(MANAGEMENT_TYPES)) };
 }

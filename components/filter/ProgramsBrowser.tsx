@@ -241,53 +241,37 @@ export default function ProgramsBrowser({ programs, filters }: ProgramsBrowserPr
 }
 
 /* ------------------------------------------------------------------ */
-/* Pagination: ‹ 1 2 3 4 ›  (long lists: 1 … 4 5 6 … 12)              */
+/* Pagination: one tilted oval dot per page (teal = current page),     */
+/* the same oval dots as the sliders on the rest of the site           */
 /* ------------------------------------------------------------------ */
-function pageList(page: number, count: number): (number | "gap")[] {
-  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
-  const out: (number | "gap")[] = [1];
-  const start = Math.max(2, page - 1);
-  const end = Math.min(count - 1, page + 1);
-  if (start > 2) out.push("gap");
-  for (let n = start; n <= end; n++) out.push(n);
-  if (end < count - 1) out.push("gap");
-  out.push(count);
-  return out;
-}
-
 function Pagination({ page, count, onChange }: { page: number; count: number; onChange: (n: number) => void }) {
   const { t } = useI18n();
-  const arrow = "grid size-10 place-items-center rounded-full border-2 border-[#139a9d] text-[#139a9d] transition hover:bg-[#139a9d] hover:text-white disabled:pointer-events-none disabled:opacity-30";
   return (
-    <nav aria-label={t.programs.pagination} className="mt-10 flex items-center justify-center gap-1.5 sm:gap-2">
-      <button type="button" className={arrow} onClick={() => onChange(page - 1)} disabled={page === 1} aria-label={t.programs.previous}>
-        <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m15 6-6 6 6 6" />
-        </svg>
-      </button>
-      {pageList(page, count).map((n, i) =>
-        n === "gap" ? (
-          <span key={`gap-${i}`} className="w-6 text-center text-[#139a9d]" aria-hidden="true">…</span>
-        ) : (
-          <button
-            key={n}
-            type="button"
-            onClick={() => onChange(n)}
-            aria-current={n === page ? "page" : undefined}
-            aria-label={fmt(t.programs.pageN, { n })}
-            className={`grid h-10 min-w-10 place-items-center rounded-full px-2 text-[16px]! font-bold transition ${
-              n === page ? "bg-[#139a9d] text-white shadow-[0_4px_12px_rgba(19,154,157,0.35)]" : "text-[#139a9d] hover:bg-[#eaf4f4]"
-            }`}
-          >
-            {n}
-          </button>
-        )
-      )}
-      <button type="button" className={arrow} onClick={() => onChange(page + 1)} disabled={page === count} aria-label={t.programs.next}>
-        <svg viewBox="0 0 24 24" className="size-5 rtl:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m9 6 6 6-6 6" />
-        </svg>
-      </button>
+    <nav aria-label={t.programs.pagination} className="mt-10 flex items-center justify-center">
+      <ul className="flex flex-wrap items-center justify-center gap-y-2">
+        {Array.from({ length: count }, (_, i) => i + 1).map((n) => {
+          const current = n === page;
+          return (
+            <li key={n}>
+              {/* 28×32 tap target around the 22×14 dot, so the dots sit close like the design */}
+              <button
+                type="button"
+                onClick={() => onChange(n)}
+                aria-current={current ? "page" : undefined}
+                aria-label={fmt(t.programs.pageN, { n })}
+                className="prog-dot group grid h-8 w-7 cursor-pointer place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#139a9d]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-[14px] w-[22px] -rotate-[35deg] rounded-[50%] transition-[background-color,transform] duration-300 ${
+                    current ? "scale-110 bg-[#139a9d]" : "bg-[#c9c9c9] group-hover:bg-[#9fcfcf]"
+                  }`}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

@@ -18,6 +18,7 @@ export default async function LogoTicker({
   alt,
   speed = 3000,
   scale = 1,
+  perView,
 }: {
   /** Node id of the Partners & Accreditations content whose gallery to show. */
   nid?: string | number;
@@ -29,6 +30,8 @@ export default async function LogoTicker({
   speed?: number;
   /** Logo size compared with the normal size, e.g. 0.97 = 3% smaller. */
   scale?: number;
+  /** More logos across on wide screens: { 1400: 6 } = 6 logos from 1400px. Default 2, and 5 from 768px. */
+  perView?: Record<number, number>;
 }) {
   const drupal = nid != null ? await getGallery(await getLocale(), nid) : [];
 
@@ -37,5 +40,5 @@ export default async function LogoTicker({
     : logos.map((n) => ({ src: `/imgs/partners/partner${n}.svg`, alt }));
 
   if (!images.length) return null;
-  return <LogoTickerSlider images={images} label={alt} speed={speed} scale={scale} />;
+  return <LogoTickerSlider images={images} label={alt} speed={speed} scale={scale} perView={perView} />;
 }

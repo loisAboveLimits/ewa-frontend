@@ -1,14 +1,14 @@
 import Image from "next/image";
-import DrupalDirectors from "@/components/directors/DrupalDirectors";
+import DrupalDirectors, { DrupalManagement } from "@/components/directors/DrupalDirectors";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import LogoTicker from "@/components/ui/LogoTicker";
-import ArrowLink from "@/components/ui/ArrowLink";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 
 import DrupalContent from "@/components/drupal/DrupalContent";
 import DrupalSection from "@/components/drupal/DrupalSection";
+import ChairmanMessage from "@/components/about/ChairmanMessage";
 
 export const generateMetadata = () => pageMetadata("about");
 
@@ -148,92 +148,44 @@ export default async function About() {
 
 
 
-      {/*<!--team-->*/}
-        <DrupalSection 
-          nid={32} 
-          id="values" 
-          showSubTitle={false} 
-          showTitle={false}
-          fallback={
-            <section id="chairman" className="relative">
-
-              <div className="spacer-40"></div>
-
-              <div className="container mx-auto px-4">
-
-                <SectionTitle>{a.teamTitle}</SectionTitle>
-
-                <div className="spacer-20"></div>
-
-                <div className="flex flex-col md:flex-row items-stretch gap-6">
-
-                  {/* Start column */}
-                  <div className="w-full md:w-1/2 relative min-h-[300px] md:min-h-0">
-
-                    <Image
-                      src="/imgs/others/cm-msg.jpg"
-                      alt={a.chairmanAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover box"
-                    />
-
-                    <div className="absolute top-[15%] start-[5%] z-10">
-                      <h4 className="font-bold text-[30px] md:text-[40px] text-white leading-none">
-                        {a.chairmanA}<br />{a.chairmanB}
-                      </h4>
-                    </div>
-
-                  </div>
-
-                  {/* End column */}
-                  <div className="w-full md:w-1/2">
-
-                    <div className="box box-green px-6 py-10 md:px-8 md:py-12 h-full flex flex-col">
-
-                      <h4 className="font-bold text-white text-[24px] md:text-[30px]">{a.chairmanHeading}</h4>
-
-                      <div className="spacer-20"></div>
-
-                      <p>{a.chairmanText}</p>
-
-                      <div className="spacer-20"></div>
-
-                      <div className="flex justify-end mt-auto">
-                        <ArrowLink href="#">{t.common.readMore}</ArrowLink>
-                      </div>
-
-                    </div>
-                  </div>
-
-                </div>
-
-              </div>
-
-              <div className="spacer-40"></div>
-            </section>
-          }
-
-         />
+      {/*<!--team: Chairman Message (components/about/ChairmanMessage.tsx; the message comes from the
+          chairman's Drupal Team entry)-->*/}
+      <ChairmanMessage />
 
 
 
-      {/*<!--directors-->*/}
+      {/*<!--directors: Drupal Team content, Team Type "Board Member" — panorama, photos not stretched-->*/}
       <section id="directors" className="relative">
         <div className="spacer-40"></div>
 
-        <h2 className="text-center font-bold fnt-orange text-[28px] md:text-[35px]">{a.boardTitle}</h2>
+        {/* teal, light italic, aligned to the start of the content (design) — .team-heading in app/custom.css */}
+        <div className="container mx-auto px-4">
+          <h2 className="team-heading">{a.boardTitle}</h2>
+        </div>
 
         <div className="spacer-40"></div>
 
-        {/* board photos from Drupal "Team" content (built-in photos if Drupal has none) */}
         <DrupalDirectors />
+
+        <div className="spacer-40"></div>
+      </section>
+
+      {/*<!--management: Team Type "Management" / "CEO" — slider with white fades at both sides-->*/}
+      <section id="management" className="relative">
+        {/* teal, light italic, aligned to the start of the content (design) — .team-heading in app/custom.css */}
+        <div className="container mx-auto px-4">
+          <h2 className="team-heading">{a.managementTitle}</h2>
+        </div>
+
+        <div className="spacer-40"></div>
+
+        <DrupalManagement />
 
         <div className="spacer-80"></div>
       </section>
 
 
-      {/*<!--timeline-->*/}
+      {/*<!--timeline-->
 
         <DrupalSection 
           nid={36} 
@@ -266,7 +218,7 @@ export default async function About() {
 
          />      
 
-
+    */}
 
       {/*<!--sponsors-->*/}
       <section id="sponsors">
@@ -280,7 +232,7 @@ export default async function About() {
 
         {/* all 12 partner logos in one ticker: right → left in English, left → right in Arabic */}
         {/*<LogoTicker logos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} alt={t.common.partner} />*/}
-        <LogoTicker nid={22}  alt={t.common.partner} />
+        <LogoTicker nid={22} alt={t.common.partner} perView={{ 1400: 6, 1750: 7 }} />
         <div className="spacer-40"></div>
       </section>
 
