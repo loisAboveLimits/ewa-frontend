@@ -60,10 +60,10 @@ const copy: Localized<{
   },
 };
 
-/** My Profile (/users/dashboard/profile) — the signed-in Drupal account. */
+/** My Profile (/portals/dashboard/profile) — the signed-in Drupal account. */
 export default async function MyProfile() {
   const { locale, t } = await getI18n();
-  const user = await requireTrainee(locale, "/users/dashboard/profile");
+  const user = await requireTrainee(locale, "/portals/dashboard/profile");
   if (!user) return null; // Drupal unreachable — notice in layout
   const c = copy[locale];
   const name = user.display_name || user.name;

@@ -16,12 +16,12 @@ const intro: Localized<string> = {
 };
 
 /**
- * Apply for a course (/users/dashboard/apply) — signed-in trainees only (layout.tsx checks the
+ * Apply for a course (/portals/dashboard/apply) — signed-in trainees only (layout.tsx checks the
  * session). Visitors who are signed in and open /join/registration are sent here (proxy.ts).
  */
 export default async function ApplyCourse() {
   const { locale, t } = await getI18n();
-  const user = await requireTrainee(locale, "/users/dashboard/apply");
+  const user = await requireTrainee(locale, "/portals/dashboard/apply");
   if (!user) return null; // Drupal unreachable — notice in layout
 
   // programs already on the account → their course ids (shown as "Applied")

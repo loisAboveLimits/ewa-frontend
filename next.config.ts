@@ -28,6 +28,11 @@ const nextConfig: NextConfig = {
       { source: "/why/programs/:path*", destination: "/programs/:path*", permanent: true },
       { source: "/:lang(en|ar)/why/programs", destination: "/:lang/programs", permanent: true },
       { source: "/:lang(en|ar)/why/programs/:path*", destination: "/:lang/programs/:path*", permanent: true },
+      // EWA Users moved from /users to /portals (the menu's "EWA Portals"), with the trainee dashboard
+      { source: "/users", destination: "/portals", permanent: true },
+      { source: "/users/:path*", destination: "/portals/:path*", permanent: true },
+      { source: "/:lang(en|ar)/users", destination: "/:lang/portals", permanent: true },
+      { source: "/:lang(en|ar)/users/:path*", destination: "/:lang/portals/:path*", permanent: true },
     ];
   },
   async rewrites() {

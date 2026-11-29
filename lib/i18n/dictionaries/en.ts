@@ -34,7 +34,7 @@ export const en = {
       about: "About EWA",
       why: "Why EWA",
       community: "EWA Community",
-      users: "EWA Users",
+      users: "EWA Portals",
       join: "EWA Join",
       contact: "Contact",
     },
@@ -111,7 +111,7 @@ export const en = {
     why: { title: "Why EWA", desc: "More Than Just An Academy" },
     programs: { title: "Our Programs", desc: "Building Skills, Creating Opportunities" },
     community: { title: "EWA Community", desc: "Harbored By Success" },
-    users: { title: "EWA Users", desc: "A Seamless Experience with EWA" },
+    users: { title: "EWA Portals", desc: "A Seamless Experience with EWA" },
     join: { title: "EWA Join", desc: "Become Part of Success" },
     contact: { title: "Contact Us", desc: "Always Stay Connected" },
     rules: { title: "Rules and Regulations", desc: "Policies To Make EWA Stronger" },
@@ -202,6 +202,9 @@ export const en = {
     timelineTitle: "Academic Timeline",
     timelineText: "Download our EWA Academic Calendar YYYY-YYYY for your copy and information.",
     sponsorsTitle: "Sponsors",
+    sponsorsDesc: "Our sponsors share our commitment to building a skilled national workforce for the energy and water sectors. Their support funds training, scholarships and hands-on programs for the next generation of technicians.",
+    sponsorsCtaTitle: "Interested in Being a Sponsor?",
+    sponsorsCta: "Become a Sponsor",
   },
 
   why: {

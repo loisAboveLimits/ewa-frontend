@@ -11,7 +11,7 @@ type CourseCopy = Dictionary["registration"]["courses"];
 
 /**
  * "Your Courses" + "Choose Your Courses" (search, filter by field, add / remove) with the submit
- * button — put it inside a <form>. Used by Apply for a course (/users/dashboard/apply).
+ * button — put it inside a <form>. Used by Apply for a course (/portals/dashboard/apply).
  * `applied`: course ids the trainee has already applied for (shown, can't be added again).
  */
 export default function CoursePicker({

@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 }
 
 /**
- * GET /api/auth/logout?lang=ar&next=/users/dashboard
+ * GET /api/auth/logout?lang=ar&next=/portals/dashboard
  * Used when Drupal says the session has ended (expired / signed out in Drupal): only clears this
  * site's sign-in cookies and opens the sign-in page, coming back to `next` after signing in.
  */

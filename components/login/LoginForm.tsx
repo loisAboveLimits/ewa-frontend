@@ -16,7 +16,7 @@ type LoginErrors = Partial<Record<"identifier" | "password" | "form", string>>;
 export default function LoginForm({
   registerHref = "/join/registration",
   forgotHref = "/forgot-password",
-  redirectTo = "/users/dashboard",
+  redirectTo = "/portals/dashboard",
 }: {
   registerHref?: string;
   forgotHref?: string;

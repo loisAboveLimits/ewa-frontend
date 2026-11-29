@@ -67,7 +67,7 @@ const copy: Localized<{
   },
 };
 
-/** Trainee Dashboard home (/users/dashboard). Banner, breadcrumbs and the trainee menu: layout.tsx. */
+/** Trainee Dashboard home (/portals/dashboard). Banner, breadcrumbs and the trainee menu: layout.tsx. */
 export default async function TraineeDashboard() {
   const { locale } = await getI18n();
   const user = await requireTrainee(locale);
@@ -102,7 +102,7 @@ export default async function TraineeDashboard() {
             </ul>
           </div>
         )}
-        <Link href="/users/dashboard/profile" className="mt-6 inline-block text-base font-bold text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
+        <Link href="/portals/dashboard/profile" className="mt-6 inline-block text-base font-bold text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
           {c.viewProfile}
         </Link>
       </TraineeCard>

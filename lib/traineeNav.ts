@@ -5,11 +5,11 @@ import type { Localized } from "@/lib/i18n/config";
 export type TraineeNavKey = "dashboard" | "apply" | "classes" | "teachers" | "schedule" | "profile";
 
 export const traineeNav: { key: TraineeNavKey; href: string }[] = [
-  { key: "dashboard", href: "/users/dashboard" },
-  { key: "apply", href: "/users/dashboard/apply" },
-  { key: "classes", href: "/users/dashboard/classes" },
-  { key: "schedule", href: "/users/dashboard/schedule" },
-  { key: "profile", href: "/users/dashboard/profile" },
+  { key: "dashboard", href: "/portals/dashboard" },
+  { key: "apply", href: "/portals/dashboard/apply" },
+  { key: "classes", href: "/portals/dashboard/classes" },
+  { key: "schedule", href: "/portals/dashboard/schedule" },
+  { key: "profile", href: "/portals/dashboard/profile" },
 ];
 
 export const traineeCopy: Localized<{

@@ -19,7 +19,7 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
 /* Registration creates a new trainee account only (courses are applied for later, signed in,
-   from the Trainee Dashboard: /users/dashboard/apply). One screen per stepper step. */
+   from the Trainee Dashboard: /portals/dashboard/apply). One screen per stepper step. */
 const STEPS = ["personal", "academic", "eligibility", "done"] as const;
 type StepKey = (typeof STEPS)[number];
 

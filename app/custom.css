@@ -1342,3 +1342,45 @@ section.banner:has(.home-hero-title) .banner-bg::after {
   line-height: 1.2 !important;
   text-align: start;
 }
+
+/* text that starts where a SectionTitle's text starts (after the leaf icon + gap) */
+.title-indent { margin-inline-start: 34px; }
+@media (min-width: 640px) { .title-indent { margin-inline-start: 42px; } }
+@media (min-width: 768px) { .title-indent { margin-inline-start: 46px; } }
+@media (min-width: 1024px) { .title-indent { margin-inline-start: 56px; } }
+
+/* About › Sponsors: description, "Interested in Being a Sponsor?" and the orange button */
+.sponsors-desc {
+  max-width: 980px;
+  margin: 0.75rem auto 0;
+  text-align: center;
+  color: #139a9d;
+  font-size: 18px !important; /* phones */
+  line-height: 1.55 !important;
+}
+@media (min-width: 768px) {
+  .sponsors-desc { font-size: 22px !important; }
+}
+.sponsors-cta-title {
+  color: #139a9d;
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px) !important;
+  line-height: 1.2 !important;
+}
+.sponsors-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 9999px;
+  background: #f07b52;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 15px !important;
+  transition: background-color 0.2s ease, gap 0.2s ease;
+}
+.sponsors-cta svg { width: 16px; height: 16px; }
+.sponsors-cta:hover { background: #e2683d; gap: 0.85rem; }
+.sponsors-cta:focus-visible { outline: 3px solid rgba(240, 123, 82, 0.45); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .sponsors-cta { transition: none; } }

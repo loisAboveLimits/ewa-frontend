@@ -210,7 +210,7 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
       }
       const result: { error?: string; fields?: Record<string, string> } = await res.json().catch(() => ({}));
       if (res.status === 401) {
-        window.location.assign(`/api/auth/logout?lang=${locale}&next=${encodeURIComponent("/users/dashboard/profile")}`);
+        window.location.assign(`/api/auth/logout?lang=${locale}&next=${encodeURIComponent("/portals/dashboard/profile")}`);
         return;
       }
       if (result.error === "invalid" && result.fields) {

@@ -1,10 +1,12 @@
 import Image from "next/image";
 import DrupalDirectors, { DrupalManagement } from "@/components/directors/DrupalDirectors";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import Link from "@/components/i18n/Link";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import LogoTicker from "@/components/ui/LogoTicker";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
+import { pagePaths } from "@/lib/pages";
 
 import DrupalContent from "@/components/drupal/DrupalContent";
 import DrupalSection from "@/components/drupal/DrupalSection";
@@ -220,20 +222,33 @@ export default async function About() {
 
     */}
 
-      {/*<!--sponsors-->*/}
+      {/*<!--sponsors: title + description, logo ticker, "become a sponsor" call to action-->*/}
       <section id="sponsors">
         <div className="spacer-40"></div>
 
         <div className="container mx-auto px-4">
           <SectionTitle>{a.sponsorsTitle}</SectionTitle>
+          <p className="sponsors-desc">{a.sponsorsDesc}</p>
         </div>
 
         <div className="spacer-20"></div>
 
-        {/* all 12 partner logos in one ticker: right → left in English, left → right in Arabic */}
-        {/*<LogoTicker logos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} alt={t.common.partner} />*/}
+        {/* partner logos from Drupal: right → left in English, left → right in Arabic */}
         <LogoTicker nid={22} alt={t.common.partner} />
+
         <div className="spacer-40"></div>
+
+        <div className="container mx-auto px-4 text-center">
+          <h3 className="sponsors-cta-title">{a.sponsorsCtaTitle}</h3>
+          <Link href={pagePaths.contact} className="sponsors-cta">
+            {a.sponsorsCta}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </Link>
+        </div>
+
+        <div className="spacer-80"></div>
       </section>
 
     </div>

@@ -12,7 +12,7 @@ const unavailable: Localized<string> = {
 };
 
 /**
- * Trainee area (/users/dashboard/*), signed-in only: proxy.ts sends visitors without a sign-in
+ * Trainee area (/portals/dashboard/*), signed-in only: proxy.ts sends visitors without a sign-in
  * cookie to /login, and the session is checked with Drupal here (ended → sign in again).
  * Banner, breadcrumbs, then #profile: the trainee menu (left in English, right in Arabic, like
  * the programs page) and the page content.

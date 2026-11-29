@@ -104,7 +104,7 @@ export const authCookieNames = { session: SESSION_COOKIE, logout: LOGOUT_COOKIE,
  * For the trainee pages: the signed-in user; redirects to sign in when the session has ended.
  * null = Drupal unreachable (the layout shows a notice instead of the page).
  */
-export async function requireTrainee(locale: string, next = "/users/dashboard"): Promise<DrupalUser | null> {
+export async function requireTrainee(locale: string, next = "/portals/dashboard"): Promise<DrupalUser | null> {
   const { user, reason } = await getSession();
   if (!user && reason === "signed_out") redirect(`/api/auth/logout?lang=${locale}&next=${encodeURIComponent(next)}`);
   return user;

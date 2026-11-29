@@ -84,7 +84,7 @@ export default function ApplyCourses({ applied }: { applied: string[] }) {
             <button type="button" onClick={() => setSent(false)} className={traineeLinkClass + " cursor-pointer"}>
               {c.more}
             </button>
-            <Link href="/users/dashboard" className={traineeLinkClass}>
+            <Link href="/portals/dashboard" className={traineeLinkClass}>
               {c.dashboard}
             </Link>
           </div>

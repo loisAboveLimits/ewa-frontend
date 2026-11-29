@@ -13,7 +13,7 @@ const navHrefs = [
   { key: "about", href: "/about" },
   { key: "why", href: "/why" },
   { key: "community", href: "/community" },
-  { key: "users", href: "/users" },
+  { key: "users", href: "/portals" },
   { key: "join", href: "/join" },
   { key: "contact", href: "/contact" },
 ] as const;
