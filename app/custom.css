@@ -1663,7 +1663,6 @@ section.banner:has(.home-hero-title) {
 }
 .faq-cta-title { font-weight: 700; font-size: clamp(22px, 2vw, 28px) !important; line-height: 1.25; }
 .faq-cta-text { margin-top: .7em; font-size: clamp(15px, 1.2vw, 17px) !important; line-height: 1.6; }
-.faq-cta-hours { margin-top: .8em; font-size: 14px !important; opacity: .9; }
 .faq-cta-button {
   display: inline-block;
   margin-top: 1.4em;

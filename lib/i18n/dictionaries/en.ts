@@ -375,6 +375,7 @@ export const en = {
     storiesTitle: "Success Stories",
     graduateTitle: "Graduate Stories",
     galleryTitle: "Gallery",
+    awardsTitle: "Awards",
     latestNews: "Latest news",
     featuredNews: "Featured news",
     chooseStory: "Choose featured story",

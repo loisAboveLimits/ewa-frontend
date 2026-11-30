@@ -20,7 +20,6 @@ export type FaqContent = {
   ctaTitle: string;
   ctaText: string;
   ctaButton: string;
-  hours: string;
   items: FaqItem[];
 };
 
@@ -31,7 +30,6 @@ const en: FaqContent = {
   ctaTitle: "Still Have Questions?",
   ctaText: "Our team is happy to help. Send us your question and we'll get back to you.",
   ctaButton: "Contact Us",
-  hours: "Sunday – Thursday, 7:30 AM – 4:00 PM",
   items: [
     {
       id: "become-sponsor",
@@ -136,7 +134,6 @@ const ar: FaqContent = {
   ctaTitle: "هل لديك سؤال آخر؟",
   ctaText: "يسعد فريقنا بمساعدتك. أرسل لنا سؤالك وسنتواصل معك.",
   ctaButton: "تواصل معنا",
-  hours: "الأحد – الخميس، 7:30 صباحًا – 4:00 مساءً",
   items: [
     {
       id: "become-sponsor",

@@ -372,6 +372,7 @@ export const ar: Dictionary = {
     storiesTitle: "قصص النجاح",
     graduateTitle: "قصص الخريجين",
     galleryTitle: "معرض الصور",
+    awardsTitle: "الجوائز",
     latestNews: "آخر الأخبار",
     featuredNews: "أخبار مميزة",
     chooseStory: "اختر قصة مميزة",

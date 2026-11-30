@@ -3,6 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import CategoryTabs from "@/components/media/CategoryTabs";
 import GalleryTicker from "@/components/media/GalleryTicker";
 import DrupalGraduate from "@/components/media/DrupalGraduate";
+import DrupalAwards from "@/components/media/DrupalAwards";
 import NewsSection from "@/components/media/NewsSection";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -110,6 +111,23 @@ export default async function MediaCenter() {
         {/* speed = pixels per second */}
         <GalleryTicker speed={30} rows={galleryRows ?? undefined} />
 
+         <div className="spacer-80"></div>
+      </section>
+
+      {/*<!--awards-->*/}
+      <section id="awards">
+        <div className="spacer-20"></div>
+
+        <div className="container mx-auto px-4">
+          <SectionTitle>{t.media.awardsTitle}</SectionTitle>
+        </div>
+
+        <div className="spacer-40"></div>
+
+        {/* newest 5 awards from Drupal (content type "awards"), same carousel as Graduate Stories */}
+        <DrupalAwards />
+
+         <div className="spacer-80"></div>
          <div className="spacer-80"></div>
       </section>
 

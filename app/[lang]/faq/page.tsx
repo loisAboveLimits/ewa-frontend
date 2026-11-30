@@ -72,7 +72,6 @@ export default async function FaqPage() {
               >
                 <h2 className="faq-cta-title">{faq.ctaTitle}</h2>
                 <p className="faq-cta-text">{faq.ctaText}</p>
-                <p className="faq-cta-hours">{faq.hours}</p>
                 <Link href={pagePaths.contact} className="faq-cta-button">
                   {faq.ctaButton}
                 </Link>
