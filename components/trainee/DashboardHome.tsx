@@ -32,14 +32,6 @@ const copy: Localized<{
   incompleteTitle: string;
   incompleteText: string;
   incompleteCta: string;
-  /** account status while no application is approved (the dashboard stays locked) */
-  reviewTitle: string;
-  reviewText: string;
-  rejectedTitle: string;
-  rejectedStatusText: string;
-  contactSupport: string;
-  lockedHint: string;
-  lockedNote: string;
   applyFirst: string;
 }> = {
   en: {
@@ -68,13 +60,6 @@ const copy: Localized<{
     incompleteTitle: "Your profile is incomplete!",
     incompleteText: "Please complete your profile details so you can confirm your applications.",
     incompleteCta: "Complete my profile",
-    reviewTitle: "Your account is under review",
-    reviewText: "Your account is active, but you'll be able to use your dashboard only once the admissions team approves your application. Apply to a program to send your application.",
-    rejectedTitle: "Your application was not accepted",
-    rejectedStatusText: "Unfortunately your application wasn't accepted. If you have any questions, please contact our support team.",
-    contactSupport: "Contact Support",
-    lockedHint: "Available once your application is approved",
-    lockedNote: "You'll be able to use your dashboard as soon as it's approved.",
     applyFirst: "Apply to a program",
   },
   ar: {
@@ -103,26 +88,98 @@ const copy: Localized<{
     incompleteTitle: "ملفك الشخصي غير مكتمل!",
     incompleteText: "يرجى إكمال بيانات ملفك الشخصي حتى تتمكن من تأكيد طلباتك.",
     incompleteCta: "إكمال ملفي",
-    reviewTitle: "حسابك قيد المراجعة",
-    reviewText: "حسابك مفعّل، لكن لن تتمكن من استخدام لوحة التحكم إلا بعد أن يقبل فريق القبول طلبك. قدّم على برنامج لإرسال طلبك.",
-    rejectedTitle: "لم يتم قبول طلبك",
-    rejectedStatusText: "نأسف، لم يتم قبول طلبك. إذا كانت لديك أي استفسارات، يرجى التواصل مع فريق الدعم.",
-    contactSupport: "تواصل مع الدعم",
-    lockedHint: "متاح بعد قبول طلبك",
-    lockedNote: "ستتمكن من استخدام لوحة التحكم فور قبوله.",
     applyFirst: "قدّم على برنامج",
   },
 };
 
-function StatusIcon({ rejected = false }: { rejected?: boolean }) {
+/** The only thing a trainee sees until an administrator sets the account Status to Approved. */
+const messageCopy: Localized<{
+  review: { badge: string; title: string; titleNamed: string; text: string; steps: [string, string][]; help: string; helpLink: string };
+  rejected: { badge: string; title: string; titleNamed: string; text: string; cta: string };
+  logOut: string;
+}> = {
+  en: {
+    review: {
+      badge: "Under Review",
+      title: "Thank you! We're reviewing your account",
+      titleNamed: "Thank you, {name}! We're reviewing your account",
+      text: "Your registration is complete and our admissions team is now checking your details. As soon as your account is approved, your dashboard will open right here with your applications and everything you need for your journey at EWA.",
+      steps: [["Account created", "Done"], ["Under review", "In progress"], ["Dashboard opens", "After approval"]],
+      help: "Have a question in the meantime?",
+      helpLink: "Contact us",
+    },
+    rejected: {
+      badge: "Not Accepted",
+      title: "We're sorry, your account wasn't approved",
+      titleNamed: "We're sorry, {name}. Your account wasn't approved",
+      text: "After careful review, we're unable to approve your account at this time. This doesn't have to be the end of your journey with us. Our support team will be happy to explain the decision and help you with your next steps.",
+      cta: "Contact Support",
+    },
+    logOut: "Log out",
+  },
+  ar: {
+    review: {
+      badge: "قيد المراجعة",
+      title: "شكرًا لك! نراجع حسابك الآن",
+      titleNamed: "شكرًا لك يا {name}! نراجع حسابك الآن",
+      text: "اكتمل تسجيلك، ويقوم فريق القبول الآن بمراجعة بياناتك. فور الموافقة على حسابك ستفتح لوحة التحكم هنا مع طلباتك وكل ما تحتاجه في رحلتك مع الأكاديمية.",
+      steps: [["إنشاء الحساب", "تم"], ["قيد المراجعة", "جارٍ العمل عليه"], ["فتح لوحة التحكم", "بعد الموافقة"]],
+      help: "لديك سؤال في الأثناء؟",
+      helpLink: "تواصل معنا",
+    },
+    rejected: {
+      badge: "غير مقبول",
+      title: "نأسف، لم تتم الموافقة على حسابك",
+      titleNamed: "نأسف يا {name}، لم تتم الموافقة على حسابك",
+      text: "بعد المراجعة الدقيقة، لا يمكننا الموافقة على حسابك في الوقت الحالي. ولا يعني ذلك نهاية رحلتك معنا؛ فريق الدعم سيسعده توضيح القرار ومساعدتك في خطواتك القادمة.",
+      cta: "تواصل مع الدعم",
+    },
+    logOut: "تسجيل الخروج",
+  },
+};
+
+function StatusMessage({ user, locale, rejected }: { user: DrupalUser; locale: Locale; rejected: boolean }) {
+  const m = messageCopy[locale];
+  const name = user.profile?.firstName?.trim();
+  const s = rejected ? m.rejected : m.review;
   return (
-    <span aria-hidden className="app-status-icon">
+    <section role="status" aria-labelledby="status-title" className={`app-message${rejected ? " is-rejected" : ""}`}>
+      <Bubbles />
+      <span aria-hidden className="app-message-icon">
+        {rejected ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /><path d="M12 7.5v3.5M12 14h.01" /></svg>
+        ) : (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2h12M6 22h12" /><path d="M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4" /></svg>
+        )}
+      </span>
+      <p className="app-message-badge">{s.badge}</p>
+      <h2 id="status-title">{name ? fmt(s.titleNamed, { name }) : s.title}</h2>
+      <p className="app-message-text">{s.text}</p>
+
       {rejected ? (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 7v6M12 16.5v.5" /><circle cx="12" cy="12" r="9.5" /></svg>
+        <Link href={pagePaths.contact} className="app-btn-orange app-btn-lg mt-7">{m.rejected.cta}</Link>
       ) : (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5l3 2" /></svg>
+        <>
+          <ol className="app-steps app-message-steps">
+            {m.review.steps.map(([label, note], i) => (
+              <li key={label} className={i === 0 ? "is-done" : i === 1 ? "is-current" : ""} aria-current={i === 1 ? "step" : undefined}>
+                <span className="app-bar" aria-hidden />
+                <strong>{label}</strong>
+                <span>{note}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="app-message-help">
+            {m.review.help} <Link href={pagePaths.contact}>{m.review.helpLink}</Link>
+          </p>
+        </>
       )}
-    </span>
+
+      <form action="/api/auth/logout" method="post" className="app-message-logout">
+        <input type="hidden" name="lang" value={locale} />
+        <button type="submit">{m.logOut}</button>
+      </form>
+    </section>
   );
 }
 
@@ -208,32 +265,14 @@ function ApplicationCard({ app, locale }: { app: Application; locale: Locale }) 
 export default function DashboardHome({ user, apps, locale }: { user: DrupalUser; apps: Application[] | null; locale: Locale }) {
   const c = copy[locale];
   const latestReview = apps?.find((a) => a.status === "under_review");
-  // no application approved yet (administrators: never locked): only this page can be used
-  const locked = isDashboardLocked(user);
-  const rejected = locked && user.application_status === "rejected";
+  // account Status (set by administrators on the user in Drupal): until it is Approved, only the
+  // status message shows (administrators are never locked)
+  if (isDashboardLocked(user)) {
+    return <StatusMessage user={user} locale={locale} rejected={user.application_status === "rejected"} />;
+  }
 
   return (
     <div className="flex flex-col gap-10 md:gap-14">
-
-      {/* account status while locked: every application rejected, or nothing applied to yet */}
-      {rejected ? (
-        <section role="status" aria-labelledby="status-title" className="app-status is-rejected">
-          <StatusIcon rejected />
-          <div className="min-w-0">
-            <h2 id="status-title">{c.rejectedTitle}</h2>
-            <p>{c.rejectedStatusText}</p>
-            <Link href={pagePaths.contact} className="app-btn-orange app-btn-lg mt-5">{c.contactSupport}</Link>
-          </div>
-        </section>
-      ) : locked && !latestReview ? (
-        <section role="status" aria-labelledby="status-title" className="app-status">
-          <StatusIcon />
-          <div className="min-w-0">
-            <h2 id="status-title">{c.reviewTitle}</h2>
-            <p>{c.reviewText}</p>
-          </div>
-        </section>
-      ) : null}
 
       {/* the latest application still under review */}
       {latestReview?.program && (
@@ -241,7 +280,6 @@ export default function DashboardHome({ user, apps, locale }: { user: DrupalUser
           <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.2V12a8.5 8.5 0 1 1-5-7.75" /><path d="m20.5 5-8.5 8.5-2.5-2.5" /></svg>
           <span>
             <strong>{c.submittedTitle}</strong> {fmt(c.submittedText, { program: latestReview.program.title })}
-            {locked && <> {c.lockedNote}</>}
           </span>
         </p>
       )}
@@ -291,15 +329,7 @@ export default function DashboardHome({ user, apps, locale }: { user: DrupalUser
                 </dl>
               </div>
               <div className="app-account-links">
-                {locked ? (
-                  <span aria-disabled="true" title={c.lockedHint} className="app-link-locked">
-                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
-                    {c.editDetails}
-                    <span className="sr-only"> ({c.lockedHint})</span>
-                  </span>
-                ) : (
-                  <Link href={pagePaths.myProfile}>{c.editDetails}</Link>
-                )}
+                <Link href={pagePaths.myProfile}>{c.editDetails}</Link>
                 <form action="/api/auth/logout" method="post">
                   <input type="hidden" name="lang" value={locale} />
                   <button type="submit">{c.logOut}</button>

@@ -2160,15 +2160,60 @@ section.banner:has(.home-hero-title) {
 .app-account-links a:hover, .app-account-links button:hover { color: #0E8589; }
 .app-account-links a:focus-visible, .app-account-links button:focus-visible { outline: 2px solid #14989A; outline-offset: 3px; border-radius: 4px; }
 
-/* account status while no application is approved (dashboard locked) */
-.app-status { display: flex; align-items: flex-start; gap: 1rem; border: 2px solid #14989A; background: #E7F5F4; color: #14989A; border-radius: 1.5rem; padding: 1.5rem; }
-.app-status.is-rejected { border-color: #EE7A52; background: #FDEDE6; color: #8A3A1F; }
-.app-status h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: #14989A; }
-.app-status.is-rejected h2 { color: #C9532C; }
-.app-status p { margin-top: .5rem; font-size: 1rem; line-height: 1.55; }
-.app-status-icon { display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 999px; background: #14989A; color: #fff; }
-.app-status.is-rejected .app-status-icon { background: #EE7A52; }
-.app-status-icon svg { width: 1.5rem; height: 1.5rem; }
-@media (min-width: 768px) { .app-status { padding: 2rem; } .app-status h2 { font-size: 1.5rem; } .app-status p { font-size: 1.125rem; } }
-.app-link-locked { display: inline-flex; align-items: center; gap: .35rem; font-size: 1.05rem; font-weight: 700; color: #14989A; opacity: .55; cursor: not-allowed; }
-.app-link-locked svg { width: 1rem; height: 1rem; }
+/* status message: the only thing shown until the account Status is Approved */
+.app-message {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: 50rem;
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #C8ECEA;
+  color: #14989A;
+  border-start-end-radius: 40px;
+  border-end-start-radius: 40px;
+  padding: 2.5rem 1.25rem 2rem;
+}
+@media (min-width: 768px) { .app-message { border-start-end-radius: 64px; border-end-start-radius: 64px; padding: 3.5rem 3.5rem 2.5rem; } }
+.app-message .app-bubbles { width: min(45%, 280px); }
+.app-message-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 4.5rem; height: 4.5rem; border-radius: 999px;
+  background: #14989A; color: #fff;
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .55);
+}
+.app-message-icon svg { width: 2.1rem; height: 2.1rem; }
+.app-message-badge {
+  margin-top: 1.75rem;
+  border-radius: 999px;
+  background: #14989A;
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: .55rem 1.1rem;
+}
+.app-message h2 { margin-top: 1rem; max-width: 36rem; font-size: 1.6rem; font-weight: 700; line-height: 1.25; color: #14989A; overflow-wrap: anywhere; }
+.app-message-text { margin-top: 1rem; max-width: 38rem; font-size: 1rem; line-height: 1.65; }
+@media (min-width: 768px) { .app-message h2 { font-size: 2.1rem; } .app-message-text { font-size: 1.125rem; } }
+.app-message-steps { margin-top: 2rem; width: 100%; max-width: 32rem; text-align: center; }
+.app-message-steps li { align-items: center; }
+.app-message-steps .app-bar { align-self: stretch; }
+.app-message-help { margin-top: 2rem; font-size: .95rem; }
+.app-message-help a { font-size: inherit !important; font-weight: 700; color: #EE7A52; text-decoration: underline; text-underline-offset: 3px; }
+.app-message-help a:hover { color: #E5683D; }
+.app-message-logout { margin-top: 1.5rem; }
+.app-message-logout button { font-size: .95rem; font-weight: 700; color: #14989A; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; opacity: .85; }
+.app-message-logout button:hover { opacity: 1; }
+.app-message-help a:focus-visible, .app-message-logout button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+
+/* not accepted: warm orange */
+.app-message.is-rejected { background: #FDEDE6; color: #8A3A1F; }
+.app-message.is-rejected .app-bubbles { fill: #FBDDD0; }
+.app-message.is-rejected .app-message-icon, .app-message.is-rejected .app-message-badge { background: #EE7A52; }
+.app-message.is-rejected h2 { color: #C9532C; }
+.app-message.is-rejected .app-message-logout button { color: #C9532C; }
