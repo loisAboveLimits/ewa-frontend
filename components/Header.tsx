@@ -21,6 +21,64 @@ const navHrefs = [
 /** One header link. Comes from the Drupal "front" menu (see app/layout.tsx). */
 export type NavItem = { key: string; label: string; href: string; external?: boolean; children?: NavItem[] };
 
+/** "#", empty and Drupal <nolink>/<none>/<button> links — menu headings that go nowhere. */
+const isNoLink = (href: string) =>
+  !href || /^(\/?#+|(route:)?\/?<(nolink|none|button)>)$/i.test(href.trim());
+
+/** Links to another site (Drupal "external" links, or any full http(s):// address). */
+const isExternal = (item: NavItem) => Boolean(item.external) || /^(https?:)?\/\//i.test(item.href);
+
+/**
+ * One main-nav link:
+ * - "#" items are plain text that can't be clicked — an <a> without href, so they keep the nav
+ *   styling; a parent can still be focused with the keyboard to open its dropdown.
+ * - links to other sites open in a new tab.
+ * - everything else is the localized Next.js <Link>.
+ */
+function NavLink({
+  item,
+  active,
+  onClick,
+  onNoLinkClick,
+}: {
+  item: NavItem;
+  active?: boolean;
+  onClick?: () => void;
+  /** e.g. mobile: tapping a "#" parent opens its sub-menu */
+  onNoLinkClick?: () => void;
+}) {
+  if (isNoLink(item.href)) {
+    const hasChildren = Boolean(item.children?.length);
+    return (
+      <a
+        className="nav-nolink"
+        tabIndex={hasChildren ? 0 : undefined}
+        aria-haspopup={hasChildren ? "true" : undefined}
+        onClick={onNoLinkClick}
+      >
+        {item.label}
+      </a>
+    );
+  }
+  if (isExternal(item)) {
+    return (
+      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
+        {item.label}
+      </a>
+    );
+  }
+  return (
+    <Link
+      href={item.href}
+      className={active ? "active" : undefined}
+      aria-current={active ? "page" : undefined}
+      onClick={onClick}
+    >
+      {item.label}
+    </Link>
+  );
+}
+
 export default function Header({ menu = [] }: { menu?: NavItem[] }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = useLocalePathname();
@@ -217,17 +275,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
               aria-label={t.header.mainNav}
             >
               {navItems.map((item) => {
-                const link = (
-                  <Link
-                    key={item.key}
-                    href={item.href}
-                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className={isActive(item.href) ? "active" : undefined}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                );
+                const link = <NavLink key={item.key} item={item} active={isActive(item.href)} />;
                 if (!item.children?.length) return link;
 
                 // item with sub-links (Drupal "front" menu children): dropdown on hover / keyboard focus
@@ -236,7 +284,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
                     key={item.key}
                     className={`nav-item has-dropdown ${closedDropdown === item.key ? "is-closed" : ""}`}
                     onMouseLeave={() => setClosedDropdown(null)}
-                    onClick={(e) => (e.target as HTMLElement).closest("a") && closeDropdown(item.key)}
+                    onClick={(e) => (e.target as HTMLElement).closest("a[href]") && closeDropdown(item.key)}
                   >
                     {/* .nav-anchor is as wide as the link text, so the panel lines up with it */}
                     <div className="nav-anchor">
@@ -247,12 +295,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
                         <ul className="nav-dropdown-panel">
                           {item.children.map((child) => (
                             <li key={child.key}>
-                              <Link
-                                href={child.href}
-                                {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                              >
-                                {child.label}
-                              </Link>
+                              <NavLink item={child} />
                             </li>
                           ))}
                         </ul>
@@ -325,16 +368,15 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
               <div className="mobile-search">{searchForm}</div>
               {navItems.map((item) => {
                 const link = (
-                  <Link
+                  <NavLink
                     key={item.key}
-                    href={item.href}
-                    {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    item={item}
+                    active={isActive(item.href)}
                     onClick={close}
-                    className={isActive(item.href) ? "active" : undefined}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
+                    onNoLinkClick={
+                      item.children?.length ? () => setOpenSub(openSub === item.key ? null : item.key) : undefined
+                    }
+                  />
                 );
                 if (!item.children?.length) return link;
 
@@ -361,13 +403,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
                       <ul>
                         {item.children.map((child) => (
                           <li key={child.key}>
-                            <Link
-                              href={child.href}
-                              {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                              onClick={close}
-                            >
-                              {child.label}
-                            </Link>
+                            <NavLink item={child} onClick={close} />
                           </li>
                         ))}
                       </ul>

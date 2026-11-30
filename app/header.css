@@ -1018,3 +1018,18 @@
     radial-gradient(80px 70px at var(--e1x, 100%) var(--e1y, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 42%, rgba(255, 255, 255, 0) 72%),
     radial-gradient(80px 70px at var(--e2x, 0%) var(--e2y, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18) 42%, rgba(255, 255, 255, 0) 72%);
 }
+
+/* "#" menu items (components/Header.tsx NavLink): text only, not a link */
+.desktop-nav a.nav-nolink,
+.mobile-nav a.nav-nolink {
+  cursor: default;
+}
+/* no hover highlight on a "#" item without a dropdown (it does nothing) */
+.nav-pill .desktop-nav > a.nav-nolink:hover {
+  background: transparent;
+  box-shadow: none;
+  scale: none;
+}
+.desktop-nav .nav-dropdown a.nav-nolink:hover {
+  background: transparent;
+}
