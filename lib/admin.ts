@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { Application } from "@/lib/applications";
 import { getSession, type ApplicationStatus, type DrupalUser, type TraineeProfile } from "@/lib/auth";
 import { ADMIN_PATH, SESSION_COOKIE } from "@/lib/authCookies";
+import type { SubmissionWebform } from "@/lib/adminSubmissionsCopy";
 
 /** One trainee in the Admin Dashboard list (ewa_content_api: GET /api/admin/trainees). */
 export type AdminTrainee = {
@@ -84,3 +85,32 @@ export async function getAdminTrainee(locale: string, uid: number) {
 
 /** The Drupal backend's public address, for links in the Admin Dashboard and the manual. */
 export const drupalAdminUrl = () => (process.env.DRUPAL_PUBLIC_URL || process.env.DRUPAL_BASE_URL || "").replace(/\/+$/, "");
+
+export type AdminSubmission = {
+  sid: number;
+  created: string;
+  langcode: string;
+  /** element key → value as saved in Drupal */
+  data: Record<string, string>;
+  /** element key → option label (select elements: sector, sponsorship…) */
+  labels: Record<string, string>;
+  /** Company Needs only */
+  specializations?: { key: string; name: string; men: number; women: number }[];
+};
+
+export type AdminSubmissionList = {
+  items: AdminSubmission[];
+  total: number;
+  page: number;
+  pages: number;
+  per_page: number;
+  counts: Record<SubmissionWebform, number>;
+};
+
+/** Submissions of a webform, newest first, 20 per page; ?q= searches every field. null = Drupal could not be reached. */
+export function getAdminSubmissions(locale: string, webform: SubmissionWebform, opts: { q?: string; page?: number }) {
+  const params = new URLSearchParams({ _format: "json", lang: locale });
+  if (opts.q) params.set("q", opts.q);
+  if (opts.page) params.set("page", String(opts.page));
+  return adminFetch<AdminSubmissionList>(`/api/admin/submissions/${webform}?${params}`);
+}

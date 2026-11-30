@@ -139,6 +139,7 @@ export const en = {
     applyCourse: { title: "Apply for a Course", desc: "Your EWA journey in one place" },
     forgot: { title: "Forgot Password", desc: "We'll help you get back in" },
     reset: { title: "Reset Password", desc: "Choose a new password for your account" },
+    sponsors: { title: "Company Needs", desc: "Partner with the academy to train the technical staff your company needs." },
   },
 
   sections: {

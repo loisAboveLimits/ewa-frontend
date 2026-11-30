@@ -88,7 +88,7 @@ export default async function Contact() {
                 <p className={styles.panelLead}>{c.messageLead}</p>
               </div>
 
-              <ContactForm narrowSelect />
+              <ContactForm />
             </div>
 
           </div>

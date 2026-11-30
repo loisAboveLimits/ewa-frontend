@@ -246,7 +246,7 @@ export default async function About() {
 
         <div className="container mx-auto px-4 text-center">
           <h3 className="sponsors-cta-title">{a.sponsorsCtaTitle}</h3>
-          <Link href={pagePaths.contact} className="sponsors-cta">
+          <Link href={pagePaths.sponsors} className="sponsors-cta">
             {a.sponsorsCta}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
               <path d="M5 12h14M13 6l6 6-6 6" />

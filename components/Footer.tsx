@@ -20,7 +20,7 @@ const hrefs = {
     chairman: "/about#chairman",
     board: "/about#directors",
     management: "/about#management",
-    partners: "/about#sponsors",
+    partners: "/sponsors",
   },
   // same links as the main menu's Why EWA dropdown
   why: {

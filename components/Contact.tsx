@@ -8,7 +8,7 @@ export default function ContactForm() {
   const { t } = useI18n();
   const f = t.contact.form;
 
-  const { values: formData, errors, status, sending, sponsorshipOptions, handleChange, handleSubmit, honeypotProps } = useContactForm();
+  const { values: formData, errors, status, sending, handleChange, handleSubmit, honeypotProps } = useContactForm();
   const err = (name: keyof typeof errors) =>
     errors[name] ? <p id={`hc-${name}-err`} role="alert" className="mt-1 px-1 text-sm text-[#E2582B]">{errors[name]}</p> : null;
   const invalid = (name: keyof typeof errors) =>
@@ -25,29 +25,6 @@ export default function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        {/* Sponsorship */}
-        <div className="md:col-span-2">
-          <select
-            name="sponsorship"
-            {...invalid("sponsorship")}
-            value={formData.sponsorship}
-            onChange={handleChange}
-            aria-label={f.sponsorship}
-            className="w-full px-4 py-3 border  rounded-lg"
-            required
-          >
-            <option value="" disabled>
-              {f.sponsorship}
-            </option>
-            {sponsorshipOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-          {err("sponsorship")}
-        </div>
 
         {/* First Name */}
         <div>

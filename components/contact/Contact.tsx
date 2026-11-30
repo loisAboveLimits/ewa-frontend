@@ -6,16 +6,11 @@ import styles from "./Contact.module.css";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { useContactForm } from "@/components/contact/useContactForm";
 
-type ContactFormProps = {
-  /** Keep the sponsorship select at ~60% width on desktop (Contact page layout) */
-  narrowSelect?: boolean;
-};
-
-export default function ContactForm({ narrowSelect = false }: ContactFormProps) {
+export default function ContactForm() {
   const { t } = useI18n();
   const f = t.contact.form;
 
-  const { values: formData, errors, status, sending, sponsorshipOptions, handleChange, handleSubmit, honeypotProps } = useContactForm();
+  const { values: formData, errors, status, sending, handleChange, handleSubmit, honeypotProps } = useContactForm();
   const err = (name: keyof typeof errors) =>
     errors[name] ? <p id={`cf-${name}-err`} role="alert" className="mt-1 px-1 text-sm text-[#E2582B]">{errors[name]}</p> : null;
   const invalid = (name: keyof typeof errors) =>
@@ -29,28 +24,6 @@ export default function ContactForm({ narrowSelect = false }: ContactFormProps) 
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
-
-        {/* Sponsorship */}
-        <div className={`md:col-span-2 ${narrowSelect ? "lg:w-[62%]" : ""}`}>
-          <label className="sr-only" htmlFor="cf-sponsorship">{f.sponsorship}</label>
-          <div className={styles.selectWrap}>
-            <select
-              id="cf-sponsorship"
-              name="sponsorship"
-              value={formData.sponsorship}
-              onChange={handleChange}
-              {...invalid("sponsorship")}
-              className={`${styles.field} ${styles.select} ${formData.sponsorship ? styles.selectFilled : ""}`}
-              required
-            >
-              <option value="" disabled>{f.sponsorship}</option>
-              {sponsorshipOptions.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
-              ))}
-            </select>
-          </div>
-          {err("sponsorship")}
-        </div>
 
         {/* Row 1: First Name | E-Mail */}
         <div>

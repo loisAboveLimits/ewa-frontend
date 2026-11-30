@@ -69,8 +69,8 @@ export const drupalApis: ApiGroup[] = [
     ar: "النماذج",
     source: "module ewa_content_api (WebformApiController)",
     items: [
-      { method: "GET", path: "/api/webform/{webform_id}", access: "public", en: "A form's select options (ewa_contact_us, ewa_careers only).", ar: "خيارات القوائم في نموذج (ewa_contact_us وewa_careers فقط)." },
-      { method: "POST", path: "/api/webform/{webform_id}", access: "public", en: "Sends a contact message or a job application (with CV) to the form's Results.", ar: "يرسل رسالة تواصل أو طلب توظيف (مع السيرة الذاتية) إلى نتائج النموذج." },
+      { method: "GET", path: "/api/webform/{webform_id}", access: "public", en: "A form's select options (ewa_contact_us, ewa_careers, ewa_company_needs only).", ar: "خيارات القوائم في نموذج (ewa_contact_us وewa_careers وewa_company_needs فقط)." },
+      { method: "POST", path: "/api/webform/{webform_id}", access: "public", en: "Sends a contact message, a job application (with CV) or a Company Needs request to the form's Results; contact messages and company requests are e-mailed to the admins.", ar: "يرسل رسالة تواصل أو طلب توظيف (مع السيرة الذاتية) أو طلب احتياج شركة إلى نتائج النموذج؛ وتُرسل رسائل التواصل وطلبات الشركات إلى المشرفين بالبريد." },
     ],
   },
   {
@@ -111,6 +111,7 @@ export const drupalApis: ApiGroup[] = [
       { method: "GET", path: "/api/admin/trainees/{uid}", access: "admin", en: "One trainee with all registration details and applications.", ar: "متدرب واحد بكل بيانات التسجيل والطلبات." },
       { method: "POST", path: "/api/admin/trainees/{uid}/status", access: "admin", en: "Sets the account status (Under Review / Approved / Rejected).", ar: "تعيين حالة الحساب (قيد المراجعة / مقبول / مرفوض)." },
       { method: "POST", path: "/api/admin/applications/{id}", access: "admin", en: "Sets an application's status and \"Confirm seat by\" date.", ar: "تعيين حالة الطلب وتاريخ \"تأكيد المقعد قبل\"." },
+      { method: "GET", path: "/api/admin/submissions/{webform_id}", access: "admin", en: "Company Needs requests (ewa_company_needs) or Contact us messages (ewa_contact_us), newest first; ?q= search, ?page=.", ar: "طلبات احتياج الشركات (ewa_company_needs) أو رسائل تواصل معنا (ewa_contact_us)، الأحدث أولًا؛ ?q= للبحث و?page=." },
     ],
   },
 ];
@@ -149,9 +150,10 @@ export const websiteApis: ApiGroup[] = [
     id: "web-forms",
     en: "Forms and checks",
     ar: "النماذج والفحص",
-    source: "app/api/contact · app/api/careers · app/api/health",
+    source: "app/api/contact · app/api/company-needs · app/api/careers · app/api/health",
     items: [
       { method: "GET · POST", path: "/api/contact", access: "public", en: "Contact form: its options, then sends the message (webform EWA Contact Us).", ar: "نموذج التواصل: خياراته ثم إرسال الرسالة (نموذج EWA Contact Us)." },
+      { method: "POST", path: "/api/company-needs", access: "public", en: "Company Needs form (/sponsors): sends the company's specializations and number of trainees (webform EWA Company Needs).", ar: "نموذج احتياج الشركات (/sponsors): يرسل التخصصات وعدد المتدربين المطلوبين (نموذج EWA Company Needs)." },
       { method: "GET · POST", path: "/api/careers/apply", access: "public", en: "Job application form with CV upload (webform EWA Careers).", ar: "نموذج التقديم على وظيفة مع رفع السيرة الذاتية (نموذج EWA Careers)." },
       { method: "GET", path: "/api/health", access: "public", en: "Checks the website can reach Drupal (for deployments; shows no secrets).", ar: "يتحقق من اتصال الموقع بدروبال (للنشر؛ لا يعرض أي أسرار)." },
     ],

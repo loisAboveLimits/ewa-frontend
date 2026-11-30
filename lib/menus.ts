@@ -20,6 +20,12 @@ function queryAndHash(url?: string): string {
   return start >= 0 ? url.slice(start) : "";
 }
 
+/**
+ * Menu links whose target moved on this site. The "Sponsors" items in Drupal's menus point to the
+ * logo section of the About page; sponsors now go to the Company Needs form (/sponsors).
+ */
+const MENU_REDIRECTS: Record<string, string> = { "/about#sponsors": "/sponsors" };
+
 /** One link, ready for the localized <Link>. */
 export type NavItem = {
   key: string;
@@ -53,10 +59,11 @@ export async function getNavMenu(menu: string, locale: Locale): Promise<NavItem[
     const convert = (items: DrupalMenuItem[]): NavItem[] =>
       items.map((item) => {
         const target = enById.get(item.id) ?? item;
+        const href = target.external ? target.url : (target.path || "#") + queryAndHash(target.url);
         return {
           key: item.id,
           label: item.title,
-          href: target.external ? target.url : (target.path || "#") + queryAndHash(target.url),
+          href: (!target.external && MENU_REDIRECTS[href]) || href,
           external: target.external,
           children: convert(item.children),
         };

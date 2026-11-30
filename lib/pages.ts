@@ -10,6 +10,7 @@ export const pagePaths = {
   users: "/portals",
   join: "/join",
   contact: "/contact",
+  sponsors: "/sponsors",
   rules: "/rules-regulations",
   awards: "/awards",
   campus: "/why/campus-facilities",

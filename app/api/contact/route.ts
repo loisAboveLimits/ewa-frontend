@@ -4,15 +4,15 @@ import { isLocale } from "@/lib/i18n/config";
 /**
  * Contact forms → Drupal webform "ewa_contact_us" (ewa_content_api: /api/webform/{id}).
  *
- * GET  /api/contact?lang=ar  → { options: { sponsorship: [{ value, label }] } }
- * POST /api/contact          { sponsorship, fname, lname, email, phone, message, lang, page, website }
+ * GET  /api/contact?lang=ar  → { options } (the webform's select options; the forms no longer use them)
+ * POST /api/contact          { fname, lname, email, phone, message, lang, page, website }
+ * The Sponsorship select was removed: sponsors use the Company Needs form at /sponsors.
  *   201 { ok } · 400 { error: "invalid", fields } · 403 closed · 429 too_many · 503 unavailable
  */
 const WEBFORM = "ewa_contact_us";
 
 /** form field name on the site → webform element key in Drupal */
 const FIELDS = {
-  sponsorship: "sponsorship",
   fname: "first_name",
   lname: "last_name",
   email: "email",

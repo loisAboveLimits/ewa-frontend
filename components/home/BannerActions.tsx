@@ -22,7 +22,7 @@ export default function BannerActions({ locale }: { locale: Locale }) {
       <Link href={pagePaths.registration} className="hero-pill">
         {c.apply}
       </Link>
-      <Link href={pagePaths.contact} className="hero-pill">
+      <Link href={pagePaths.sponsors} className="hero-pill">
         {c.sponsor}
       </Link>
     </nav>

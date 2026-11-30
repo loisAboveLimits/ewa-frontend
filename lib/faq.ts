@@ -35,9 +35,9 @@ const en: FaqContent = {
       id: "become-sponsor",
       question: "How do I become a sponsor?",
       answer: [
-        "Companies interested in sponsoring trainees can send a sponsorship request through our Contact page, and our team will get in touch with you.",
+        "Companies interested in sponsoring trainees can send their request through our Sponsors page, choosing the specializations and number of trainees they need, and our partnerships team will get in touch with you.",
       ],
-      link: { page: "contact", label: "Send a sponsorship request" },
+      link: { page: "sponsors", label: "Send a sponsorship request" },
     },
     {
       id: "get-sponsored",
@@ -139,9 +139,9 @@ const ar: FaqContent = {
       id: "become-sponsor",
       question: "كيف أصبح راعيًا؟",
       answer: [
-        "يمكن للشركات الراغبة في رعاية المتدربين إرسال طلب رعاية عبر صفحة التواصل، وسيتواصل معكم فريقنا.",
+        "يمكن للشركات الراغبة في رعاية المتدربين إرسال طلبها عبر صفحة الرعاة، مع تحديد التخصصات وعدد المتدربين المطلوبين، وسيتواصل معكم فريق الشراكات.",
       ],
-      link: { page: "contact", label: "أرسل طلب رعاية" },
+      link: { page: "sponsors", label: "أرسل طلب رعاية" },
     },
     {
       id: "get-sponsored",
