@@ -1071,6 +1071,34 @@ section.banner:has(~ * .reveal) {
 #about .box-mixed .sub-title {
   font-style: italic;
 }
+/* home About: "EWA in Numbers" title — 55px on tablets and up */
+@media (min-width: 768px) {
+  #about .box-mixed .sub-title {
+    font-size: 55px !important;
+    line-height: 1.1;
+  }
+}
+/* home About: the "EWA in Numbers" figures always sit on one line, side by side, with
+   their labels underneath (a label that wraps to two lines no longer pushes its number up)
+   — on every screen size. The number never wraps or overflows its column. */
+#about .box-mixed .prog {
+  justify-content: flex-start;
+  min-width: 0;
+}
+#about .box-mixed .prog .counter {
+  line-height: 1 !important;
+  white-space: nowrap;
+}
+#about .box-mixed .prog .counter + p {
+  line-height: 1.25 !important;
+}
+@media (max-width: 767px) {
+  #about .box-mixed .prog .counter { font-size: clamp(40px, 13vw, 64px); }
+}
+@media (min-width: 768px) {
+  #about .box-mixed .prog .counter { font-size: clamp(36px, 4.2vw, 64px); }
+  #about .box-mixed .prog .counter + p { font-size: clamp(13px, 1.15vw, 16px) !important; }
+}
 
 /* =====================================================================
    Home banner (only the home page uses these classes)
