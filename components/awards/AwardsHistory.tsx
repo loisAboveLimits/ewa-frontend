@@ -83,12 +83,13 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
       {/* clipped left/right only: the photos above and below stay visible like before */}
       <div className="sticky overflow-x-clip" style={{ top: `${PIN_TOP}vh`, height: `${PIN_H}vh` }}>
         <div className="grid h-full max-w-7xl grid-cols-[1fr_minmax(0,60vh)_1fr] items-center gap-10 px-8 lg:gap-10">
-          {/* Left: date + title */}
-          <div className="relative h-40 w-full text-start">
+          {/* Left: date + title. The old and new award share one grid cell while they swap,
+              and the cell grows with the text — no fixed height, so a long title is never cut. */}
+          <div className="grid w-full text-start">
             <AnimatePresence initial={false}>
               <motion.div
                 key={active}
-                className="absolute inset-0 flex flex-col items-start justify-center text-start"
+                className="flex flex-col items-start justify-center self-center text-start [grid-area:1/1]"
               >
                 <Reveal delay={0}>
                   <span className="block text-sm font-medium fnt-orange lg:text-base">
@@ -96,7 +97,12 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
                   </span>
                 </Reveal>
                 <Reveal delay={0.06}>
-                  <h3 className="max-w-[16ch] font-extrabold uppercase leading-[1.05] fnt-green lg:text-4xl">
+                  <h3
+                    className={`max-w-[16ch] font-extrabold uppercase leading-[1.05] fnt-green ${
+                      // long titles one step smaller, so they stay a few lines
+                      item.title.length > 32 ? "lg:text-3xl" : "lg:text-4xl"
+                    }`}
+                  >
                     {item.title}
                   </h3>
                 </Reveal>
@@ -206,7 +212,8 @@ function ColumnImage({
 /** Masked slide-up: the line rises into view and leaves upward through the same mask. */
 function Reveal({ children, delay }: { children: ReactNode; delay: number }) {
   return (
-    <span className="block overflow-hidden pb-1">
+    // shrink-0: the masked line is never squeezed (and cut) by its flex column
+    <span className="block shrink-0 overflow-hidden pb-1">
       <motion.span
         className="block"
         initial={{ y: "110%" }}
