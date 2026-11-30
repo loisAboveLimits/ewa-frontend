@@ -6,10 +6,15 @@ export const SESSION_COOKIE = "ewa_session";
 export const LOGOUT_COOKIE = "ewa_logout";
 /** readable by the browser: the signed-in user's display name, for the header greeting only */
 export const USER_COOKIE = "ewa_user";
+/** readable by the browser: "1" for administrators, so the header and sign-in open the Admin Dashboard
+ *  (navigation only: every admin page and API call is checked with Drupal) */
+export const ADMIN_COOKIE = "ewa_admin";
 
 /** Pages that need a signed-in user (paths without the language prefix). */
-export const PROTECTED_PATHS = ["/portals/dashboard", "/portals/complete-registration"];
+export const PROTECTED_PATHS = ["/portals/dashboard", "/portals/complete-registration", "/portals/admin"];
 export const DASHBOARD_PATH = "/portals/dashboard";
+/** Admin Dashboard: trainees, their statuses and the backend manual (administrators only). */
+export const ADMIN_PATH = "/portals/admin";
 /** Apply for a course (signed in) — where registration sends trainees who already have an account. */
 export const APPLY_PATH = "/portals/dashboard/apply";
 /** After "Create your Account" and signing in: the multi-step registration, before the dashboard opens. */

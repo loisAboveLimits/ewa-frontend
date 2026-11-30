@@ -5,7 +5,7 @@ import { useLocalePathname } from "@/components/i18n/navigation";
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
-import { DASHBOARD_PATH, USER_COOKIE } from "@/lib/authCookies";
+import { ADMIN_COOKIE, ADMIN_PATH, DASHBOARD_PATH, USER_COOKIE } from "@/lib/authCookies";
 import { localizeHref } from "@/lib/i18n/config";
 import { pagePaths } from "@/lib/pages";
 
@@ -93,6 +93,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
   // Signed-in visitor's name (cookie set by /api/auth/login) — read after mount, so the
   // server-rendered header stays the same for everyone.
   const [userName, setUserName] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
     const match = document.cookie.match(new RegExp(`(?:^|; )${USER_COOKIE}=([^;]*)`));
     let name = match?.[1] ?? "";
@@ -105,10 +106,12 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
       }
     }
     setUserName(name);
+    setIsAdmin(new RegExp(`(?:^|; )${ADMIN_COOKIE}=1`).test(document.cookie));
   }, [pathname]);
 
-  /* account icon in the bar: Sign in, or the Trainee Dashboard when signed in */
-  const accountHref = userName ? DASHBOARD_PATH : "/login";
+  /* account icon in the bar: Sign in, or the dashboard when signed in (administrators: Admin Dashboard) */
+  const dashboardHref = isAdmin ? ADMIN_PATH : DASHBOARD_PATH;
+  const accountHref = userName ? dashboardHref : "/login";
   const accountLabel = userName ? `${t.header.hello} ${userName}` : `${t.header.welcome} ${t.header.signIn}`;
   const accountLink = (
     <Link
@@ -116,7 +119,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
       className="nav-icon"
       aria-label={accountLabel}
       title={accountLabel}
-      aria-current={(userName ? pathname === DASHBOARD_PATH : onLogin) ? "page" : undefined}
+      aria-current={(userName ? pathname === dashboardHref : onLogin) ? "page" : undefined}
       onClick={() => setMenuOpen(false)}
     >
       <UserIcon />

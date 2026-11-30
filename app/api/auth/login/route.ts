@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { drupalSessionFrom } from "@/lib/auth";
-import { LOGOUT_COOKIE, SESSION_COOKIE, USER_COOKIE } from "@/lib/authCookies";
+import { ADMIN_COOKIE, LOGOUT_COOKIE, SESSION_COOKIE, USER_COOKIE } from "@/lib/authCookies";
 
 /**
  * POST /api/auth/login  { identifier, password, remember }
@@ -48,13 +48,13 @@ export async function POST(request: NextRequest) {
   if (!res.ok) return NextResponse.json({ error: "failed" }, { status: 401 });
 
   const session = drupalSessionFrom(res);
-  const user: { display_name?: string; name?: string; first_name?: string; logout_token?: string } = await res.json().catch(() => ({}));
+  const user: { display_name?: string; name?: string; first_name?: string; logout_token?: string; is_admin?: boolean } = await res.json().catch(() => ({}));
   if (!session) {
     console.error("Drupal login returned no session cookie");
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 
-  const response = NextResponse.json({ ok: true, name: user.first_name || user.display_name || user.name || "" });
+  const response = NextResponse.json({ ok: true, name: user.first_name || user.display_name || user.name || "", admin: !!user.is_admin });
   // "Secure" cookies are only kept by browsers on https. Decide from the actual request
   // (or a proxy's X-Forwarded-Proto), not from production mode — a production build served
   // over plain http (e.g. http://<server-ip>:3000) would otherwise lose the sign-in cookie
@@ -72,5 +72,8 @@ export async function POST(request: NextRequest) {
   if (user.logout_token) response.cookies.set(LOGOUT_COOKIE, user.logout_token, { ...base_, httpOnly: true });
   // header greeting: the first name from registration, else the Drupal display name
   response.cookies.set(USER_COOKIE, encodeURIComponent(user.first_name || user.display_name || user.name || ""), { ...base_, httpOnly: false });
+  // administrators: the header and sign-in open the Admin Dashboard (navigation only, checked with Drupal)
+  if (user.is_admin) response.cookies.set(ADMIN_COOKIE, "1", { ...base_, httpOnly: false });
+  else response.cookies.delete(ADMIN_COOKIE);
   return response;
 }

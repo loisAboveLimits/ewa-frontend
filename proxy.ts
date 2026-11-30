@@ -4,7 +4,7 @@
 //   /en/about   → redirected to /about when "en" is the default, so each page has one URL
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, LOCALE_HEADER, localizeHref, splitLocale } from "@/lib/i18n/config";
-import { APPLY_PATH, DASHBOARD_PATH, REGISTRATION_PATH, SESSION_COOKIE, isProtectedPath, safeNext } from "@/lib/authCookies";
+import { ADMIN_COOKIE, ADMIN_PATH, APPLY_PATH, DASHBOARD_PATH, REGISTRATION_PATH, SESSION_COOKIE, isProtectedPath, safeNext } from "@/lib/authCookies";
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -30,7 +30,8 @@ export function proxy(request: NextRequest) {
   }
   // Already signed in → the sign-in page goes straight to the dashboard (or ?next=)
   if (signedIn && (path === "/login" || path.startsWith("/login/"))) {
-    const next = safeNext(request.nextUrl.searchParams.get("next"), DASHBOARD_PATH);
+    const home = request.cookies.get(ADMIN_COOKIE)?.value === "1" ? ADMIN_PATH : DASHBOARD_PATH;
+    const next = safeNext(request.nextUrl.searchParams.get("next"), home);
     return NextResponse.redirect(new URL(localizeHref(next, lang), request.url), 307);
   }
 

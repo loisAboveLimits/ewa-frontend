@@ -25,7 +25,8 @@ export async function forwardApplicationRequest(request: NextRequest, path: stri
       cache: "no-store",
     });
     const result = await res.json().catch(() => ({}));
-    if (res.status === 401 || res.status === 403) return NextResponse.json({ error: "signed_out" }, { status: 401 });
+    if (res.status === 401) return NextResponse.json({ error: "signed_out" }, { status: 401 });
+    if (res.status === 403) return NextResponse.json({ error: "forbidden" }, { status: 403 });
     if (res.ok || res.status === 400 || res.status === 404 || res.status === 409) return NextResponse.json(result, { status: res.status });
     console.error("Drupal application request failed", path, res.status, result);
     return NextResponse.json({ error: "unavailable" }, { status: 503 });

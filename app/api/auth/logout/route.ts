@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { LOGOUT_COOKIE, SESSION_COOKIE, USER_COOKIE, safeNext } from "@/lib/authCookies";
+import { ADMIN_COOKIE, LOGOUT_COOKIE, SESSION_COOKIE, USER_COOKIE, safeNext } from "@/lib/authCookies";
 import { defaultLocale, isLocale, localizeHref } from "@/lib/i18n/config";
 
 /**
@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
   // 303: the browser follows with a GET
   const response = NextResponse.redirect(target, 303);
-  for (const name of [SESSION_COOKIE, LOGOUT_COOKIE, USER_COOKIE]) response.cookies.delete(name);
+  for (const name of [SESSION_COOKIE, LOGOUT_COOKIE, USER_COOKIE, ADMIN_COOKIE]) response.cookies.delete(name);
   return response;
 }
 
@@ -45,6 +45,6 @@ export async function GET(request: NextRequest) {
   const next = safeNext(request.nextUrl.searchParams.get("next"), "");
   const login = localizeHref("/login", isLocale(lang) ? lang : defaultLocale) + (next ? `?next=${encodeURIComponent(next)}` : "");
   const response = NextResponse.redirect(new URL(login, request.url), 307);
-  for (const name of [SESSION_COOKIE, LOGOUT_COOKIE, USER_COOKIE]) response.cookies.delete(name);
+  for (const name of [SESSION_COOKIE, LOGOUT_COOKIE, USER_COOKIE, ADMIN_COOKIE]) response.cookies.delete(name);
   return response;
 }

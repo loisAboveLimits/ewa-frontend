@@ -4,6 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { localizeHref } from "@/lib/i18n/config";
+import { ADMIN_PATH, DASHBOARD_PATH } from "@/lib/authCookies";
 import { Checkbox, Panel, PanelHeading, PasswordInput, PrimaryButton, TextInput } from "@/components/registration/ui";
 
 type LoginData = { identifier: string; password: string; remember: boolean };
@@ -16,7 +17,7 @@ type LoginErrors = Partial<Record<"identifier" | "password" | "form", string>>;
 export default function LoginForm({
   registerHref = "/join/registration",
   forgotHref = "/forgot-password",
-  redirectTo = "/portals/dashboard",
+  redirectTo = DASHBOARD_PATH,
 }: {
   registerHref?: string;
   forgotHref?: string;
@@ -49,9 +50,11 @@ export default function LoginForm({
 
     setSubmitting(true);
     try {
-      await submitLogin(data);
+      const { admin } = await submitLogin(data);
+      // administrators open the Admin Dashboard (unless the sign-in was asked for by another page)
+      const target = admin && redirectTo === DASHBOARD_PATH ? ADMIN_PATH : redirectTo;
       // full page load so the header and the signed-in pages see the new session
-      window.location.assign(localizeHref(redirectTo, locale));
+      window.location.assign(localizeHref(target, locale));
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
       setErrors({
@@ -124,7 +127,7 @@ export default function LoginForm({
 }
 
 /** Signs in with Drupal via app/api/auth/login/route.ts; throws "failed" | "too_many" | "unavailable" | "pending" | "blocked". */
-async function submitLogin(data: LoginData) {
+async function submitLogin(data: LoginData): Promise<{ admin: boolean }> {
   let res: Response;
   try {
     res = await fetch("/api/auth/login", {
@@ -135,7 +138,10 @@ async function submitLogin(data: LoginData) {
   } catch {
     throw new Error("unavailable");
   }
-  if (res.ok) return;
+  if (res.ok) {
+    const result = await res.json().catch(() => ({}));
+    return { admin: result?.admin === true };
+  }
   const { error } = await res.json().catch(() => ({ error: "failed" }));
   throw new Error(["too_many", "unavailable", "pending", "blocked"].includes(error) ? error : "failed");
 }
