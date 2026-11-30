@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import TraineeSidebar from "@/components/trainee/TraineeSidebar";
 import { redirect } from "next/navigation";
-import { requireTrainee } from "@/lib/auth";
+import { isDashboardLocked, requireTrainee } from "@/lib/auth";
 import { COMPLETE_PATH } from "@/lib/authCookies";
 import { localizeHref } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
@@ -49,7 +49,7 @@ export default async function TraineeLayout({ children }: { children: ReactNode 
           {user ? (
             <div className="flex flex-col gap-6 lg:flex-row lg:gap-0">
               <div className="lg:w-[30%] lg:p-8 lg:ps-0 flex flex-col min-w-0">
-                <TraineeSidebar name={user.profile?.firstName || user.display_name || user.name} />
+                <TraineeSidebar name={user.profile?.firstName || user.display_name || user.name} locked={isDashboardLocked(user)} />
               </div>
               <div className="lg:w-[70%] lg:p-8 lg:pe-0 flex flex-col min-w-0">{children}</div>
             </div>

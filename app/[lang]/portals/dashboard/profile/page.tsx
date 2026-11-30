@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/i18n/Link";
 import { TraineeCard, TraineeHeading, traineeLinkClass } from "@/components/trainee/TraineeParts";
-import { requireTrainee } from "@/lib/auth";
+import { requireApprovedTrainee } from "@/lib/auth";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import { formatDate, type Localized } from "@/lib/i18n/config";
 import ProfileEditor from "@/components/trainee/ProfileEditor";
@@ -63,7 +63,7 @@ const copy: Localized<{
 /** My Profile (/portals/dashboard/profile) — the signed-in Drupal account. */
 export default async function MyProfile() {
   const { locale, t } = await getI18n();
-  const user = await requireTrainee(locale, "/portals/dashboard/profile");
+  const user = await requireApprovedTrainee(locale, "/portals/dashboard/profile");
   if (!user) return null; // Drupal unreachable — notice in layout
   const c = copy[locale];
   const name = user.display_name || user.name;

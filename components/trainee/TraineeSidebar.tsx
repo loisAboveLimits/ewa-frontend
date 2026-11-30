@@ -10,13 +10,31 @@ import { traineeCopy, traineeNav, type TraineeNavKey } from "@/lib/traineeNav";
  * Left column in English, right in Arabic (it is the first column of a row, so RTL flips it).
  * Phones: one full-width item per row; tablets: 3 per row; large screens: one list (My Profile and Sign out last).
  */
-export default function TraineeSidebar({ name }: { name: string }) {
+export default function TraineeSidebar({ name, locked = false }: { name: string; locked?: boolean }) {
   const { locale } = useI18n();
   const c = traineeCopy[locale];
   const pathname = useLocalePathname();
 
   const item = (i: (typeof traineeNav)[number]) => {
     const active = pathname === i.href;
+    // application not approved yet: only the dashboard home opens; the rest is shown but locked
+    if (locked && i.key !== "dashboard") {
+      return (
+        <span
+          aria-disabled="true"
+          title={c.locked}
+          className="flex cursor-not-allowed items-center gap-3 rounded-2xl px-3 py-2.5 text-[17px]! md:text-[19px]! font-bold text-[#13999C] opacity-45 select-none"
+        >
+          <NavIcon name={i.key} />
+          <span className="min-w-0">{c.nav[i.key]}</span>
+          <svg aria-hidden viewBox="0 0 24 24" className="ms-auto h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+          <span className="sr-only">{c.locked}</span>
+        </span>
+      );
+    }
     return (
       <Link
         href={i.href}

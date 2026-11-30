@@ -37,6 +37,17 @@ export type TraineeProfile = {
   programs?: { tid: number; name: string; slug: string }[];
 };
 
+/** Drupal field "Status" on the account (set by administrators only). */
+export type ApplicationStatus = "under_review" | "accepted" | "rejected";
+
+/**
+ * Dashboard locked: the trainee sees the dashboard home with their status, but can't open the
+ * other dashboard pages until an administrator sets the Status to "Approved / Accepted".
+ * Administrators are never locked. (Older Drupal without the field → not locked.)
+ */
+export const isDashboardLocked = (user: Pick<DrupalUser, "is_admin" | "application_status">) =>
+  !user.is_admin && user.application_status !== undefined && user.application_status !== "accepted";
+
 /** A signed-in Drupal user (GET /api/auth/me of the ewa_content_api module). */
 export type DrupalUser = {
   uid: number;
@@ -54,6 +65,8 @@ export type DrupalUser = {
   registration_complete?: boolean;
   /** administrators may use the dashboard without completing the registration */
   is_admin?: boolean;
+  /** set by administrators in Drupal (Status): the dashboard pages open only when "accepted" */
+  application_status?: ApplicationStatus;
 };
 
 const base = () => process.env.DRUPAL_BASE_URL;
@@ -111,5 +124,15 @@ export const authCookieNames = { session: SESSION_COOKIE, logout: LOGOUT_COOKIE,
 export async function requireTrainee(locale: string, next = "/portals/dashboard"): Promise<DrupalUser | null> {
   const { user, reason } = await getSession();
   if (!user && reason === "signed_out") redirect(`/api/auth/logout?lang=${locale}&next=${encodeURIComponent(next)}`);
+  return user;
+}
+
+/**
+ * For the dashboard pages other than the dashboard home: like requireTrainee, but a trainee whose
+ * application isn't approved yet is sent back to the dashboard home (which shows the status).
+ */
+export async function requireApprovedTrainee(locale: string, next: string): Promise<DrupalUser | null> {
+  const user = await requireTrainee(locale, next);
+  if (user && isDashboardLocked(user)) redirect(locale === "en" ? "/portals/dashboard" : `/${locale}/portals/dashboard`);
   return user;
 }

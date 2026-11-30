@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/i18n/Link";
 import { TraineeEmpty, TraineeHeading, traineeLinkClass } from "@/components/trainee/TraineeParts";
-import { requireTrainee } from "@/lib/auth";
+import { requireApprovedTrainee } from "@/lib/auth";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import type { Localized } from "@/lib/i18n/config";
 
@@ -30,7 +30,7 @@ const copy: Localized<{ intro: string; emptyTitle: string; emptyText: string; ba
  */
 export default async function Schedule() {
   const { locale, t } = await getI18n();
-  if (!(await requireTrainee(locale, "/portals/dashboard/schedule"))) return null; // Drupal unreachable — notice in layout
+  if (!(await requireApprovedTrainee(locale, "/portals/dashboard/schedule"))) return null; // Drupal unreachable — notice in layout
   const c = copy[locale];
 
   return (

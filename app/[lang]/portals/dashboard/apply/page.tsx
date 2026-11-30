@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import ApplyCourses from "@/components/trainee/ApplyCourses";
 import { TraineeHeading } from "@/components/trainee/TraineeParts";
-import { requireTrainee } from "@/lib/auth";
+import { requireApprovedTrainee } from "@/lib/auth";
 import { courseMatchesProgram, getCourses } from "@/lib/courses";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import type { Localized } from "@/lib/i18n/config";
@@ -21,7 +21,7 @@ const intro: Localized<string> = {
  */
 export default async function ApplyCourse() {
   const { locale, t } = await getI18n();
-  const user = await requireTrainee(locale, "/portals/dashboard/apply");
+  const user = await requireApprovedTrainee(locale, "/portals/dashboard/apply");
   if (!user) return null; // Drupal unreachable — notice in layout
 
   // programs already on the account → their course ids (shown as "Applied")

@@ -16,18 +16,22 @@ export const traineeCopy: Localized<{
   welcome: (name: string) => string;
   menu: string;
   signOut: string;
+  /** menu item while the application isn't approved yet */
+  locked: string;
   nav: Record<TraineeNavKey, string>;
 }> = {
   en: {
     welcome: (name) => `Welcome, ${name}!`,
     menu: "Trainee menu",
     signOut: "Sign out",
+    locked: "Available once your application is approved",
     nav: { dashboard: "Dashboard", apply: "Apply for a course", classes: "My Courses", teachers: "Teachers", schedule: "Schedule", profile: "My Profile" },
   },
   ar: {
     welcome: (name) => `مرحبًا، ${name}!`,
     menu: "قائمة المتدرب",
     signOut: "تسجيل الخروج",
+    locked: "متاح بعد قبول طلبك",
     nav: { dashboard: "لوحة التحكم", apply: "التقديم على برنامج", classes: "برامجي", teachers: "المدربون", schedule: "الجدول", profile: "ملفي الشخصي" },
   },
 };
