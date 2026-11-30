@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "@/components/i18n/Link";
 import { ConfirmSeatButton } from "@/components/trainee/ApplicationActions";
 import type { Application } from "@/lib/applications";
-import type { DrupalUser } from "@/lib/auth";
+import { isDashboardLocked, type DrupalUser } from "@/lib/auth";
 import { fmt, formatDate, type Locale, type Localized } from "@/lib/i18n/config";
 import { pagePaths } from "@/lib/pages";
 
@@ -32,6 +32,15 @@ const copy: Localized<{
   incompleteTitle: string;
   incompleteText: string;
   incompleteCta: string;
+  /** account status while no application is approved (the dashboard stays locked) */
+  reviewTitle: string;
+  reviewText: string;
+  rejectedTitle: string;
+  rejectedStatusText: string;
+  contactSupport: string;
+  lockedHint: string;
+  lockedNote: string;
+  applyFirst: string;
 }> = {
   en: {
     submittedTitle: "Application submitted.",
@@ -59,6 +68,14 @@ const copy: Localized<{
     incompleteTitle: "Your profile is incomplete!",
     incompleteText: "Please complete your profile details so you can confirm your applications.",
     incompleteCta: "Complete my profile",
+    reviewTitle: "Your account is under review",
+    reviewText: "Your account is active, but you'll be able to use your dashboard only once the admissions team approves your application. Apply to a program to send your application.",
+    rejectedTitle: "Your application was not accepted",
+    rejectedStatusText: "Unfortunately your application wasn't accepted. If you have any questions, please contact our support team.",
+    contactSupport: "Contact Support",
+    lockedHint: "Available once your application is approved",
+    lockedNote: "You'll be able to use your dashboard as soon as it's approved.",
+    applyFirst: "Apply to a program",
   },
   ar: {
     submittedTitle: "تم إرسال الطلب.",
@@ -86,8 +103,28 @@ const copy: Localized<{
     incompleteTitle: "ملفك الشخصي غير مكتمل!",
     incompleteText: "يرجى إكمال بيانات ملفك الشخصي حتى تتمكن من تأكيد طلباتك.",
     incompleteCta: "إكمال ملفي",
+    reviewTitle: "حسابك قيد المراجعة",
+    reviewText: "حسابك مفعّل، لكن لن تتمكن من استخدام لوحة التحكم إلا بعد أن يقبل فريق القبول طلبك. قدّم على برنامج لإرسال طلبك.",
+    rejectedTitle: "لم يتم قبول طلبك",
+    rejectedStatusText: "نأسف، لم يتم قبول طلبك. إذا كانت لديك أي استفسارات، يرجى التواصل مع فريق الدعم.",
+    contactSupport: "تواصل مع الدعم",
+    lockedHint: "متاح بعد قبول طلبك",
+    lockedNote: "ستتمكن من استخدام لوحة التحكم فور قبوله.",
+    applyFirst: "قدّم على برنامج",
   },
 };
+
+function StatusIcon({ rejected = false }: { rejected?: boolean }) {
+  return (
+    <span aria-hidden className="app-status-icon">
+      {rejected ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 7v6M12 16.5v.5" /><circle cx="12" cy="12" r="9.5" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="M12 7v5l3 2" /></svg>
+      )}
+    </span>
+  );
+}
 
 /** "5XXXXXXXX" → "+966 5X XXX XXXX" */
 const formatMobile = (mobile?: string | null) =>
@@ -171,15 +208,41 @@ function ApplicationCard({ app, locale }: { app: Application; locale: Locale }) 
 export default function DashboardHome({ user, apps, locale }: { user: DrupalUser; apps: Application[] | null; locale: Locale }) {
   const c = copy[locale];
   const latestReview = apps?.find((a) => a.status === "under_review");
+  // no application approved yet (administrators: never locked): only this page can be used
+  const locked = isDashboardLocked(user);
+  const rejected = locked && user.application_status === "rejected";
 
   return (
     <div className="flex flex-col gap-10 md:gap-14">
+
+      {/* account status while locked: every application rejected, or nothing applied to yet */}
+      {rejected ? (
+        <section role="status" aria-labelledby="status-title" className="app-status is-rejected">
+          <StatusIcon rejected />
+          <div className="min-w-0">
+            <h2 id="status-title">{c.rejectedTitle}</h2>
+            <p>{c.rejectedStatusText}</p>
+            <Link href={pagePaths.contact} className="app-btn-orange app-btn-lg mt-5">{c.contactSupport}</Link>
+          </div>
+        </section>
+      ) : locked && !latestReview ? (
+        <section role="status" aria-labelledby="status-title" className="app-status">
+          <StatusIcon />
+          <div className="min-w-0">
+            <h2 id="status-title">{c.reviewTitle}</h2>
+            <p>{c.reviewText}</p>
+          </div>
+        </section>
+      ) : null}
 
       {/* the latest application still under review */}
       {latestReview?.program && (
         <p role="status" className="app-notice">
           <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.2V12a8.5 8.5 0 1 1-5-7.75" /><path d="m20.5 5-8.5 8.5-2.5-2.5" /></svg>
-          <span><strong>{c.submittedTitle}</strong> {fmt(c.submittedText, { program: latestReview.program.title })}</span>
+          <span>
+            <strong>{c.submittedTitle}</strong> {fmt(c.submittedText, { program: latestReview.program.title })}
+            {locked && <> {c.lockedNote}</>}
+          </span>
         </p>
       )}
 
@@ -208,9 +271,9 @@ export default function DashboardHome({ user, apps, locale }: { user: DrupalUser
           {/* apply again, account, profile */}
           <aside className="flex min-w-0 flex-col gap-6 md:gap-8">
             <section className="app-side app-side-teal" aria-labelledby="apply-another">
-              <h3 id="apply-another">{c.applyTitle}</h3>
+              <h3 id="apply-another">{apps?.length === 0 ? c.applyFirst : c.applyTitle}</h3>
               <p>{c.applyText}</p>
-              <Link href={pagePaths.programs} className="app-btn-orange app-btn-lg w-full">{c.applyCta}</Link>
+              <Link href={pagePaths.programs} className="app-btn-orange app-btn-lg w-full">{apps?.length === 0 ? c.applyFirst : c.applyCta}</Link>
             </section>
 
             <section className="app-side app-side-account" aria-labelledby="my-account">
@@ -228,7 +291,15 @@ export default function DashboardHome({ user, apps, locale }: { user: DrupalUser
                 </dl>
               </div>
               <div className="app-account-links">
-                <Link href={pagePaths.myProfile}>{c.editDetails}</Link>
+                {locked ? (
+                  <span aria-disabled="true" title={c.lockedHint} className="app-link-locked">
+                    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+                    {c.editDetails}
+                    <span className="sr-only"> ({c.lockedHint})</span>
+                  </span>
+                ) : (
+                  <Link href={pagePaths.myProfile}>{c.editDetails}</Link>
+                )}
                 <form action="/api/auth/logout" method="post">
                   <input type="hidden" name="lang" value={locale} />
                   <button type="submit">{c.logOut}</button>
