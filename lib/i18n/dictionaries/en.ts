@@ -65,21 +65,21 @@ export const en = {
       about: {
         title: "About EWA",
         links: {
-          aboutUs: "About Us",
-          vision: "Vision, Mission, Values",
+          aboutUs: "About Ewa",
+          vision: "Our Values",
           chairman: "Chairman Message",
-          board: "Board of Directors",
-          partners: "Strategic Partners",
+          board: "Board Of Directors",
+          management: "Our Management",
+          partners: "Sponsors",
         },
       },
       why: {
         title: "Why EWA",
         links: {
+          whyEwa: "Why Ewa",
           accreditation: "Accreditation",
-          campus: "Facilities & Campus",
-          stories: "Success Stories",
-          news: "News & Events",
-          faq: "FAQ's",
+          glance: "EWA in a Glance",
+          campus: "Campus & Facilities",
         },
       },
       programs: {
@@ -88,7 +88,7 @@ export const en = {
           diploma: "Diploma Programs",
           short: "Short Courses",
           summer: "Summer Courses",
-          qualification: "Qualification",
+          qualification: "Qualification Programs",
         },
       },
       support: {
@@ -98,6 +98,7 @@ export const en = {
           privacy: "Privacy Policy",
           terms: "Terms & Conditions",
           accessibility: "Accessibility",
+          faq: "FAQ's",
           contact: "Contact Us",
         },
       },
@@ -128,6 +129,7 @@ export const en = {
     privacy: { title: "Privacy Policy", desc: "How We Protect Your Personal Data" },
     terms: { title: "Terms & Conditions", desc: "Using the EWA Website" },
     accessibility: { title: "Accessibility", desc: "A Website for Everyone" },
+    faq: { title: "FAQs", desc: "Answers to Your Most Common Questions" },
     dashboard: { title: "Trainee Dashboard", desc: "Your EWA journey in one place" },
     myClasses: { title: "My Courses", desc: "Your EWA journey in one place" },
     teachers: { title: "Teachers", desc: "Your EWA journey in one place" },
@@ -228,7 +230,7 @@ export const en = {
     accreditationTitle: "Accreditation",
     accreditationText:
       "EWA's programs are accredited by leading local and international bodies, ensuring your training meets the highest standards and gives you a competitive advantage.",
-    glanceTitle: "EWA IN A GLANCE",
+    glanceTitle: "EWA in a Glance",
     glance: {
       graduates: "Graduated Trainees",
       partners: "Industry Partners",

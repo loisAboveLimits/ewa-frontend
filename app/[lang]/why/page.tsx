@@ -9,17 +9,12 @@ import { getI18n, pageMetadata } from "@/lib/i18n/server";
 
 import DrupalContent from "@/components/drupal/DrupalContent";
 import DrupalSection from "@/components/drupal/DrupalSection";
+import Glance from "@/components/why/Glance";
 
 export const generateMetadata = () => pageMetadata("why");
 
 const featureIcons = ["grad-cap", "calendar", "dart"];
 
-const glance = [
-  { icon: "glance-grad", value: "84,000+", key: "graduates" },
-  { icon: "glace-industry-part", value: "60+", key: "partners" },
-  { icon: "glace-expert-inst", value: "120+", key: "instructors" },
-  { icon: "glace-acc-progs", value: "25+", key: "programs" },
-] as const;
 
 function FeatureCard({ icon, title, text }: { icon: string; title: string; text: string }) {
   return (
@@ -112,7 +107,6 @@ export default async function Why() {
 
             </div>
 
-            <div className="spacer-40"></div>
           </section>
         } />     
 
@@ -150,61 +144,8 @@ export default async function Why() {
       </section>
 
       {/*<!--glance-->*/}
-      <DrupalSection 
-          nid={38} 
-          id="glance" 
-          showSubTitle={false} 
-          showTitle={false}
-          fallback={
-            <section id="glance">
-              <div className="spacer-40"></div>
-
-              <div className="bg-[url('/imgs/bgs/glance.jpg')] bg-cover bg-center w-full">
-
-                <div className="flex flex-col md:flex-row md:min-h-[150px]">
-
-
-                  <div className="w-full md:w-[18%] lg:w-[15%]">
-                    <div className="glance-left p-6 md:p-8 min-h-[90px] md:min-h-[150px] h-full w-full flex flex-col justify-center">
-                      <h4 className="font-bold text-[22px] md:text-[25px] leading-tight">{w.glanceTitle}</h4>
-                    </div>
-                  </div>
-
-        
-                  <div className="w-full md:w-[64%] lg:w-[70%] flex items-center">
-                    <div className="container mx-auto px-4">
-                       <div className="grid grid-cols-2 lg:grid-cols-4">
-                          {glance.map((g) => (
-                            <div key={g.key} className="p-3 lg:p-4">
-                              <div className="flex flex-col items-center gap-2 text-center lg:flex-row lg:text-start">
-                                <Image src={`/imgs/icons/${g.icon}.svg`} alt="" width={150} height={150} className="h-auto w-12 shrink-0 lg:w-[25%]"/>
-                                <div className="lg:px-3">
-                                  <h4 className="text-[22px]! md:text-[25px]! leading-tight ltr-text">{g.value}</h4>
-                                  <p className="text-[12px]!">{w.glance[g.key]}</p>
-                                </div>
-                              </div>
-                            </div>
-                          ))}
-                       </div>
-                    </div>
-                  </div>
-
-
-                  <div className="w-full md:w-[18%] lg:w-[15%]">
-                    <div className="glance-right p-6 md:p-8 min-h-[110px] md:min-h-[150px] h-full w-full flex flex-col justify-center items-center text-center">
-                      <p className="text-[28px]! md:text-[32px]! leading-tight ltr-text">4,130,814</p>
-                      <p className="text-[12px]! leading-tight">{w.glance.safeHours}</p>
-                    </div>
-                  </div>
-
-                </div>
-              </div>
-
-              <div className="spacer-40"></div>
-            </section>
-          }
-
-         /> 
+      {/* figures from Drupal Sections node 38 — components/why/Glance.tsx */}
+      <Glance />
 
       {/*<!--campus-->*/}
       <section id="campus" className="relative">

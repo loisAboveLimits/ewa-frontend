@@ -24,6 +24,7 @@ export const pagePaths = {
   privacy: "/privacy-policy",
   terms: "/terms-conditions",
   accessibility: "/accessibility",
+  faq: "/faq",
   dashboard: "/portals/dashboard",
   myClasses: "/portals/dashboard/classes",
   teachers: "/portals/dashboard/teachers",

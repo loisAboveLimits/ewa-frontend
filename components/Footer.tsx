@@ -13,31 +13,35 @@ import DrupalSection from "@/components/drupal/DrupalSection";
  * Link targets per footer item — "#" = page not built yet.
  */
 const hrefs = {
+  // same links as the main menu's About EWA dropdown
   about: {
-    aboutUs: "/about",
-    vision: "/about#about",
+    aboutUs: "/about#about",
+    vision: "/about#values",
     chairman: "/about#chairman",
     board: "/about#directors",
+    management: "/about#management",
     partners: "/about#sponsors",
   },
+  // same links as the main menu's Why EWA dropdown
   why: {
+    whyEwa: "/why#about",
     accreditation: "/why#accreditation",
-    campus: "/why/campus-facilities",
-    stories: "/media-center/success-stories",
-    news: "/media-center/news-articles",
-    faq: "#",
+    glance: "/why#glance",
+    campus: "/why#campus",
   },
+  // same links as the main menu's Programs dropdown (Programs page filtered by type)
   programs: {
-    diploma: "/programs",
-    short: "/programs",
-    summer: "/programs",
-    qualification: "/programs",
+    diploma: "/programs?type=9",
+    short: "/programs?type=11",
+    summer: "/programs?type=10",
+    qualification: "/programs?type=17",
   },
   support: {
     rules: "/rules-regulations",
     privacy: "/privacy-policy",
     terms: "/terms-conditions",
     accessibility: "/accessibility",
+    faq: "/faq",
     contact: "/contact",
   },
 } as const;

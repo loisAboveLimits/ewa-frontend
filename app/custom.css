@@ -275,7 +275,7 @@ footer .social-media{
 
 footer .social-media a{
   font-size: 20px;
-  margin-inline-end: 1rem;
+  margin-inline-end: 0.5rem;
 }
 
 section .title{
@@ -1478,4 +1478,204 @@ section.banner:has(.home-hero-title) {
     flex-direction: column;
   }
   .campus-cards > .drpl-view-section > :last-child > .box { flex-grow: 1; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Why EWA › EWA in a Glance (components/why/Glance.tsx)               */
+/* centred teal title, figures side by side with orange dividers        */
+/* ------------------------------------------------------------------ */
+.glance-title {
+  color: #139a9d;
+  font-weight: 700;
+  font-size: clamp(24px, 2.2vw, 30px) !important;
+  line-height: 1.2;
+  text-align: center;
+}
+.glance-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%; /* full width of the container */
+  margin: clamp(28px, 3.5vw, 44px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.glance-stats li {
+  position: relative;
+  padding: 6px clamp(8px, 2.5vw, 28px);
+  text-align: center;
+}
+/* orange divider before every figure but the first */
+.glance-stats li + li::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 2px;
+  background: #f07b52;
+}
+.glance-num {
+  color: #139a9d;
+  font-weight: 700;
+  font-size: clamp(24px, 3vw, 36px) !important;
+  line-height: 1.1 !important;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.glance-label {
+  margin-top: 0.6em;
+  color: #139a9d;
+  font-size: clamp(15px, 1.8vw, 20px) !important;
+  line-height: 1.3 !important;
+}
+/* phones: one figure under the other, short orange line between them */
+@media (max-width: 639px) {
+  .glance-stats { grid-template-columns: 1fr; row-gap: 22px; }
+  .glance-stats li { padding: 0; }
+  .glance-stats li + li { padding-top: 22px; }
+  .glance-stats li + li::before {
+    inset-block: 0 auto;
+    inset-inline-start: 50%;
+    width: 56px;
+    height: 2px;
+    translate: -50% 0;
+  }
+  [dir="rtl"] .glance-stats li + li::before { translate: 50% 0; }
+  .glance-num { font-size: 32px !important; }
+  .glance-label { font-size: 17px !important; }
+}
+
+/* ------------------------------------------------------------------ */
+/* FAQ page (app/[lang]/faq/page.tsx, components/faq/FaqAccordion.tsx) */
+/* ------------------------------------------------------------------ */
+.faq-intro {
+  max-width: 860px;
+  font-size: clamp(16px, 1.4vw, 19px) !important;
+  line-height: 1.6;
+}
+.faq-layout {
+  display: grid;
+  gap: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .faq-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .faq-aside { position: sticky; top: 140px; }
+}
+.faq-list { display: flex; flex-direction: column; gap: 14px; }
+
+/* closed: light teal; open: teal with white text (same family as .box-green) */
+.faq-item {
+  overflow: hidden;
+  border-radius: 28px 28px 28px 0;
+  background: #e8f5f5;
+  transition: background-color .35s ease, box-shadow .35s ease;
+}
+[dir="rtl"] .faq-item { border-radius: 28px 28px 0 28px; }
+.faq-item.is-open {
+  background: #139a9d;
+  box-shadow: 0 18px 30px -22px rgba(19, 154, 157, .9);
+}
+.faq-question {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(16px, 1.8vw, 22px) clamp(20px, 2.4vw, 32px);
+  text-align: start;
+  color: #139a9d;
+  font-weight: 700;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.35;
+  cursor: pointer;
+  transition: color .35s ease;
+}
+.faq-question:focus-visible { outline: 3px solid #f07b52; outline-offset: -3px; border-radius: inherit; }
+.faq-item.is-open .faq-question { color: #fff; }
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #fff;
+  color: #f07b52;
+  transition: transform .35s ease, background-color .35s ease, color .35s ease;
+}
+.faq-icon svg { width: 18px; height: 18px; }
+.faq-item.is-open .faq-icon { transform: rotate(180deg); background: #f07b52; color: #fff; }
+.faq-item:not(.is-open) .faq-question:hover .faq-icon { background: #f07b52; color: #fff; }
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s ease;
+}
+.faq-item.is-open .faq-panel { grid-template-rows: 1fr; }
+.faq-panel-inner { overflow: hidden; }
+.faq-answer {
+  padding: 0 clamp(20px, 2.4vw, 32px) clamp(18px, 2vw, 26px);
+  color: #fff;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.65;
+}
+.faq-answer p { font-size: inherit !important; color: inherit; }
+.faq-answer p + p { margin-top: .6em; }
+.faq-answer ul { margin-top: .7em; display: grid; gap: .45em; }
+.faq-answer li {
+  position: relative;
+  padding-inline-start: 1.4em;
+  font-size: inherit !important;
+}
+.faq-answer li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .2em;
+  top: .62em;
+  width: .5em;
+  height: .5em;
+  border-radius: 999px;
+  background: #f9b59c;
+}
+.faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  margin-top: 1em;
+  padding: .5em 1.2em;
+  border-radius: 999px;
+  background: #fff;
+  color: #139a9d;
+  font-weight: 700;
+  font-size: 15px;
+  transition: background-color .25s ease, color .25s ease;
+}
+.faq-link::after { content: "→"; }
+[dir="rtl"] .faq-link::after { content: "←"; }
+.faq-link:hover, .faq-link:focus-visible { background: #f07b52; color: #fff; }
+
+/* "Still have questions?" */
+.faq-cta {
+  padding: clamp(26px, 3vw, 40px);
+  color: #fff;
+  background-size: 70% auto;
+}
+.faq-cta-title { font-weight: 700; font-size: clamp(22px, 2vw, 28px) !important; line-height: 1.25; }
+.faq-cta-text { margin-top: .7em; font-size: clamp(15px, 1.2vw, 17px) !important; line-height: 1.6; }
+.faq-cta-hours { margin-top: .8em; font-size: 14px !important; opacity: .9; }
+.faq-cta-button {
+  display: inline-block;
+  margin-top: 1.4em;
+  padding: .75em 1.8em;
+  border-radius: 999px;
+  background: #fff;
+  color: #f07b52;
+  font-weight: 700;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.faq-cta-button:hover, .faq-cta-button:focus-visible { background: #139a9d; color: #fff; transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item, .faq-question, .faq-icon, .faq-panel { transition: none; }
 }

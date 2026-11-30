@@ -7,8 +7,8 @@ import { usePathname } from "next/navigation";
  * Locomotive-style reveal on every page: as each section scrolls into view, its blocks
  * fade in and glide up one after another (like rayatbrands.com).
  *
- * - Sections = the children of the page wrapper (body > .wrapper > *) and the footer.
- *   The hero banner (.banner) is skipped.
+ * - Sections = the children of the page wrapper (body > .wrapper > *).
+ *   The hero banner (.banner) and the footer are not animated.
  * - Inside a section the blocks are the children of its content box (e.g. .container),
  *   so a title, then the text, then the cards come in one after another. Sections with
  *   a lot of children, and anything inside a slider, are revealed as one block.
@@ -123,10 +123,10 @@ export default function LocoReveal() {
     };
 
     const stopWaiting = whenPageShown(() => {
-      const sections = [
-        ...Array.from(document.querySelectorAll<HTMLElement>("body > .wrapper > *")),
-        ...Array.from(document.querySelectorAll<HTMLElement>("body > footer")),
-      ].filter((s) => !s.matches(".banner, script, style"));
+      // page sections only — the hero banner and the footer are left as they are
+      const sections = Array.from(document.querySelectorAll<HTMLElement>("body > .wrapper > *")).filter(
+        (s) => !s.matches(".banner, script, style")
+      );
 
       sections.forEach((section, group) => {
         for (const el of sectionBlocks(section)) {
