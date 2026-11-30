@@ -92,7 +92,7 @@ export default function SubmissionsView({ webform, data, q, locale }: { webform:
                   const total = num(item.data.total_trainees) || (item.specializations ?? []).reduce((n, x) => n + x.men + x.women, 0);
                   return (
                     <li key={item.sid}>
-                      <details className="adm-sub">
+                      <details className="adm-entry">
                         <summary>
                           <span className="adm-sub-main">
                             <span className="adm-name">{name || `#${item.sid}`}</span>
