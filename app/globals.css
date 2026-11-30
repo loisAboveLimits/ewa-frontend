@@ -16,7 +16,10 @@
 :root {
   color-scheme: light only;
   --background: #ffffff;
-  --foreground: #171717;
+  /* default text colour = white: text without a colour of its own (mostly Drupal content on the
+     teal / orange / photo boxes, footer) is white in the design. Text on white backgrounds
+     always has its own colour (fnt-green, fnt-orange, …). */
+  --foreground: #ffffff;
 }
 
 @theme inline {
