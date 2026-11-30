@@ -3,10 +3,10 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getProgram } from "@/lib/programsApi";
-import Link from "@/components/i18n/Link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import ProgramModules, { type Module } from "@/components/ProgramModules";
+import { ProgramApplyButton } from "@/components/trainee/ApplicationActions";
 import { fmt, type Localized } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { getI18n } from "@/lib/i18n/server";
@@ -306,12 +306,13 @@ export default async function ProgramDetail({ params }: PageProps) {
               <h2 className="text-2xl md:text-4xl font-semibold text-[#14989A]">{d.modules}</h2>
             </div>
             <div className="order-1 lg:order-2 lg:col-span-4 lg:self-start">
-              <Link
+              {/* visitors: Create your Account · signed in: applied straight away (Under Review) */}
+              <ProgramApplyButton
+                program={slug}
                 href={program.applyHref}
+                label={d.apply}
                 className="block w-full rounded-2xl bg-[#F07B52] px-6 py-4 text-center text-lg md:text-xl font-semibold text-white transition hover:bg-[#e2683d] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F07B52]/40"
-              >
-                {d.apply}
-              </Link>
+              />
             </div>
           </div>
 

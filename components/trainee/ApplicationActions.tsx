@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
+import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { USER_COOKIE } from "@/lib/authCookies";
 import { localizeHref } from "@/lib/i18n/config";
 
 const text = {
@@ -70,6 +72,38 @@ export function ConfirmSeatButton({ id }: { id: number }) {
       </button>
       {error && <p role="alert" className="text-sm font-semibold text-[#C9532C]">{c.failed}</p>}
     </div>
+  );
+}
+
+/** The header's sign-in cookie (ewa_user) is there: signed in. */
+const hasSignInCookie = () => new RegExp(`(?:^|; )${USER_COOKIE}=`).test(document.cookie);
+const noSubscribe = () => () => {};
+
+/**
+ * "Apply" on a program page. Visitors go to Create your Account (href). A signed-in trainee
+ * (header cookie ewa_user) applies straight away: the application is added to their account as
+ * "Under Review" for an administrator to approve or reject, then the dashboard opens.
+ */
+export function ProgramApplyButton({ program, href, label, className }: { program: string; href: string; label: string; className: string }) {
+  const { locale, busy, error, post } = usePost();
+  const signedIn = useSyncExternalStore(noSubscribe, hasSignInCookie, () => false);
+  const c = text[locale];
+
+  if (!signedIn) {
+    return <Link href={href} className={className}>{label}</Link>;
+  }
+  return (
+    <>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => post("/api/applications", { program }, () => window.location.assign(localizeHref("/portals/dashboard", locale)))}
+        className={`${className} cursor-pointer disabled:cursor-progress disabled:opacity-70`}
+      >
+        {busy ? c.applying : label}
+      </button>
+      {error && <p role="alert" className="mt-2 text-sm font-semibold text-[#C9532C]">{c.failed}</p>}
+    </>
   );
 }
 
