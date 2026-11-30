@@ -40,6 +40,11 @@ export async function POST(request: NextRequest) {
   }
 
   if (res.status === 429) return NextResponse.json({ error: "too_many" }, { status: 429 });
+  // right password, but the account is waiting for approval ("pending") or blocked
+  if (res.status === 403) {
+    const { error } = await res.json().catch(() => ({ error: "" }));
+    if (error === "pending" || error === "blocked") return NextResponse.json({ error }, { status: 403 });
+  }
   if (!res.ok) return NextResponse.json({ error: "failed" }, { status: 401 });
 
   const session = drupalSessionFrom(res);

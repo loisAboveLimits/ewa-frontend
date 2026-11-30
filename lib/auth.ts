@@ -50,6 +50,10 @@ export type DrupalUser = {
   login?: string | null;
   /** registration fields (empty object when the trainee fields module isn't installed) */
   profile?: TraineeProfile;
+  /** false → the multi-step registration still has to be completed before the dashboard opens */
+  registration_complete?: boolean;
+  /** administrators may use the dashboard without completing the registration */
+  is_admin?: boolean;
 };
 
 const base = () => process.env.DRUPAL_BASE_URL;

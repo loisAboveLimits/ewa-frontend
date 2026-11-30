@@ -116,7 +116,8 @@ const loadProgram = cache(async (slug: string) => {
     location: live.location ?? "—",
     mapLink: live.mapLink,
     image: live.image,
-    applyHref: programMeta.applyHref,
+    // Create your Account page with this program's details ("You are applying to…")
+    applyHref: `${programMeta.applyHref}?program=${encodeURIComponent(slug)}`,
     modules: live.modules,
   } satisfies ProgramView;
 });

@@ -54,7 +54,14 @@ export default function LoginForm({
       window.location.assign(localizeHref(redirectTo, locale));
     } catch (error) {
       const code = error instanceof Error ? error.message : "";
-      setErrors({ form: code === "too_many" ? l.errors.tooMany : code === "unavailable" ? l.errors.unavailable : l.errors.failed });
+      setErrors({
+        form:
+          code === "too_many" ? l.errors.tooMany
+          : code === "unavailable" ? l.errors.unavailable
+          : code === "pending" ? l.errors.pending
+          : code === "blocked" ? l.errors.blocked
+          : l.errors.failed,
+      });
       setSubmitting(false);
     }
   };
@@ -116,7 +123,7 @@ export default function LoginForm({
   );
 }
 
-/** Signs in with Drupal via app/api/auth/login/route.ts; throws "failed" | "too_many" | "unavailable". */
+/** Signs in with Drupal via app/api/auth/login/route.ts; throws "failed" | "too_many" | "unavailable" | "pending" | "blocked". */
 async function submitLogin(data: LoginData) {
   let res: Response;
   try {
@@ -130,5 +137,5 @@ async function submitLogin(data: LoginData) {
   }
   if (res.ok) return;
   const { error } = await res.json().catch(() => ({ error: "failed" }));
-  throw new Error(error === "too_many" || error === "unavailable" ? error : "failed");
+  throw new Error(["too_many", "unavailable", "pending", "blocked"].includes(error) ? error : "failed");
 }

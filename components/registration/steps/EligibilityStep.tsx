@@ -6,14 +6,18 @@ import { getOptions, type YesNo } from "@/lib/registration";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { BackButton, Checkbox, PanelHeading, PrimaryButton, SelectInput } from "../ui";
 
-export default function EligibilityStep({ data, errors, update, onBack, signInHref = "/login", submitting, submitError }: StepProps) {
+export default function EligibilityStep({ data, errors, update, onBack, signInHref = "/login", submitting, submitError, mode }: StepProps) {
+  const completing = mode === "complete";
   const { t } = useI18n();
   const r = t.registration;
   const f = r.fields;
   const { yesNo: yesNoOptions, referral: referralOptions } = getOptions(r);
   return (
     <>
-      <PanelHeading title={r.heading} subtitle={r.subheading} />
+      <PanelHeading
+        title={completing ? r.complete.heading : r.heading}
+        subtitle={completing ? r.complete.subheading : r.subheading}
+      />
 
       <div className="grid grid-cols-1 gap-4 md:gap-5 [&>*]:min-w-0">
         <SelectInput
@@ -73,12 +77,12 @@ export default function EligibilityStep({ data, errors, update, onBack, signInHr
           </p>
         )}
         <PrimaryButton disabled={submitting}>{submitting ? r.courses.submitting : r.confirmApplication}</PrimaryButton>
-        <p className="text-base md:text-2xl text-[#13999C] text-center">
+        {!completing && <p className="text-base md:text-2xl text-[#13999C] text-center">
           {r.alreadyRegistered}{" "}
           <Link href={signInHref} className="text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
             {r.signIn}
           </Link>
-        </p>
+        </p>}
         {onBack && (
           <div className="self-start">
             <BackButton onClick={onBack} />

@@ -26,6 +26,7 @@ export const pagePaths = {
   accessibility: "/accessibility",
   faq: "/faq",
   dashboard: "/portals/dashboard",
+  completeRegistration: "/portals/complete-registration",
   myClasses: "/portals/dashboard/classes",
   teachers: "/portals/dashboard/teachers",
   schedule: "/portals/dashboard/schedule",

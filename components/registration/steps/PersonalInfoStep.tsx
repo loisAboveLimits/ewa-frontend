@@ -6,7 +6,8 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import { fmt } from "@/lib/i18n/config";
 import { Checkbox, DateInput, NextButton, PanelHeading, PasswordInput, PhoneInput, SelectInput, TextInput } from "../ui";
 
-export default function PersonalInfoStep({ data, errors, update }: StepProps) {
+export default function PersonalInfoStep({ data, errors, update, mode }: StepProps) {
+  const completing = mode === "complete";
   const { t } = useI18n();
   const r = t.registration;
   const f = r.fields;
@@ -15,7 +16,10 @@ export default function PersonalInfoStep({ data, errors, update }: StepProps) {
 
   return (
     <>
-      <PanelHeading title={r.heading} subtitle={r.subheading} />
+      <PanelHeading
+        title={completing ? r.complete.heading : r.heading}
+        subtitle={completing ? r.complete.subheading : r.subheading}
+      />
 
       <div className="grid grid-cols-1 gap-4 md:gap-5 [&>*]:min-w-0">
         <TextInput
@@ -102,6 +106,8 @@ export default function PersonalInfoStep({ data, errors, update }: StepProps) {
           onChange={(e) => update("relation", e.target.value)}
           error={errors.relation}
         />
+        {/* e-mail + password: only when creating the account (completing: the account exists) */}
+        {!completing && (<>
         <TextInput
           label={f.email}
           type="email"
@@ -129,6 +135,7 @@ export default function PersonalInfoStep({ data, errors, update }: StepProps) {
           showLabel={t.login.showPassword}
           hideLabel={t.login.hidePassword}
         />
+        </>)}
       </div>
 
       <div className="mt-6 md:mt-8">

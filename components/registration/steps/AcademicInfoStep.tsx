@@ -6,14 +6,17 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 import { fmt } from "@/lib/i18n/config";
 import { BackButton, NextButton, PanelHeading, SelectInput, TextInput } from "../ui";
 
-export default function AcademicInfoStep({ data, errors, update, onBack }: StepProps) {
+export default function AcademicInfoStep({ data, errors, update, onBack, mode }: StepProps) {
   const { t } = useI18n();
   const r = t.registration;
   const f = r.fields;
   const { qualification: qualificationOptions, major: majorOptions, english: englishOptions } = getOptions(r);
   return (
     <>
-      <PanelHeading title={r.heading} subtitle={r.subheading} />
+      <PanelHeading
+        title={mode === "complete" ? r.complete.heading : r.heading}
+        subtitle={mode === "complete" ? r.complete.subheading : r.subheading}
+      />
 
       <div className="grid grid-cols-1 gap-4 md:gap-5 [&>*]:min-w-0">
         <SelectInput

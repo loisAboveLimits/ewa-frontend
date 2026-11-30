@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import TraineeSidebar from "@/components/trainee/TraineeSidebar";
+import { redirect } from "next/navigation";
 import { requireTrainee } from "@/lib/auth";
+import { COMPLETE_PATH } from "@/lib/authCookies";
+import { localizeHref } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import type { Localized } from "@/lib/i18n/config";
 
@@ -20,6 +23,8 @@ const unavailable: Localized<string> = {
 export default async function TraineeLayout({ children }: { children: ReactNode }) {
   const { locale, t } = await getI18n();
   const user = await requireTrainee(locale);
+  // the registration must be completed first (the multi-step form); administrators skip this
+  if (user && user.registration_complete === false && !user.is_admin) redirect(localizeHref(COMPLETE_PATH, locale));
 
   return (
     <div className="w-full wrapper bg-white">

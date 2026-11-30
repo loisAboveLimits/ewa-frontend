@@ -1853,3 +1853,173 @@ section.banner:has(.home-hero-title) {
     pointer-events: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Create your Account (app/[lang]/join/registration/page.tsx,         */
+/* components/registration/SignupForm.tsx) — Course Log In Page design  */
+/* ------------------------------------------------------------------ */
+.su-grid {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1024px) {
+  .su-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+    row-gap: 24px;
+  }
+  .su-applying { grid-column: 1; grid-row: 1; }
+  .su-details { grid-column: 1; grid-row: 2; }
+  .su-grid > .su-form { grid-column: 2; grid-row: 1 / span 2; }
+}
+/* no program: just the form, centred */
+.su-single { max-width: 560px; margin-inline: auto; }
+
+.su-card {
+  border-radius: 2rem;
+  padding: clamp(26px, 3vw, 40px) clamp(24px, 4.4vw, 56px);
+  color: #fff;
+}
+.su-applying { background: #18999b; }
+.su-details, .su-form { background: #78c4c4; }
+
+.su-pill {
+  display: inline-block;
+  min-width: 46%;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #e8f5f5;
+  color: #18999b;
+  font-weight: 600;
+  font-size: 13px !important;
+}
+.su-program {
+  margin-top: .7em;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(22px, 2vw, 27px) !important;
+  line-height: 1.25;
+}
+.su-program-sub {
+  margin-top: .5em;
+  color: #fff;
+  font-weight: 300;
+  font-size: clamp(16px, 1.45vw, 18px) !important;
+}
+.su-details { display: grid; align-content: start; gap: 18px; }
+.su-details dt { color: #fff; font-weight: 300; font-size: clamp(16px, 1.45vw, 18px); line-height: 1.3; }
+.su-details dd { color: #fff; font-weight: 700; font-size: clamp(16px, 1.45vw, 18px); line-height: 1.3; }
+
+/* the form */
+.su-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(22px, 2vw, 27px) !important;
+  line-height: 1.25;
+  margin-bottom: 1em;
+}
+.su-field { margin-bottom: 14px; }
+.su-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #0f7376;
+  font-weight: 700;
+  font-size: 13px;
+}
+.su-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid #18999b;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f5f61;
+  font-size: 15px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.su-input::placeholder { color: #6f9c9d; }
+.su-input:focus { outline: none; border-color: #0f7376; box-shadow: 0 0 0 3px rgba(255, 255, 255, .6); }
+.su-input[aria-invalid="true"] { border-color: #c0392b; }
+.su-phone { display: flex; gap: 8px; }
+.su-prefix { flex: 0 0 auto; width: 62px; display: grid; place-items: center; padding: 0; }
+.su-password { position: relative; }
+.su-password .su-input { padding-inline-end: 44px; }
+.su-eye {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 8px;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: #18999b;
+  cursor: pointer;
+}
+.su-eye svg { width: 19px; height: 19px; }
+.su-eye:focus-visible { outline: 2px solid #0f7376; }
+.su-error {
+  margin-top: 5px;
+  color: #8e1f12 !important;
+  font-weight: 600;
+  font-size: 13px !important;
+  line-height: 1.35;
+}
+.su-form-error { margin: 4px 0 12px; }
+.su-submit {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #f07b52;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.su-submit:hover:not(:disabled), .su-submit:focus-visible { background: #e5683d; transform: translateY(-1px); }
+.su-submit:disabled { opacity: .75; cursor: progress; }
+.su-terms {
+  margin-top: 22px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #18999b;
+  color: #12403f;
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+.su-login { margin-top: 12px; color: #12403f; font-size: 13px !important; }
+.su-terms a, .su-login a { color: #12403f; font-size: inherit !important; text-decoration: underline; text-underline-offset: 2px; }
+.su-terms a:hover, .su-login a:hover { color: #0f7376; }
+/* with the program details: the logo sits bottom-left of the form, keep the text clear of it */
+@media (min-width: 1024px) {
+  .su-grid .su-terms, .su-grid .su-login { padding-inline-start: 40px; }
+}
+
+/* after sending */
+.su-done-text { color: #12403f; font-size: 16px !important; line-height: 1.5; margin-bottom: .8em; }
+.su-done-btn { margin-top: 1.2em; }
+.su-done-home { display: block; margin-top: 14px; text-align: center; color: #12403f !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.su-done-home:hover { color: #0f7376 !important; }
+
+/* EWA logo in a white circle where the cards meet (side-by-side layout only) */
+.su-logo { display: none; }
+@media (min-width: 1024px) {
+  .su-logo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -36px;
+    width: clamp(120px, 11vw, 150px);
+    height: auto;
+    translate: -50% 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+}

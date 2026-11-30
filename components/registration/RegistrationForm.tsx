@@ -18,8 +18,11 @@ import {
 import { useI18n } from "@/components/i18n/I18nProvider";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
-/* Registration creates a new trainee account only (courses are applied for later, signed in,
-   from the Trainee Dashboard: /portals/dashboard/apply). One screen per stepper step. */
+/* The multi-step registration. One screen per stepper step.
+   mode "register" (original): creates a new trainee account (/api/auth/register).
+   mode "complete": after "Create your Account" and logging in — the signed-in trainee fills in
+   the rest of the details (/api/auth/complete); no e-mail / password fields, and the dashboard
+   opens when it's done (portals/complete-registration/page.tsx). */
 const STEPS = ["personal", "academic", "eligibility", "done"] as const;
 type StepKey = (typeof STEPS)[number];
 
@@ -47,16 +50,40 @@ export type StepProps = {
   /** problem sending the registration (shown above the submit button) */
   submitError?: string;
   signInHref?: string;
+  /** "complete": signed-in trainee finishing the registration (no e-mail / password fields) */
+  mode?: "register" | "complete";
 };
+
+/** Fields that belong to the account itself — not asked again when completing the registration. */
+const ACCOUNT_FIELDS = ["email", "password", "passwordConfirm"] as const;
+/** Which screen each field is on (to send the trainee back to a field Drupal rejected). */
+const PERSONAL_FIELDS = ["nationalId", "firstName", "fatherName", "grandfatherName", "lastName", "gender", "dob", "height", "weight", "mobile", "altMobile", "relation", "healthDeclaration"];
+const ACADEMIC_FIELDS = ["qualification", "major", "graduationYear", "englishLevel", "stepGrade", "gpa", "university"];
 
 const STORAGE_KEY = "ewa-registration-draft";
 
-export default function RegistrationForm({ signInHref = "/login", homeHref = "/" }: { signInHref?: string; homeHref?: string }) {
+export default function RegistrationForm({
+  signInHref = "/login",
+  homeHref = "/",
+  mode = "register",
+  initial,
+  dashboardHref = "/portals/dashboard",
+}: {
+  signInHref?: string;
+  homeHref?: string;
+  mode?: "register" | "complete";
+  /** values already known (completing: what the trainee gave at Create your Account) */
+  initial?: Partial<RegistrationData>;
+  dashboardHref?: string;
+}) {
   const { t, locale } = useI18n();
+  const completing = mode === "complete";
+  // "-v2": drafts saved before the yes/no questions stopped being pre-filled are ignored
+  const storageKey = completing ? STORAGE_KEY + "-complete-v2" : STORAGE_KEY;
   const [step, setStep] = useState<StepKey>("personal");
-  /** Drupal account state after submitting: active (can sign in) or pending (admin approval) */
-  const [accountStatus, setAccountStatus] = useState<"active" | "pending" | undefined>(undefined);
-  const [data, setData] = useState<RegistrationData>(initialData);
+  /** after submitting: active (can sign in) / pending (admin approval) / complete (dashboard open) */
+  const [accountStatus, setAccountStatus] = useState<"active" | "pending" | "complete" | undefined>(undefined);
+  const [data, setData] = useState<RegistrationData>({ ...initialData, ...initial });
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | undefined>(undefined);
@@ -73,17 +100,20 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
   /* restore / persist a draft so a refresh doesn't wipe the form */
   useEffect(() => {
     try {
-      const raw = sessionStorage.getItem(STORAGE_KEY);
-      // passwords are never kept in the draft
-      if (raw) setData({ ...initialData, ...JSON.parse(raw), password: "", passwordConfirm: "" });
+      const raw = sessionStorage.getItem(storageKey);
+      // passwords are never kept in the draft; empty draft values don't wipe known ones
+      if (raw) {
+        const draft = Object.fromEntries(Object.entries(JSON.parse(raw)).filter(([, v]) => v !== "" && v !== null && v !== false));
+        setData({ ...initialData, ...initial, ...draft, password: "", passwordConfirm: "" });
+      }
     } catch {}
   }, []);
   useEffect(() => {
     try {
       const { password: _p, passwordConfirm: _c, ...draft } = data;
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+      sessionStorage.setItem(storageKey, JSON.stringify(draft));
     } catch {}
-  }, [data]);
+  }, [data, storageKey]);
 
   /* scroll to the top of the form when the step changes */
   useEffect(() => {
@@ -112,6 +142,8 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
 
     const validate = VALIDATORS[step];
     const found = validate ? validate(data, t.registration.errors) : {};
+    // completing: the account (e-mail, password) already exists
+    if (completing) for (const key of ACCOUNT_FIELDS) delete found[key];
     if (Object.keys(found).length) {
       setErrors(found);
       // focus the first invalid field
@@ -127,9 +159,9 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
       setSubmitting(true);
       const m = t.registration.errors;
       try {
-        const result = await submitApplication(data, locale);
+        const result = completing ? await submitCompletion(data) : await submitApplication(data, locale);
         if (result.ok) {
-          sessionStorage.removeItem(STORAGE_KEY);
+          sessionStorage.removeItem(storageKey);
           setData(initialData);
           setAccountStatus(result.status);
           setStep("done");
@@ -153,7 +185,22 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
           requestAnimationFrame(() => topRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
           return;
         }
-        setSubmitError(result.error === "closed" ? m.closed : result.error === "too_many" ? m.tooMany : m.submit);
+        // completing: any other field Drupal rejected → back to its screen
+        if (completing && result.error === "invalid" && result.fields) {
+          const keys = Object.keys(result.fields);
+          const back: StepKey = keys.some((k) => PERSONAL_FIELDS.includes(k)) ? "personal" : keys.some((k) => ACADEMIC_FIELDS.includes(k)) ? "academic" : "eligibility";
+          setErrors(Object.fromEntries(keys.map((k) => [k, m.pick])) as Errors);
+          setStep(back);
+          return;
+        }
+        const c = t.registration.complete;
+        setSubmitError(
+          result.error === "signed_out" ? c.signedOut
+          : result.error === "closed" ? m.closed
+          : result.error === "too_many" ? m.tooMany
+          : completing ? c.submitError
+          : m.submit
+        );
       } catch {
         setSubmitError(m.submit);
       } finally {
@@ -173,6 +220,8 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
     submitting,
     submitError,
     signInHref,
+    // "complete": the screens leave out the account fields and use the completion headings
+    mode,
   };
 
   return (
@@ -180,7 +229,7 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
       <Stepper current={PHASE[step]} className="mb-10 md:mb-14" />
 
       {step === "done" ? (
-        <ConfirmationStep homeHref={homeHref} status={accountStatus} signInHref={signInHref} />
+        <ConfirmationStep homeHref={homeHref} status={accountStatus} signInHref={signInHref} dashboardHref={dashboardHref} />
       ) : (
         <form noValidate onSubmit={handleSubmit}>
           <Panel bubbles="bottom">
@@ -195,7 +244,7 @@ export default function RegistrationForm({ signInHref = "/login", homeHref = "/"
 }
 
 type SubmitResult =
-  | { ok: true; status: "active" | "pending" }
+  | { ok: true; status: "active" | "pending" | "complete" }
   | { ok: false; error: string; fields?: Partial<Record<keyof RegistrationData, string>> };
 
 /** Creates the trainee's Drupal account (app/api/auth/register/route.ts → Drupal ewa_content_api). */
@@ -209,5 +258,18 @@ async function submitApplication(data: RegistrationData, lang: string): Promise<
   });
   const body = await res.json().catch(() => ({}));
   if (res.ok) return { ok: true, status: body.status === "active" ? "active" : "pending" };
+  return { ok: false, error: String(body.error ?? "unavailable"), fields: body.fields };
+}
+
+/** The signed-in trainee completes the registration (app/api/auth/complete/route.ts → Drupal). */
+async function submitCompletion(data: RegistrationData): Promise<SubmitResult> {
+  const { email: _e, password: _p, passwordConfirm: _c, courses: _courses, ...payload } = data;
+  const res = await fetch("/api/auth/complete", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (res.ok) return { ok: true, status: "complete" };
   return { ok: false, error: String(body.error ?? "unavailable"), fields: body.fields };
 }

@@ -6,19 +6,39 @@ import { useI18n } from "@/components/i18n/I18nProvider";
 
 /**
  * After submitting. `status` (from Drupal): "active" → the account can sign in now,
- * "pending" → an administrator activates it first.
+ * "pending" → an administrator activates it first, "complete" → the registration was completed
+ * (signed in) and the dashboard is open.
  */
 export default function ConfirmationStep({
   homeHref = "/",
   signInHref = "/login",
+  dashboardHref = "/portals/dashboard",
   status,
 }: {
   homeHref?: string;
   signInHref?: string;
-  status?: "active" | "pending";
+  dashboardHref?: string;
+  status?: "active" | "pending" | "complete";
 }) {
   const { t } = useI18n();
   const d = t.registration.done;
+  const c = t.registration.complete;
+  if (status === "complete") {
+    return (
+      <Panel bubbles="bottom">
+        <div className="py-2 md:py-4" role="status" aria-live="polite">
+          <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#13999C]">{c.doneTitle}</h2>
+          <p className="mt-2 text-base sm:text-lg md:text-2xl text-[#13999C]">{c.doneText}</p>
+          <Link
+            href={dashboardHref}
+            className="mt-6 md:mt-8 inline-flex items-center justify-center rounded-full bg-[#EE7A52] px-8 py-3 text-base md:text-xl font-bold text-white transition-colors hover:bg-[#E5683D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE7A52] focus-visible:ring-offset-2"
+          >
+            {c.dashboard}
+          </Link>
+        </div>
+      </Panel>
+    );
+  }
   return (
     <Panel bubbles="bottom">
       <div className="py-2 md:py-4" role="status" aria-live="polite">
