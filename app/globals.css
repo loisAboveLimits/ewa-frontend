@@ -10,7 +10,11 @@
 @source inline("{rtl:,ltr:,}bg-{top,bottom,center,left,right,top-left,top-right,bottom-left,bottom-right}");
 @source inline("{rtl:,}bg-{no-repeat,repeat,repeat-x,repeat-y,cover,contain,auto}");
 
+/* The site has one (light) design. "light only" tells the browser not to switch its own
+   colours (form fields, scrollbars, autofill, Chrome/Samsung "auto dark") when the visitor's
+   device or browser is set to dark mode. */
 :root {
+  color-scheme: light only;
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -22,12 +26,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* No dark-mode colours: text keeps the design colours whatever the device theme is
+   (this block used to turn the default text near-white on the white pages). */
 
 body {
   /*background: var(--background);*/

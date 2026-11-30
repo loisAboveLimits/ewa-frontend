@@ -75,6 +75,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <meta name="msapplication-TileColor" content="#ffffff"/>
         <meta name="msapplication-TileImage" content="/imgs/favicons/ms-icon-144x144.png"/>
         <meta name="theme-color" content="#ffffff"/>
+        {/* light design only — stops browsers recolouring the page in dark mode */}
+        <meta name="color-scheme" content="only light"/>
 
         <Script
           src="https://kit.fontawesome.com/f34a816efd.js"
