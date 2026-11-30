@@ -1678,3 +1678,178 @@ section.banner:has(.home-hero-title) {
 @media (prefers-reduced-motion: reduce) {
   .faq-item, .faq-question, .faq-icon, .faq-panel { transition: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Join Us › Become a Trainee (components/join/BecomeTrainee.tsx)      */
+/* ------------------------------------------------------------------ */
+.bt-grid {
+  position: relative;
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1024px) {
+  .bt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 32px;
+    row-gap: 12px;
+  }
+  .bt-apply { grid-column: 1; grid-row: 1; }
+  .bt-applied { grid-column: 1; grid-row: 2; }
+  .bt-how { grid-column: 2; grid-row: 1 / span 2; }
+}
+.bt-card {
+  border-radius: 2rem;
+  padding: clamp(26px, 3.4vw, 46px) clamp(24px, 4.4vw, 56px);
+  color: #fff;
+}
+.bt-apply, .bt-how { background: #18999b; }
+.bt-applied { background: #78c4c4; }
+.bt-title {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(22px, 2vw, 27px) !important;
+  line-height: 1.25;
+}
+.bt-text {
+  margin-top: 1.1em;
+  max-width: 34ch;
+  color: #fff;
+  font-weight: 300;
+  font-size: clamp(16px, 1.45vw, 18px) !important;
+  line-height: 1.4;
+}
+.bt-applied .bt-text { margin-top: .6em; max-width: 26ch; }
+.bt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  margin-top: 1.4em;
+  padding: .55em 1.5em;
+  border-radius: 999px;
+  background: #f07b52;
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color .25s ease, transform .25s ease;
+}
+.bt-applied .bt-btn { margin-top: 1em; }
+.bt-btn:hover, .bt-btn:focus-visible { background: #e5683d; transform: translateY(-2px); }
+
+/* How it works — steps on an orange line */
+.bt-steps {
+  position: relative;
+  margin-top: 1.6em;
+  /* the steps (and the white "you are here" box) start on the title's line, as in the design */
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+}
+.bt-steps li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px 18px;
+  border-radius: 14px;
+}
+/* line from this circle down to the next one */
+.bt-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(16px + 16px);
+  top: calc(12px + 34px);
+  bottom: -16px;
+  width: 1.5px;
+  background: #f07b52;
+}
+.bt-num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid #fff;
+  color: #fff;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1;
+}
+/* same sizes as the text in the other two boxes (.bt-text): step titles bold, details light */
+.bt-step-title {
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(16px, 1.45vw, 18px) !important;
+  line-height: 1.3;
+}
+.bt-step-text {
+  margin-top: 4px;
+  color: #fff;
+  font-weight: 300;
+  font-size: clamp(16px, 1.45vw, 18px) !important;
+  line-height: 1.4;
+}
+/* step 1 ("you are here") and any step under the mouse: white box, teal text, orange number */
+.bt-steps li {
+  transition: background-color .35s ease, box-shadow .35s ease, translate .35s ease;
+}
+.bt-steps li .bt-num,
+.bt-steps li .bt-step-title,
+.bt-steps li .bt-step-text {
+  transition: color .35s ease, background-color .35s ease, border-color .35s ease, scale .35s ease;
+}
+.bt-steps li.is-current,
+.bt-steps li:hover { background: #fff; }
+.bt-steps li:hover:not(.is-current) {
+  translate: 6px 0;
+  box-shadow: 0 14px 24px -18px rgba(0, 0, 0, .45);
+}
+[dir="rtl"] .bt-steps li:hover:not(.is-current) { translate: -6px 0; }
+.bt-steps li.is-current .bt-num,
+.bt-steps li:hover .bt-num { background: #f07b52; border-color: #f07b52; color: #fff; }
+.bt-steps li:hover:not(.is-current) .bt-num { scale: 1.08; }
+.bt-steps li.is-current .bt-step-title,
+.bt-steps li.is-current .bt-step-text,
+.bt-steps li:hover .bt-step-title,
+.bt-steps li:hover .bt-step-text { color: #18999b; }
+/* while another step is hovered, step 1 goes back to the standard look; it becomes the
+   active (white) step again as soon as nothing is hovered */
+.bt-steps:has(li:not(.is-current):hover) li.is-current { background: transparent; }
+.bt-steps:has(li:not(.is-current):hover) li.is-current .bt-num { background: transparent; border-color: #fff; color: #fff; }
+.bt-steps:has(li:not(.is-current):hover) li.is-current .bt-step-title,
+.bt-steps:has(li:not(.is-current):hover) li.is-current .bt-step-text { color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .bt-steps li, .bt-steps li .bt-num, .bt-steps li .bt-step-title, .bt-steps li .bt-step-text { transition: none; }
+  .bt-steps li:hover:not(.is-current) { translate: none; }
+  .bt-steps li:hover:not(.is-current) .bt-num { scale: none; }
+}
+.bt-here {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #d9efef;
+  color: #18999b;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 600;
+  vertical-align: 2px;
+}
+
+/* EWA logo in a white circle where the cards meet (side-by-side layout only) */
+.bt-logo { display: none; }
+@media (min-width: 1024px) {
+  .bt-logo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: -36px;
+    width: clamp(120px, 11vw, 150px);
+    height: auto;
+    translate: -50% 0;
+    z-index: 2;
+    pointer-events: none;
+  }
+}

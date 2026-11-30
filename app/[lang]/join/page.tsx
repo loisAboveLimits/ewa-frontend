@@ -5,15 +5,14 @@ import DrupalCareers from "@/components/DrupalCareers";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
-import { assetBg } from "@/lib/assets";
 
-import DrupalContent from "@/components/drupal/DrupalContent";
 import DrupalSection from "@/components/drupal/DrupalSection";
+import BecomeTrainee from "@/components/join/BecomeTrainee";
 
 export const generateMetadata = () => pageMetadata("join");
 
 export default async function Join() {
-  const { locale, t } = await getI18n();
+  const { t } = await getI18n();
   const j = t.join;
 
   const requirements = [
@@ -39,42 +38,10 @@ export default async function Join() {
       </section>
 
       {/*<!--trainee-->*/}
-        <DrupalContent
-          nid={7}
-          id="trainee"
-          fallback={
-            <section id="trainee">
+      {/* Join_Us design — components/join/BecomeTrainee.tsx */}
+      <BecomeTrainee />
 
-              <div className="spacer-40"></div>
-
-              <div className="container mx-auto px-4">
-
-                <SectionTitle>{j.traineeTitle}</SectionTitle>
-
-                <div className="spacer-20"></div>
-
-                <div
-                  className="box box-orange p-6 sm:p-10 md:p-12 w-full bg-bottom-right rtl:bg-bottom-left bg-no-repeat"
-                  style={{ backgroundImage: assetBg("footer-bg.png", locale) }}
-                >
-                  <div className="md:w-[70%]">
-                    <h2 className="font-bold text-[28px] md:text-[35px]">{j.whyJoinTitle}</h2>
-                    <div className="spacer-20"></div>
-                    <p>{j.whyJoinText}</p>
-                  </div>
-                </div>
-
-              </div>
-
-              <div className="spacer-40"></div>
-            </section>
-          }
-        />
-
-
-
-
-      {/*<!--requirements-->*/}
+      {/*<!--requirements-->
         <DrupalSection 
           nid={71} 
           id="requirements" 
@@ -112,7 +79,7 @@ export default async function Join() {
 
          />
 
-
+      */}
 
 
 

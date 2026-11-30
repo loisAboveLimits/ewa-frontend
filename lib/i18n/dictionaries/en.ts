@@ -270,6 +270,22 @@ export const en = {
 
   join: {
     traineeTitle: "Become a Trainee",
+    trainee: {
+      applyTitle: "Apply to EWA Academy",
+      applyText: "Find your program, apply in minutes, and follow your request from one dashboard. Selection is on merit at every stage.",
+      applyCta: "See Open Programs",
+      appliedTitle: "Already applied?",
+      appliedText: "Log in to check whether your request was accepted.",
+      appliedCta: "Go to Dashboard",
+      howTitle: "How it works",
+      youAreHere: "you are here",
+      steps: [
+        { title: "Choose a program", text: "Browse diplomas, short courses and more" },
+        { title: "Apply to your course", text: "Review the details and send your application." },
+        { title: "Sign up or log in", text: "New here? Create an account to proceed with applying." },
+        { title: "Track your request", text: "Check your dashboard to see if your application was accepted" },
+      ],
+    },
     whyJoinTitle: "Why Join EWA",
     whyJoinText:
       "EWA is designed in collaboration with industry leaders to ensure you gain the skills and knowledge needed for today's challenges and tomorrow's opportunities.",
