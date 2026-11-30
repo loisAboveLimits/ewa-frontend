@@ -3,9 +3,25 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner from "@/components/ui/PageBanner";
 import SectionTitle from "@/components/ui/SectionTitle";
 import styles from "@/components/contact/Contact.module.css";
+import Link from "@/components/i18n/Link";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
+import type { Localized } from "@/lib/i18n/config";
+import { pagePaths } from "@/lib/pages";
 
 export const generateMetadata = () => pageMetadata("contact");
+
+const sponsorsCopy: Localized<{ title: string; text: string; button: string }> = {
+  en: {
+    title: "Is your company looking for trained staff?",
+    text: "Become a sponsor: tell us the specializations and number of trainees you need, and our partnerships team will contact you.",
+    button: "Become a Sponsor",
+  },
+  ar: {
+    title: "هل تبحث شركتك عن كوادر فنية مدرّبة؟",
+    text: "كن راعيًا: أخبرنا بالتخصصات وعدد المتدربين المطلوبين، وسيتواصل معك فريق الشراكات.",
+    button: "كن راعيًا",
+  },
+};
 
 const icons = {
   phone: (
@@ -31,6 +47,7 @@ const icons = {
 export default async function Contact() {
   const { locale, t } = await getI18n();
   const c = t.contact;
+  const sp = sponsorsCopy[locale];
 
   const contactItems = [
     { key: "phone", label: c.telephone, value: "+966 12 422 2322", href: "tel:+966124222322", icon: icons.phone },
@@ -91,6 +108,20 @@ export default async function Contact() {
               <ContactForm />
             </div>
 
+          </div>
+
+          {/* Sponsors: companies send their needs through the Company Needs form */}
+          <div className="contact-sponsors">
+            <div className="min-w-0">
+              <h3 className="contact-sponsors-title">{sp.title}</h3>
+              <p className="contact-sponsors-text">{sp.text}</p>
+            </div>
+            <Link href={pagePaths.sponsors} className="sponsors-cta contact-sponsors-btn">
+              {sp.button}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </Link>
           </div>
 
           <div className="spacer-40"></div>
