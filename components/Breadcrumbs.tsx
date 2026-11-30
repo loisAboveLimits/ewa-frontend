@@ -12,7 +12,7 @@ export type Crumb = { title: string; path: string };
  * `trail` replaces the crumbs worked out from the URL (Home is always first), e.g. for
  * /career/[slug]: [{ title: "Join", path: "/join" }, { title: "Careers", path: "/join#careers" }, …].
  */
-export default function Breadcrumbs({ currentTitle, trail }: { currentTitle?: string; trail?: Crumb[] } = {}) {
+export default function Breadcrumbs({ currentTitle, trail, skip }: { currentTitle?: string; trail?: Crumb[]; /** URL-built crumbs to leave out, by path (e.g. "/portals") */ skip?: string[] } = {}) {
   const pathname = useLocalePathname();
   const { t } = useI18n();
   const pages = buildPages(t.pages);
@@ -35,7 +35,7 @@ export default function Breadcrumbs({ currentTitle, trail }: { currentTitle?: st
 
   const breadcrumbs = trail?.length
     ? trail.map((c, i) => (i === trail.length - 1 && currentTitle ? { ...c, title: currentTitle } : c))
-    : fromUrl;
+    : fromUrl.filter((c) => !skip?.includes(c.path));
 
   return (
 

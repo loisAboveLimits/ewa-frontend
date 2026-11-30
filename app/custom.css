@@ -2023,3 +2023,139 @@ section.banner:has(.home-hero-title) {
     pointer-events: none;
   }
 }
+
+/* ================= Trainee Dashboard (app/[lang]/portals/dashboard/page.tsx) ================= */
+/* "Application submitted" notice */
+.app-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  border-radius: 10px;
+  background: #78C4C4;
+  padding: .9rem 1.1rem;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.app-notice svg { width: 1.6rem; height: 1.6rem; flex-shrink: 0; color: #0E8589; margin-top: .05rem; }
+.app-notice strong { font-weight: 700; }
+@media (min-width: 768px) { .app-notice { font-size: 1.125rem; padding: 1rem 1.25rem; } }
+
+/* "My Applications" title with the leaf */
+.app-heading { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; }
+.app-heading h2 { color: #14989A; font-weight: 700; font-size: 1.85rem; line-height: 1.15; }
+@media (min-width: 768px) { .app-heading { margin-bottom: 2rem; } .app-heading h2 { font-size: 2.4rem; } }
+
+/* applications + side column */
+.app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+@media (min-width: 1024px) {
+  .app-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 20.5rem); gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+}
+
+/* application card: rounded top-end and bottom-start corners, pale circles at the end */
+.app-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #C8ECEA;
+  color: #14989A;
+  border-start-end-radius: 36px;
+  border-end-start-radius: 36px;
+  padding: 1.5rem 1.25rem 1.4rem;
+}
+@media (min-width: 768px) {
+  .app-card { border-start-end-radius: 48px; border-end-start-radius: 48px; padding: 1.75rem 2.25rem 1.5rem; }
+}
+.app-bubbles { position: absolute; inset-inline-end: 0; bottom: 0; width: min(42%, 230px); height: auto; z-index: -1; fill: #D3F4F2; pointer-events: none; }
+.app-card-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1rem; }
+.app-card-title { font-size: 1.45rem; font-weight: 700; line-height: 1.2; color: #14989A; min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .app-card-title { font-size: 2rem; } }
+.app-pill {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #14989A;
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  line-height: 1;
+  padding: .7rem 1.1rem;
+  white-space: nowrap;
+}
+.app-meta { margin-top: 1rem; font-size: 1rem; line-height: 1.5; color: #14989A; }
+@media (min-width: 768px) { .app-meta { margin-top: 1.4rem; font-size: 1.1rem; } }
+
+/* under review: Submitted → Under review → Decision */
+.app-steps { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; max-width: 30rem; }
+.app-steps li { display: flex; flex-direction: column; gap: .15rem; font-size: .8rem; line-height: 1.3; color: #14989A; min-width: 0; }
+.app-steps strong { margin-top: .6rem; font-weight: 700; }
+.app-bar { display: block; height: 4px; border-radius: 4px; background: #86BEC0; }
+.app-steps li.is-done .app-bar { background: #14989A; }
+.app-steps li.is-current .app-bar { background: #EE7A52; }
+@media (min-width: 768px) { .app-steps { gap: 1rem; } .app-steps li { font-size: .85rem; } }
+
+/* accepted / rejected footers */
+.app-foot { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 640px) { .app-foot { flex-direction: row; align-items: center; justify-content: space-between; } }
+.app-foot-text { margin-top: 1.5rem; font-size: .95rem; font-weight: 700; line-height: 1.45; color: #14989A; }
+.app-foot .app-foot-text { margin-top: 0; }
+.app-confirmed { display: flex; align-items: center; gap: .5rem; }
+.app-confirmed svg { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+
+/* buttons */
+.app-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 999px;
+  background: #EE7A52;
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.2;
+  padding: .55rem 1.6rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.app-btn-orange:hover { background: #E5683D; }
+.app-btn-orange:disabled { opacity: .7; cursor: progress; }
+.app-btn-orange:focus-visible, .app-btn-white:focus-visible { outline: 2px solid #EE7A52; outline-offset: 3px; }
+.app-btn-lg { font-size: 1.05rem; padding: .85rem 1.5rem; white-space: normal; }
+.app-btn-white {
+  display: inline-flex;
+  margin-top: 1.1rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #EE7A52;
+  font-weight: 700;
+  padding: .6rem 1.4rem;
+  transition: opacity .2s ease;
+}
+.app-btn-white:hover { opacity: .9; }
+
+/* side cards */
+.app-side { border-radius: 24px; overflow: hidden; }
+.app-side h3 { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+.app-side-teal, .app-side-orange { padding: 1.5rem; color: #fff; }
+.app-side-teal { background: #14989A; }
+.app-side-orange { background: #EE7A52; }
+.app-side-teal p, .app-side-orange p { margin-top: .5rem; font-size: 1rem; line-height: 1.35; }
+.app-side-teal .app-btn-orange { margin-top: 1.25rem; }
+.app-side-account { background: #C8ECEA; border: 2px solid #14989A; color: #14989A; }
+.app-account-body { padding: 1.4rem 1.5rem 1.25rem; }
+.app-account-body dl { margin-top: .9rem; display: flex; flex-direction: column; }
+.app-account-body dt { font-size: .85rem; text-transform: uppercase; letter-spacing: .02em; }
+.app-account-body dd { margin-top: .2rem; margin-bottom: .9rem; font-size: .9rem; font-weight: 700; }
+.app-account-body dd:last-child { margin-bottom: 0; }
+.app-account-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; border-top: 2px solid #14989A; padding: 1rem 1.5rem 1.15rem; }
+.app-account-links a, .app-account-links button {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #14989A;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.app-account-links a:hover, .app-account-links button:hover { color: #0E8589; }
+.app-account-links a:focus-visible, .app-account-links button:focus-visible { outline: 2px solid #14989A; outline-offset: 3px; border-radius: 4px; }

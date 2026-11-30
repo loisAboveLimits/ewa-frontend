@@ -4,6 +4,15 @@ import SignupForm from "@/components/registration/SignupForm";
 import PageBanner from "@/components/ui/PageBanner";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import { getProgram } from "@/lib/programsApi";
+import { redirect } from "next/navigation";
+import { ApplyProgramButton } from "@/components/trainee/ApplicationActions";
+import { getCurrentUser } from "@/lib/auth";
+import { fmt, localizeHref, type Localized } from "@/lib/i18n/config";
+
+const signedIn: Localized<{ title: string; text: string }> = {
+  en: { title: "Apply to this program", text: "You're signed in. Send your application to {program} and follow it on your dashboard." },
+  ar: { title: "قدّم على هذا البرنامج", text: "أنت مسجّل الدخول. أرسل طلبك للالتحاق ببرنامج {program} وتابعه من لوحة التحكم." },
+};
 
 export const generateMetadata = () => pageMetadata("registration");
 
@@ -22,6 +31,9 @@ export default async function Registration({ searchParams }: { searchParams: Pro
   const raw = (await searchParams).program;
   const slug = typeof raw === "string" && /^[a-z0-9-]+$/i.test(raw) ? raw.toLowerCase() : "";
   const live = slug ? await getProgram(slug, locale) : null;
+  // signed-in trainees don't create another account: they apply from here, or go to the dashboard
+  const user = await getCurrentUser();
+  if (user && !live) redirect(localizeHref("/portals/dashboard", locale));
 
   const program = live
     ? {
@@ -76,7 +88,18 @@ export default async function Registration({ searchParams }: { searchParams: Pro
                 </dl>
               )}
 
-              <SignupForm program={{ slug: program.slug, title: program.title }} />
+              {user ? (
+                // already signed in: apply straight away (the application shows on the dashboard)
+                <div className="su-card su-form">
+                  <h2 className="su-title">{signedIn[locale].title}</h2>
+                  <p className="su-done-text">{fmt(signedIn[locale].text, { program: program.title })}</p>
+                  <div className="mt-6">
+                    <ApplyProgramButton program={program.slug} />
+                  </div>
+                </div>
+              ) : (
+                <SignupForm program={{ slug: program.slug, title: program.title }} />
+              )}
 
               {/* logo where the cards meet */}
               <Image src="/imgs/logos/logo-circle-white.svg" alt="" aria-hidden width={150} height={150} className="su-logo" />
