@@ -109,7 +109,7 @@ export default async function About() {
 
               </div>
 
-              <div className="spacer-40"></div>
+ 
             </section>
           }
         />
@@ -238,7 +238,9 @@ export default async function About() {
         <div className="spacer-20"></div>
 
         {/* partner logos from Drupal: right → left in English, left → right in Arabic */}
-        <LogoTicker nid={22} alt={t.common.partner} />
+        <div className="container mx-auto px-4">
+          <LogoTicker nid={22} alt={t.common.partner} />
+        </div>
 
         <div className="spacer-40"></div>
 

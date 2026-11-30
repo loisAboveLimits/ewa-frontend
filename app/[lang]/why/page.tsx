@@ -142,7 +142,9 @@ export default async function Why() {
         <div className="spacer-20"></div>
 
         {/*<LogoTicker logos={[13, 14, 15, 16, 17]} alt={t.common.partner} />*/}
-        <LogoTicker nid={23}  alt={t.common.partner} />
+        <div className="container mx-auto px-4">
+          <LogoTicker nid={23} alt={t.common.partner} />
+        </div>
 
         <div className="spacer-40"></div>
       </section>
