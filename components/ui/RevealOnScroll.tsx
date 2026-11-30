@@ -8,15 +8,15 @@ import { useLocalePathname } from "@/components/i18n/navigation";
  * scroll into view, one after another. Other pages are left as they are.
  * Works on HTML that comes from Drupal too, so the targets are CSS selectors:
  *
- *   home #about: green box → orange box → box with the background picture
- *   [data-reveal]  any element (in Drupal or in code) — add it to animate more boxes
+ *   [data-reveal]  any element (in Drupal or in code) — add it to animate a box
  *
  * Direction: downwards, from beneath the banner (styles in app/custom.css, .reveal).
  * Boxes come one after another, 0.4 seconds apart (STAGGER), in the order of TARGETS.
  * Visitors with "reduce motion" see the boxes straight away. Styles: app/custom.css (.reveal).
  * Mounted once in app/[lang]/layout.tsx.
  */
-const TARGETS = ["#about .box-green", "#about .box-orange", "#about .box-mixed", "[data-reveal]"];
+// The home #about boxes (.box-green / .box-orange / .box-mixed) no longer animate — they show straight away.
+const TARGETS = ["[data-reveal]"];
 /** Seconds between one box and the next (in ms). Boxes always come one after another in order,
  *  even when they scroll into view at the same moment. */
 const STAGGER = 400;

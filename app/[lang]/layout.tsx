@@ -12,6 +12,7 @@ import "../rtl.css";
 import Preloader from "@/components/preloader/Preloader";
 import CountUp from "@/components/ui/CountUp";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
+import LocoReveal from "@/components/ui/LocoReveal";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { dirOf } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
@@ -96,6 +97,8 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           <CountUp />
           {/* boxes slide + fade in on scroll (home #about boxes, [data-reveal]) */}
           <RevealOnScroll />
+          {/* every section except the hero: blocks fade + glide up as they scroll into view */}
+          <LocoReveal />
         </I18nProvider>
       </body>
     </html>

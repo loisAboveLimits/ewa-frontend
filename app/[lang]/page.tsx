@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import DrupalStories from "@/components/stories/DrupalStories";
 import ContactForm from "@/components/Contact";
 import BannerActions from "@/components/home/BannerActions";
+import HeroScrollRadius from "@/components/home/HeroScrollRadius";
 import DrupalTestimonials from "@/components/orbit/DrupalTestimonials";
 import { getTeam } from "@/components/orbit/team";
 import ProgramsTabs from "@/components/home/ProgramsTabs";
@@ -54,6 +55,7 @@ export default async function Home() {
         title={<><span className="text-white">{t.home.bannerLine1}</span><br /><span className="fnt-orange">{t.home.bannerLine2}</span></>}
         actions={<BannerActions locale={locale} />}
       />
+      <HeroScrollRadius />
 
 
       {/*<!--about-->*/}

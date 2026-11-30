@@ -30,9 +30,13 @@
   opacity: 0;
 }
 
-/* page changes: quick fade-in instead of popping on */
+/* page changes: the old page fades out first (app/custom.css, html[data-nav]),
+   then the loader fades in over the blank page */
 .entering:not(.leaving) {
-  animation: overlayIn 0.2s ease both;
+  animation: overlayIn 0.45s ease 0.3s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .entering:not(.leaving) { animation-duration: 0.2s; animation-delay: 0.15s; }
 }
 
 @keyframes overlayIn {

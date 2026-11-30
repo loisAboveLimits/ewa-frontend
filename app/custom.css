@@ -667,9 +667,25 @@ html[data-loading="true"] body > :not(header):not(.ewa-preloader):not(script) {
   transform: translateY(18px);
 }
 
+/* page changes: the current page fades out (and lifts slightly) before the loader appears.
+   html[data-nav] is set by Preloader.tsx when an internal link / back / forward is used. */
+html[data-loading="true"][data-nav] body > header {
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 1, 1);
+}
+html[data-loading="true"][data-nav] body > :not(header):not(.ewa-preloader):not(script) {
+  transform: translateY(-14px);
+  transition:
+    opacity 0.4s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.4s cubic-bezier(0.4, 0, 1, 1);
+}
+
 @media (prefers-reduced-motion:reduce) {
   html:not([data-loading]) body > :not(header):not(.ewa-preloader):not(script) {
     transition: opacity 0.4s ease;
+  }
+  html[data-loading="true"][data-nav] body > :not(header):not(.ewa-preloader):not(script) {
+    transform: none;
+    transition: opacity 0.25s ease;
   }
   html[data-loading="true"] body > :not(header):not(.ewa-preloader):not(script) {
     transform: none;
@@ -1396,4 +1412,42 @@ section[id],
   [id].scroll-target {
     scroll-margin-top: 96px;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* Home hero: square corners at the top of the page, the rounded       */
+/* bottom corners come back smoothly on scroll                         */
+/* (--hero-p 0 → 1 is set by components/home/HeroScrollRadius.tsx)     */
+/* ------------------------------------------------------------------ */
+section.banner:has(.home-hero-title) {
+  --hero-r: 10rem;
+  border-bottom-left-radius: calc(var(--hero-r) * var(--hero-p, 0));
+  border-bottom-right-radius: calc(var(--hero-r) * var(--hero-p, 0));
+  transition: border-radius .45s cubic-bezier(.22, .61, .36, 1);
+}
+@media (max-width: 1023px) { section.banner:has(.home-hero-title) { --hero-r: 5rem; } }
+@media (max-width: 639px) { section.banner:has(.home-hero-title) { --hero-r: 2.5rem; } }
+@media (prefers-reduced-motion: reduce) { section.banner:has(.home-hero-title) { transition: none; } }
+
+/* ------------------------------------------------------------------ */
+/* Locomotive-style section reveal (components/ui/LocoReveal.tsx)      */
+/* Only the "waiting" state lives here; the movement itself is a Web   */
+/* Animation, so the sections' own transitions/animations are kept.    */
+/* ------------------------------------------------------------------ */
+[data-loco="pre"] { opacity: 0 !important; translate: 0 70px !important; }
+[data-loco="fade"] { opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-loco] { opacity: 1 !important; translate: none !important; }
+}
+
+/* Why EWA › Campus: the last card on the left stretches down so its bottom lines up with
+   the orange "Built for Hands-On Learning" box (side-by-side layout only) */
+@media (min-width: 768px) {
+  .campus-cards > .drpl-view-section > :last-child,
+  .campus-cards > :last-child:not(.drpl-view-section) {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .campus-cards > .drpl-view-section > :last-child > .box { flex-grow: 1; }
 }

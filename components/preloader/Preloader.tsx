@@ -18,6 +18,7 @@ export function LoaderMark({ size = 150 }: { size?: number }) {
 }
 
 const MIN_VISIBLE = 600; // ms — avoid a flash on fast connections
+const NAV_MIN_VISIBLE = 950; // ms — page changes: old page fades out (~0.4s), then the loader fades in
 const MAX_VISIBLE = 8000; // ms — never block the page longer than this
 const ASSET_TIMEOUT = 4000; // ms — stop waiting for slow images after a page change
 const FADE = 800; // ms — keep in sync with the CSS transitions (Preloader.module.css + custom.css)
@@ -73,6 +74,7 @@ export default function Preloader() {
   const [navigating, setNavigating] = useState(false); // fade in quickly for page changes
 
   const shownAt = useRef(0);
+  const minVisible = useRef(MIN_VISIBLE);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const lastPath = useRef(pathname);
   const firstRender = useRef(true);
@@ -84,7 +86,7 @@ export default function Preloader() {
 
   const hide = useCallback(() => {
     clearTimers();
-    const wait = Math.max(0, MIN_VISIBLE - (performance.now() - shownAt.current));
+    const wait = Math.max(0, minVisible.current - (performance.now() - shownAt.current));
     timers.current.push(
       setTimeout(() => {
         // never bring back a loader that has already closed
@@ -97,6 +99,9 @@ export default function Preloader() {
   const show = useCallback(() => {
     clearTimers();
     shownAt.current = performance.now();
+    minVisible.current = NAV_MIN_VISIBLE;
+    // page change: fade the current page out first (see "Page reveal" in app/custom.css)
+    document.documentElement.setAttribute("data-nav", "true");
     setNavigating(true);
     setPhase("visible");
     timers.current.push(setTimeout(hide, MAX_VISIBLE)); // safety net
@@ -182,9 +187,15 @@ export default function Preloader() {
   useEffect(() => {
     const html = document.documentElement;
     if (phase === "visible") html.setAttribute("data-loading", "true");
-    else html.removeAttribute("data-loading");
+    else {
+      html.removeAttribute("data-loading");
+      html.removeAttribute("data-nav");
+    }
   }, [phase]);
-  useEffect(() => () => { document.documentElement.removeAttribute("data-loading"); }, []);
+  useEffect(() => () => {
+    document.documentElement.removeAttribute("data-loading");
+    document.documentElement.removeAttribute("data-nav");
+  }, []);
 
   if (phase === "gone") return null;
 

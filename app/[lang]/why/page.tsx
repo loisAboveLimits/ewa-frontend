@@ -220,7 +220,8 @@ export default async function Why() {
             <div className="flex flex-col md:flex-row items-stretch">
 
               {/* START */}
-              <div className="w-full md:w-1/2 py-4 md:p-8 flex flex-col gap-6 md:gap-10">
+              {/* campus-cards: the last card grows so its bottom lines up with the orange box (app/custom.css) */}
+              <div className="campus-cards w-full md:w-1/2 py-4 md:p-8 flex flex-col gap-6 md:gap-10">
 
                 <DrupalSection 
                   nid={40} 
