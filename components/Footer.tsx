@@ -1,6 +1,7 @@
 import Link from "@/components/i18n/Link";
 import Image from "next/image";
 import { getI18n } from "@/lib/i18n/server";
+import type { Localized } from "@/lib/i18n/config";
 import { assetBg } from "@/lib/assets";
 import { getNavMenu, MENUS, type NavItem } from "@/lib/menus";
 
@@ -62,9 +63,23 @@ function fallbackColumns(f: Awaited<ReturnType<typeof getI18n>>["t"]["footer"]):
   });
 }
 
+/** The EWA app's store pages — replace "#" with the real links when the app is published. */
+const APP_LINKS = {
+  appStore: "#",
+  playStore: "#",
+};
+/** Store links open in a new tab; the "#" placeholders don't. */
+const newTab = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
+
+const appCopy: Localized<{ label: string; appStoreTop: string; playStoreTop: string }> = {
+  en: { label: "Download the EWA app", appStoreTop: "Download on the", playStoreTop: "Get it on" },
+  ar: { label: "حمّل تطبيق الأكاديمية", appStoreTop: "حمّله من", playStoreTop: "احصل عليه من" },
+};
+
 export default async function Footer() {
   const { locale, t } = await getI18n();
   const f = t.footer;
+  const apps = appCopy[locale];
   const drupalColumns = await getNavMenu(MENUS.footer, locale);
   const columns = drupalColumns.length ? drupalColumns : fallbackColumns(f);
 
@@ -138,6 +153,29 @@ export default async function Footer() {
               }
 
              />
+
+            {/* Mobile app store buttons (set the links in APP_LINKS above) */}
+            {/* colours for the Play icon (used by .fa-google-play in app/custom.css) */}
+            <svg width="0" height="0" aria-hidden="true" className="absolute">
+              <defs>
+                <linearGradient id="footer-play-colors" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#00A0FF" />
+                  <stop offset="40%" stopColor="#00D864" />
+                  <stop offset="70%" stopColor="#FFCE00" />
+                  <stop offset="100%" stopColor="#FF3A44" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div className="footer-apps" aria-label={apps.label}>
+              <a className="footer-app" href={APP_LINKS.appStore} {...newTab(APP_LINKS.appStore)}>
+                <i className="fa-brands fa-apple" aria-hidden="true"></i>
+                <span><small>{apps.appStoreTop}</small><strong>App Store</strong></span>
+              </a>
+              <a className="footer-app" href={APP_LINKS.playStore} {...newTab(APP_LINKS.playStore)}>
+                <i className="fa-brands fa-google-play" aria-hidden="true"></i>
+                <span><small>{apps.playStoreTop}</small><strong>Play Store</strong></span>
+              </a>
+            </div>
 
 
           </div>

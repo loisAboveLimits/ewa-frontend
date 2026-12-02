@@ -8,7 +8,7 @@
 
 /* ---------- typography ---------- */
 html[lang="ar"] body {
-  font-family: var(--font-arabic), "Century Gothic", CenturyGothic, AppleGothic, Arial, sans-serif;
+  font-family: var(--font-arabic), "Century Gothic", CenturyGothic, var(--font-gothic-fallback), Arial, sans-serif;
 }
 
 /* Arabic script has tall ascenders/descenders — tight Latin line-heights clip it */

@@ -3,7 +3,7 @@
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { Checkbox, DateInput, Panel, PhoneInput, PrimaryButton, SelectInput, TextInput } from "@/components/registration/ui";
+import { Checkbox, DateInput, Panel, PhoneInput, SelectInput, TextInput } from "@/components/registration/ui";
 import { COHORT, SECTORS, SPECIALIZATIONS } from "@/lib/companyNeeds";
 import { fmt, type Localized } from "@/lib/i18n/config";
 
@@ -206,7 +206,7 @@ export default function CompanyNeedsForm() {
           <h2 className="mt-6 text-2xl md:text-4xl font-bold text-[#13999C]">{c.doneTitle}</h2>
           <p className="mt-4 max-w-[40rem] text-base md:text-xl leading-relaxed text-[#13999C]">{c.doneText}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <button type="button" className="app-btn-orange app-btn-lg" onClick={() => { setValues(empty); setPicked([]); setDone(false); setSending(false); }}>{c.doneAgain}</button>
+            <button type="button" className="sponsors-cta cn-btn" onClick={() => { setValues(empty); setPicked([]); setDone(false); setSending(false); }}>{c.doneAgain}</button>
             <Link href="/" className="cn-link">{c.doneHome}</Link>
           </div>
         </div>
@@ -330,8 +330,13 @@ export default function CompanyNeedsForm() {
             <Checkbox checked={values.consent} onChange={(v) => set("consent", v)} error={errors.consent}>{c.consent}</Checkbox>
           </div>
           {errors.form && <p role="alert" className="cn-error mt-5">{errors.form}</p>}
-          <div className="mt-8">
-            <PrimaryButton disabled={sending}>{sending ? c.sending : c.submit}</PrimaryButton>
+          <div className="mt-6">
+            <button type="submit" disabled={sending} className="sponsors-cta cn-btn">
+              {sending ? c.sending : c.submit}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="rtl:-scale-x-100">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
           </div>
         </Panel>
       </form>

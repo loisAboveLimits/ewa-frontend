@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Script from "next/script";
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Tajawal } from "next/font/google";
+import { Geist, Geist_Mono, Jost, Tajawal } from "next/font/google";
 import "../globals.css";
 import "../custom.css";
 import "../header.css";
@@ -26,6 +26,20 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+/*
+ * Stand-in for Century Gothic. The site's English font is Century Gothic, which computers with
+ * Windows/Office or macOS have installed, but phones don't (they showed Arial). Jost — a free,
+ * geometric look-alike with real weights — is used only where Century Gothic is missing
+ * (font stacks in app/custom.css and app/rtl.css). Not preloaded: devices that have Century
+ * Gothic never download it. Replace with licensed Century Gothic web font files when available.
+ */
+const gothicFallback = Jost({
+  variable: "--font-gothic-fallback",
+  subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 /* Arabic typeface — Century Gothic has no Arabic glyphs */
@@ -55,7 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={locale}
       dir={dirOf(locale)}
-      className={`${geistSans.variable} ${geistMono.variable} ${tajawal.variable} h-full antialiased scroll-smooth`}
+      className={`${geistSans.variable} ${geistMono.variable} ${gothicFallback.variable} ${tajawal.variable} h-full antialiased scroll-smooth`}
     >
       <head>
         <link rel="apple-touch-icon" sizes="57x57" href="/imgs/favicons/apple-icon-57x57.png"/>

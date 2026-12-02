@@ -75,10 +75,21 @@ export default async function Contact() {
 
           <div className="spacer-40"></div>
 
-          <div className="flex flex-col">
+          {/* Send us a message */}
+          <div className={styles.panel}>
+            <div className={styles.panelHead}>
+              <h3 className={styles.panelTitle}>{c.messageTitle}</h3>
+              <p className={styles.panelLead}>{c.messageLead}</p>
+            </div>
 
-            {/* Help card — floats over the banner on desktop; below the form on phones and tablets */}
-            <aside className={`${styles.helpCard} order-last mt-10 mb-6 lg:order-none lg:my-0`} aria-label={c.helpAria}>
+            <ContactForm />
+          </div>
+
+          {/* Help card — floats over the banner on desktop (absolute, against this container);
+              below the form on phones and tablets. Kept a direct child of the container, not inside
+              the form's block: the scroll reveal (LocoReveal) slides that block with `translate`,
+              which would make it the card's positioning box and the card would jump on load. */}
+          <aside className={`${styles.helpCard} mt-10 mb-6 lg:my-0`} aria-label={c.helpAria}>
               <h3 className={styles.helpTitle}>{c.helpTitle}</h3>
               <div className={styles.helpList}>
                 {contactItems.map((item) => (
@@ -96,19 +107,7 @@ export default async function Contact() {
                   </a>
                 ))}
               </div>
-            </aside>
-
-            {/* Send us a message */}
-            <div className={styles.panel}>
-              <div className={styles.panelHead}>
-                <h3 className={styles.panelTitle}>{c.messageTitle}</h3>
-                <p className={styles.panelLead}>{c.messageLead}</p>
-              </div>
-
-              <ContactForm />
-            </div>
-
-          </div>
+          </aside>
 
           {/* Sponsors: companies send their needs through the Company Needs form */}
           <div className="contact-sponsors">
