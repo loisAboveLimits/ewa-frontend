@@ -54,8 +54,9 @@ export default async function PageBanner({ page, align = "bottom", titleClassNam
         (align === "center"
           ? // home: full screen
             "h-[62svh] min-h-[400px] md:h-[80vh] lg:h-screen lg:min-h-[640px]"
-          : // every other page: half the screen (with a floor so the header and title still fit)
-            "h-[50svh] min-h-[340px] md:min-h-[400px] lg:min-h-[460px]")
+          : // every other page: 40% lower than before (was 50svh, min 340/400/460px) —
+            // floors still leave room for the menu bar and the title
+            "banner-inner h-[30svh] min-h-[210px] md:min-h-[240px] lg:min-h-[276px]")
       }
     >
       {/* background on its own layer so it can be mirrored in Arabic without flipping the text */}

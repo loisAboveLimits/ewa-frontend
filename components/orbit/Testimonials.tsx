@@ -3,9 +3,10 @@ import OrbitShowcase, { type OrbitAction, type OrbitMember } from "./OrbitShowca
 import TestimonialsSlider from "./TestimonialsSlider";
 
 /**
- * Testimonials / team section.
- * - Phones (< 768px): swipeable card slider
- * - Tablets and up (≥ 768px): the rotating orbit
+ * Testimonials / team section — every caption (name, role, quote) is always visible:
+ * - Phones, tablets and small laptops (< 1280px): swipeable card slider
+ * - Large screens (≥ 1280px): the circle, standing still, with every member's caption card shown
+ *   (as it looked on hover). Below 1280px the cards opening outward run into each other.
  */
 export default function Testimonials({
   members,
@@ -20,14 +21,13 @@ export default function Testimonials({
 }) {
   return (
     <>
-      <div className="md:hidden">
+      <div className="xl:hidden">
         <TestimonialsSlider members={members} actions={actions} label={label} />
       </div>
 
-      {/* overflow-x-clip: a member's (hidden) quote card can stick out past the screen edge on
-          tablets and make the page scroll sideways; open cards already flip to the side with room */}
-      <div className="hidden md:block px-4 overflow-x-clip">
-        <OrbitShowcase members={members} actions={actions} outerDuration={60} innerDuration={40} center={center} />
+      {/* overflow-x-clip: never let a caption card make the page scroll sideways */}
+      <div className="hidden xl:block px-4 overflow-x-clip">
+        <OrbitShowcase members={members} actions={actions} outerDuration={60} innerDuration={40} center={center} captionsVisible />
       </div>
     </>
   );

@@ -50,6 +50,11 @@ export interface OrbitShowcaseProps {
   outerDuration?: number;
   innerDuration?: number;
   className?: string;
+  /**
+   * Show every member's caption card all the time (the card that used to slide out on hover),
+   * each opening toward the outside of the circle as it turns, with no hover pop-up.
+   */
+  captionsVisible?: boolean;
 }
 
 /* ------------------------------------------------------------------ */
@@ -96,6 +101,7 @@ export default function OrbitShowcase({
   outerDuration = 60,
   innerDuration = 40,
   className = "",
+  captionsVisible = false,
 }: OrbitShowcaseProps) {
   const [active, setActive] = useState<Active>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -128,13 +134,66 @@ export default function OrbitShowcase({
     };
   }, [active]);
 
+  // Captions always shown while the circle turns: keep each card on the outer side of the circle
+  // (a card on the right half opens right, on the left half opens left). Checked a few times a
+  // second and applied straight to the DOM, so the turning circle never re-renders React.
+  // A side change fades the card out, swaps the side while it is invisible, then fades it back in
+  // with a short slide (CSS: .flipping / .flipIn). A dead zone around the middle stops a card
+  // passing over the centre line from flickering between the two sides.
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!captionsVisible || !stage) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const FADE_OUT = reduce ? 0 : 220; // ms, matches .flipping in the CSS
+    const DEAD_ZONE = 14; // px either side of the middle
+    const pending = new Map<HTMLElement, number>();
+
+    const setSide = (card: HTMLElement, left: boolean) => {
+      card.classList.toggle(styles.cardLeft, left);
+      card.classList.toggle(styles.cardRight, !left);
+      card.dataset.side = left ? "left" : "right";
+    };
+
+    const update = () => {
+      const s = stage.getBoundingClientRect();
+      const mid = s.left + s.width / 2;
+      stage.querySelectorAll<HTMLElement>("[data-caption]").forEach((card) => {
+        if (pending.has(card)) return; // already changing side
+        const r = (card.parentElement as HTMLElement).getBoundingClientRect();
+        const x = r.left + r.width / 2 - mid;
+        const current = card.dataset.side ?? (card.classList.contains(styles.cardLeft) ? "left" : "right");
+        if (!card.dataset.side) card.dataset.side = current;
+        const want = x < -DEAD_ZONE ? "left" : x > DEAD_ZONE ? "right" : current;
+        if (want === current) return;
+        if (FADE_OUT === 0) return setSide(card, want === "left");
+        card.classList.add(styles.flipping);
+        pending.set(
+          card,
+          window.setTimeout(() => {
+            setSide(card, want === "left");
+            card.classList.remove(styles.flipping);
+            card.classList.add(styles.flipIn); // starts from the hidden, slightly shifted state…
+            requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove(styles.flipIn))); // …and eases in
+            pending.delete(card);
+          }, FADE_OUT)
+        );
+      });
+    };
+    update();
+    const timer = window.setInterval(update, 120);
+    return () => {
+      window.clearInterval(timer);
+      pending.forEach((t) => window.clearTimeout(t));
+    };
+  }, [captionsVisible]);
+
   const placed = resolveAngles(members);
   const durationOf = (ring: OrbitRing) => (ring === "outer" ? outerDuration : innerDuration);
 
   return (
     <div
       ref={stageRef}
-      className={`${styles.stage} ${className}`}
+      className={`${styles.stage} ${captionsVisible ? styles.captions : ""} ${className}`}
       data-paused={active ? "true" : "false"}
     >
       {/* Center logo (static) */}
@@ -171,7 +230,11 @@ export default function OrbitShowcase({
             {placed
               .filter((m) => m.ring === ring)
               .map((m) => {
-                const isOpen = active?.id === m.id;
+                // captions always shown: every card open, toward the outside of the circle
+                const isOpen = captionsVisible || active?.id === m.id;
+                const side = captionsVisible
+                  ? Math.cos((m.angle * Math.PI) / 180) < -0.01 ? "left" : "right"
+                  : active?.side;
                 return (
                   <div
                     key={m.id}
@@ -183,10 +246,10 @@ export default function OrbitShowcase({
                       style={uprightVars}
                       onPointerEnter={(e) => {
                         pointerType.current = e.pointerType;
-                        if (e.pointerType === "mouse") open(e.currentTarget, m);
+                        if (!captionsVisible && e.pointerType === "mouse") open(e.currentTarget, m);
                       }}
                       onPointerLeave={(e) => {
-                        if (e.pointerType === "mouse") close();
+                        if (!captionsVisible && e.pointerType === "mouse") close();
                       }}
                     >
                       <button
@@ -197,23 +260,24 @@ export default function OrbitShowcase({
                         style={{ "--ring-color": cfg.color } as CSSProperties}
                         onPointerDown={(e) => (pointerType.current = e.pointerType)}
                         onClick={(e) => {
-                          if (pointerType.current === "mouse") return; // hover already handles mouse
+                          if (captionsVisible || pointerType.current === "mouse") return; // hover already handles mouse
                           isOpen ? close() : open(e.currentTarget.parentElement!, m);
                         }}
                         onFocus={(e) => {
-                          if (e.currentTarget.matches(":focus-visible")) open(e.currentTarget.parentElement!, m);
+                          if (!captionsVisible && e.currentTarget.matches(":focus-visible")) open(e.currentTarget.parentElement!, m);
                         }}
-                        onBlur={close}
+                        onBlur={captionsVisible ? undefined : close}
                       >
                         <Image src={m.image} alt={m.name} fill sizes="(max-width: 640px) 64px, 96px" unoptimized={/^(https?:\/\/|\/drupal-files\/)/.test(m.image)} className={styles.avatarImg} />
                       </button>
 
                       <div
-                        role="tooltip"
+                        role={captionsVisible ? undefined : "tooltip"}
+                        data-caption={captionsVisible ? "" : undefined}
                         aria-hidden={!isOpen}
                         className={[
                           styles.card,
-                          isOpen && active?.side === "left" ? styles.cardLeft : styles.cardRight,
+                          isOpen && side === "left" ? styles.cardLeft : styles.cardRight,
                           isOpen ? styles.cardOpen : "",
                         ].join(" ")}
                       >

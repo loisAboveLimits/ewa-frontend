@@ -51,7 +51,7 @@ export default function TestimonialsSlider({
         autoplay={{ delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true }}
         pagination={{ clickable: true }}
         a11y={label ? { containerMessage: label } : undefined}
-        breakpoints={{ 480: { slidesPerView: 1.5, spaceBetween: 18 } }}
+        breakpoints={{ 480: { slidesPerView: 1.5, spaceBetween: 18 }, 768: { slidesPerView: 2.4, spaceBetween: 22 }, 1024: { slidesPerView: 3.2, spaceBetween: 24 } }}
         style={swiperVars}
         className="pb-10!"
       >

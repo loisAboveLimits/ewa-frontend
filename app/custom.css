@@ -196,6 +196,10 @@ body{
 }
 @media (max-width: 1023px){ .banner{ border-bottom-right-radius: 5rem; border-bottom-left-radius: 5rem; } }
 @media (max-width: 639px){ .banner{ border-bottom-right-radius: 2.5rem; border-bottom-left-radius: 2.5rem; } }
+/* inner pages: the banner is 40% lower (components/ui/PageBanner.tsx), so the corner curve is too */
+.banner.banner-inner{ border-bottom-right-radius: 6rem; border-bottom-left-radius: 6rem; }
+@media (max-width: 1023px){ .banner.banner-inner{ border-bottom-right-radius: 3rem; border-bottom-left-radius: 3rem; } }
+@media (max-width: 639px){ .banner.banner-inner{ border-bottom-right-radius: 1.5rem; border-bottom-left-radius: 1.5rem; } }
 
 .banner-caption{
 

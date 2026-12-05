@@ -203,3 +203,54 @@
   font-size: clamp(0.7rem, 1.9cqw, 0.82rem);
   line-height: 1.35;
 }
+
+/* ---------- captions always visible (captionsVisible) ----------
+   Every caption card is shown as it looked when hovered, without the slide-out animation.
+   The circle keeps turning; OrbitShowcase.tsx flips each card to the outer side of the circle
+   as its photo moves round. */
+.captions .avatar {
+  cursor: default;
+  transition: none;
+}
+.captions .avatar:hover,
+.captions .avatar[aria-expanded="true"] {
+  transform: none;
+}
+/* the card is always open: no slide-out on load */
+.captions .cardText {
+  transition: none;
+}
+/* changing side (OrbitShowcase.tsx): fade out with a slight shrink, swap sides while hidden,
+   then fade back in with a short slide away from the photo */
+.captions .card {
+  transition:
+    opacity 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.captions .card.flipping {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.captions .card.flipIn {
+  opacity: 0;
+  transition: none;
+}
+.captions .cardRight.flipIn {
+  transform: translateX(-14px) scale(0.97);
+}
+.captions .cardLeft.flipIn {
+  transform: translateX(14px) scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .captions .card,
+  .captions .card.flipping {
+    transition: none;
+  }
+}
+/* leave room beside the circle for the cards that open outward (≈ 300px each side) */
+.stage.captions {
+  width: min(100%, 640px, calc(100vw - 600px));
+}
