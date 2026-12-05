@@ -8,7 +8,8 @@ import { usePathname } from "next/navigation";
  * fade in and glide up one after another (like rayatbrands.com).
  *
  * - Sections = the children of the page wrapper (body > .wrapper > *).
- *   The hero banner (.banner) and the footer are not animated.
+ *   The hero banner (.banner) and the footer are not animated, and on every page except home
+ *   neither is the first section right after the banner.
  * - Inside a section the blocks are the children of its content box (e.g. .container),
  *   so a title, then the text, then the cards come in one after another. Sections with
  *   a lot of children, and anything inside a slider, are revealed as one block.
@@ -124,9 +125,19 @@ export default function LocoReveal() {
 
     const stopWaiting = whenPageShown(() => {
       // page sections only — the hero banner and the footer are left as they are
-      const sections = Array.from(document.querySelectorAll<HTMLElement>("body > .wrapper > *")).filter(
-        (s) => !s.matches(".banner, script, style")
-      );
+      const all = Array.from(document.querySelectorAll<HTMLElement>("body > .wrapper > *"));
+      let sections = all.filter((s) => !s.matches(".banner, script, style"));
+      // every page but home: the first section after the banner (breadcrumbs, title, intro…) is
+      // shown straight away, without the reveal. Home is the page whose banner has the home title.
+      const banner = all.find((s) => s.matches(".banner"));
+      const isHome = !!document.querySelector(".banner .home-hero-title");
+      if (banner && !isHome) {
+        const after = sections.filter((s) => banner.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING);
+        // many pages put the breadcrumbs in a strip of their own (section.breadcrumps):
+        // then the content section that follows it counts as the first section too
+        const skip = after[0]?.matches(".breadcrumps") ? after.slice(0, 2) : after.slice(0, 1);
+        sections = sections.filter((s) => !skip.includes(s));
+      }
 
       sections.forEach((section, group) => {
         for (const el of sectionBlocks(section)) {
