@@ -108,13 +108,13 @@ function PortalCard({
       />
 
       <div className="flex items-start gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E3F1F1] text-[#13999C] md:h-14 md:w-14">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#E3F1F1] text-[#0D7779] md:h-14 md:w-14">
           {icon === "cap" ? <CapIcon /> : <BuildingIcon />}
         </span>
 
         <div className="min-w-0 flex-1 pt-1">
-          <h2 className="text-[18px]! md:text-[24px]! font-bold leading-snug text-[#13999C]">{title}</h2>
-          <p className="mt-2 max-w-[24rem] text-[15px]! md:text-[20px]! leading-snug! text-[#13999C]">{text}</p>
+          <h2 className="text-[18px]! md:text-[24px]! font-bold leading-snug text-[#0D7779]">{title}</h2>
+          <p className="mt-2 max-w-[24rem] text-[15px]! md:text-[20px]! leading-snug! text-[#0D7779]">{text}</p>
         </div>
       </div>
 

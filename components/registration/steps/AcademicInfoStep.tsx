@@ -76,7 +76,7 @@ export default function AcademicInfoStep({ data, errors, update, onBack, mode }:
       <div className="mt-8 md:mt-12 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4 md:gap-6">
           {onBack && <BackButton onClick={onBack} />}
-          <span className="hidden sm:inline text-sm md:text-base text-[#13999C]/80">{fmt(r.stepOf, { n: 2, total: 3 })}</span>
+          <span className="hidden sm:inline text-sm md:text-base text-[#0D7779]/80">{fmt(r.stepOf, { n: 2, total: 3 })}</span>
         </div>
         <NextButton />
       </div>

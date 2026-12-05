@@ -73,12 +73,12 @@ export default function ProgramModules({ modules, defaultOpen = 0, creditsLabel 
                       key={course.name}
                       className="rounded-se-[20px] rounded-ee-[20px] rounded-es-[20px] bg-[#D5EEEE] px-6 py-5 md:px-8 md:py-6 shadow-sm"
                     >
-                      <h4 className="mb-3 text-lg md:text-xl font-semibold text-[#14989A]">
+                      <h4 className="mb-3 text-lg md:text-xl font-semibold text-[#0D7779]">
                         {course.name}
                       </h4>
                       <ul className="space-y-2">
                         {course.items.map((item, idx) => (
-                          <li key={idx} className="flex gap-2 text-base md:text-xl text-[#14989A]">
+                          <li key={idx} className="flex gap-2 text-base md:text-xl text-[#0D7779]">
                             <span aria-hidden="true">•</span>
                             <span>
                               {item.name} · {fmt(creditsLabel, { n: item.credits })}

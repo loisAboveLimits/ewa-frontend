@@ -84,11 +84,11 @@ export default async function CareerPage({ params }: Props) {
             {/* Text */}
             <div className="px-5 py-8 sm:px-8 md:px-10 md:py-14 lg:pe-24">
               <header className="mb-6 md:mb-8">
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-[#14989A]">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-[#0D7779]">
                   {career.title}
                 </h2>
 
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3 text-[#14989A]">
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3 text-[#0D7779]">
                   {career.date && (
                     <span className="flex items-center gap-2 text-lg md:text-2xl">
                       <i className="fa-regular fa-calendar-days" aria-hidden></i>

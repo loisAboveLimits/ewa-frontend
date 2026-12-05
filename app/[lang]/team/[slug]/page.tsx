@@ -90,11 +90,11 @@ export default async function TeamMemberPage({ params }: Props) {
                 </div>
 
                 <div className="min-w-0 sm:pb-1">
-                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-[#14989A] break-words">
+                  <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-[#0D7779] break-words">
                     {member.name}
                   </h2>
                   {member.position && (
-                    <p className="mt-1 md:mt-2 text-lg md:text-2xl text-[#14989A]">{member.position}</p>
+                    <p className="mt-1 md:mt-2 text-lg md:text-2xl text-[#0D7779]">{member.position}</p>
                   )}
                 </div>
               </header>
@@ -102,7 +102,7 @@ export default async function TeamMemberPage({ params }: Props) {
               {member.html && (
                 /* Drupal "Content" (HTML) in teal #14989A, like the name */
                 <div
-                  className="drupal-content text-base md:text-lg leading-relaxed text-[#14989A] [&_*]:text-[#14989A]! [&>*+*]:mt-5 md:[&>*+*]:mt-6"
+                  className="drupal-content text-base md:text-lg leading-relaxed text-[#0D7779] [&_*]:text-[#0D7779]! [&>*+*]:mt-5 md:[&>*+*]:mt-6"
                   dangerouslySetInnerHTML={{ __html: member.html }}
                 />
               )}

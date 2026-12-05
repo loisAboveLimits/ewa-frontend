@@ -23,7 +23,7 @@ export default function TraineeSidebar({ name, locked = false }: { name: string;
         <span
           aria-disabled="true"
           title={c.locked}
-          className="flex cursor-not-allowed items-center gap-3 rounded-2xl px-3 py-2.5 text-[17px]! md:text-[19px]! font-bold text-[#13999C] opacity-45 select-none"
+          className="flex cursor-not-allowed items-center gap-3 rounded-2xl px-3 py-2.5 text-[17px]! md:text-[19px]! font-bold text-[#0D7779] opacity-45 select-none"
         >
           <NavIcon name={i.key} />
           <span className="min-w-0">{c.nav[i.key]}</span>
@@ -42,7 +42,7 @@ export default function TraineeSidebar({ name, locked = false }: { name: string;
         className={
           "group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[17px]! md:text-[19px]! font-bold transition-colors " +
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE7A52] " +
-          (active ? "bg-[#13999C] text-white" : "text-[#13999C] hover:bg-white")
+          (active ? "bg-[#13999C] text-white" : "text-[#0D7779] hover:bg-white")
         }
       >
         <NavIcon name={i.key} />

@@ -33,7 +33,7 @@ export default function TraineesView({ data, q, status, applications = "", local
   return (
     <AdminFrame trail={[{ title: c.title, path: ADMIN_PATH }]}>
       {!data ? (
-        <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#14989A]">{c.unavailable}</p>
+        <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#0D7779]">{c.unavailable}</p>
       ) : (
         <div className="flex flex-col gap-8 md:gap-10">
 

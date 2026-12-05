@@ -115,8 +115,8 @@ function Done({ title, text, children }: { title: string; text: string; children
     <div className="mx-auto w-full max-w-[860px]">
       <Panel bubbles="bottom">
         <div role="status" className="py-4 md:py-8 text-center">
-          <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#13999C]">{title}</h2>
-          <p className="mx-auto mt-3 max-w-[40rem] text-base sm:text-lg md:text-2xl text-[#13999C]">{text}</p>
+          <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#0D7779]">{title}</h2>
+          <p className="mx-auto mt-3 max-w-[40rem] text-base sm:text-lg md:text-2xl text-[#0D7779]">{text}</p>
           <div className="mt-8 text-base md:text-2xl">{children}</div>
         </div>
       </Panel>
@@ -284,7 +284,7 @@ export function ResetPasswordForm({ uid, ts, hash }: { uid?: string; ts?: string
               hideLabel={t.login.hidePassword}
             />
           </div>
-          <p className="mt-3 px-2 text-sm md:text-base text-[#13999C]">{c.reset.hint}</p>
+          <p className="mt-3 px-2 text-sm md:text-base text-[#0D7779]">{c.reset.hint}</p>
           <FormError message={errors.form} />
           <div className="mt-10 md:mt-12 flex justify-center">
             <PrimaryButton disabled={saving}>{saving ? c.reset.saving : c.reset.submit}</PrimaryButton>

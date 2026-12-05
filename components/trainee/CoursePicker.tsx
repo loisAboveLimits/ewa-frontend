@@ -73,7 +73,7 @@ export default function CoursePicker({
               {selected.map((course) => (
                 <li
                   key={course.id}
-                  className="flex items-center gap-3 rounded-full bg-white/70 ps-4 pe-2 py-1.5 text-sm md:text-base text-[#13999C]"
+                  className="flex items-center gap-3 rounded-full bg-white/70 ps-4 pe-2 py-1.5 text-sm md:text-base text-[#0D7779]"
                 >
                   <span className="font-semibold">{course.title}</span>
                   <span className="text-[#EE7A52] text-xs md:text-sm">{fmt(c.creditsShort, { n: course.credits })}</span>
@@ -92,7 +92,7 @@ export default function CoursePicker({
             </ul>
           )}
 
-          <p className="mt-auto pt-8 text-end text-xl md:text-[28px] font-bold text-[#13999C]">
+          <p className="mt-auto pt-8 text-end text-xl md:text-[28px] font-bold text-[#0D7779]">
             {fmt(c.totalCredits, { n: totalCredits })}
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function CoursePicker({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={c.searchPlaceholder}
                 aria-label={c.search}
-                className="h-12 w-full md:max-w-sm rounded-full bg-white/70 px-5 text-[#13999C] placeholder:text-[#13999C]/60 outline-none focus:ring-2 focus:ring-[#EE7A52]/50"
+                className="h-12 w-full md:max-w-sm rounded-full bg-white/70 px-5 text-[#0D7779] placeholder:text-[#0D7779]/60 outline-none focus:ring-2 focus:ring-[#EE7A52]/50"
               />
             )}
             {showFilter && (
@@ -137,7 +137,7 @@ export default function CoursePicker({
                     onClick={() => setField(f)}
                     className={
                       "rounded-full px-4 py-2 text-sm font-medium transition " +
-                      (field === f ? "bg-[#EE7A52] text-white" : "bg-white/70 text-[#13999C] hover:bg-white")
+                      (field === f ? "bg-[#EE7A52] text-white" : "bg-white/70 text-[#0D7779] hover:bg-white")
                     }
                   >
                     {f === "all" ? c.allFields : c.fields[f as (typeof courseFields)[number]]}
@@ -169,7 +169,7 @@ export default function CoursePicker({
             />
           ))}
           {visible.length === 0 && (
-            <li className="py-10 text-center text-[#13999C]">{c.noMatch}</li>
+            <li className="py-10 text-center text-[#0D7779]">{c.noMatch}</li>
           )}
         </ul>
       </Panel>
@@ -224,7 +224,7 @@ function CourseCard({
     >
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
         <div>
-          <h3 className="text-lg md:text-2xl font-bold text-[#13999C]">{course.title}</h3>
+          <h3 className="text-lg md:text-2xl font-bold text-[#0D7779]">{course.title}</h3>
           <p className="mt-1 text-xs md:text-sm font-bold text-[#EE7A52]">
             {fmt(copy.programLine, { field: copy.fields[course.field], months: course.durationMonths })}
           </p>
@@ -245,7 +245,7 @@ function CourseCard({
         )}
       </div>
 
-      <p className="mt-4 md:mt-5 max-w-3xl text-sm md:text-lg leading-snug text-[#13999C]">
+      <p className="mt-4 md:mt-5 max-w-3xl text-sm md:text-lg leading-snug text-[#0D7779]">
         {expanded ? course.description : short}{" "}
         {course.description.length > 150 && (
           <button

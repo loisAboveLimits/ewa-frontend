@@ -124,7 +124,7 @@ function PencilIcon() {
 function Labelled({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <span aria-hidden className="mb-1.5 block px-2 text-sm md:text-base font-semibold text-[#14989A]">
+      <span aria-hidden className="mb-1.5 block px-2 text-sm md:text-base font-semibold text-[#0D7779]">
         {label}
       </span>
       {children}
@@ -274,7 +274,7 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
   const forms: Record<Section, ReactNode> = {
     personal: (
       <>
-        <p className="md:col-span-2 rounded-2xl bg-white/70 px-5 py-3 text-sm md:text-base text-[#14989A]">
+        <p className="md:col-span-2 rounded-2xl bg-white/70 px-5 py-3 text-sm md:text-base text-[#0D7779]">
           <span className="font-semibold">{f.nationalId}:</span> <bdi>{p.nationalId || c.notProvided}</bdi>
           <span className="mt-1 block opacity-80">{c.locked}</span>
         </p>
@@ -325,7 +325,7 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
         return (
           <TraineeCard key={section}>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-xl md:text-2xl font-bold text-[#14989A]">{title}</h3>
+              <h3 className="text-xl md:text-2xl font-bold text-[#0D7779]">{title}</h3>
               {!isEditing && (
                 <button
                   type="button"
@@ -353,7 +353,7 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
                     type="button"
                     onClick={cancel}
                     disabled={saving}
-                    className="w-full sm:w-auto rounded-full border-2 border-[#14989A] px-6 py-2.5 text-base font-bold text-[#14989A] transition hover:bg-[#14989A] hover:text-white disabled:opacity-60 cursor-pointer"
+                    className="w-full sm:w-auto rounded-full border-2 border-[#14989A] px-6 py-2.5 text-base font-bold text-[#0D7779] transition hover:bg-[#14989A] hover:text-white disabled:opacity-60 cursor-pointer"
                   >
                     {c.cancel}
                   </button>
@@ -371,7 +371,7 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
                 {note && (
                   <p
                     role={note.kind === "saved" ? "status" : "alert"}
-                    className={`mt-4 rounded-xl bg-white/70 px-4 py-3 text-sm md:text-base font-semibold ${note.kind === "saved" ? "text-[#14989A]" : "text-[#E2582B]"}`}
+                    className={`mt-4 rounded-xl bg-white/70 px-4 py-3 text-sm md:text-base font-semibold ${note.kind === "saved" ? "text-[#0D7779]" : "text-[#E2582B]"}`}
                   >
                     {note.text}
                   </p>
@@ -379,8 +379,8 @@ export default function ProfileEditor({ profile }: { profile: TraineeProfile }) 
                 <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
                   {view[section].map(([label, value]) => (
                     <div key={label} className="min-w-0 rounded-2xl bg-white/70 px-5 py-4">
-                      <dt className="text-sm text-[#14989A] opacity-80">{label}</dt>
-                      <dd className={`mt-0.5 text-base md:text-lg break-words ${value ? "font-semibold text-[#14989A]" : "italic text-[#14989A]/60"}`}>
+                      <dt className="text-sm text-[#0D7779] opacity-80">{label}</dt>
+                      <dd className={`mt-0.5 text-base md:text-lg break-words ${value ? "font-semibold text-[#0D7779]" : "italic text-[#0D7779]/60"}`}>
                         {/* phone numbers stay left-to-right in Arabic */}
                         {value ? <bdi>{value}</bdi> : c.notProvided}
                       </dd>

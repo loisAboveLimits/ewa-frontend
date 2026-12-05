@@ -203,8 +203,8 @@ export default function CompanyNeedsForm() {
           <span aria-hidden className="app-message-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="m7.5 12.5 3 3 6-6.5" /></svg>
           </span>
-          <h2 className="mt-6 text-2xl md:text-4xl font-bold text-[#13999C]">{c.doneTitle}</h2>
-          <p className="mt-4 max-w-[40rem] text-base md:text-xl leading-relaxed text-[#13999C]">{c.doneText}</p>
+          <h2 className="mt-6 text-2xl md:text-4xl font-bold text-[#0D7779]">{c.doneTitle}</h2>
+          <p className="mt-4 max-w-[40rem] text-base md:text-xl leading-relaxed text-[#0D7779]">{c.doneText}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <button type="button" className="sponsors-cta cn-btn" onClick={() => { setValues(empty); setPicked([]); setDone(false); setSending(false); }}>{c.doneAgain}</button>
             <Link href="/" className="cn-link">{c.doneHome}</Link>

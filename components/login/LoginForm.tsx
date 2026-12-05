@@ -113,7 +113,7 @@ export default function LoginForm({
 
           <div className="mt-10 md:mt-12 flex flex-col items-center gap-5 md:gap-6">
             <PrimaryButton disabled={submitting}>{submitting ? l.submitting : l.submit}</PrimaryButton>
-            <p className="text-base md:text-2xl text-[#13999C] text-center">
+            <p className="text-base md:text-2xl text-[#0D7779] text-center">
               {l.noAccount}{" "}
               <Link href={registerHref} className="text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
                 {l.register}

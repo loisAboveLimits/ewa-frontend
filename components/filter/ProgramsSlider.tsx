@@ -152,7 +152,7 @@ export default function ProgramsSlider({ items: itemsProp, query: queryProp }: P
       )}
 
       {pages.length === 0 ? (
-        <div className="rounded-xl bg-[#eaf4f4] px-6 py-12 text-center text-[15px]! text-[#139a9d]" role="status">
+        <div className="rounded-xl bg-[#eaf4f4] px-6 py-12 text-center text-[15px]! text-[#0D7779]" role="status">
           {fmt(t.programs.noResults, { query })}
         </div>
       ) : (

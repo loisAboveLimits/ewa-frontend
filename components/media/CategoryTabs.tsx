@@ -84,7 +84,7 @@ export default function CategoryTabs({
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EE7A52] focus-visible:ring-offset-2 " +
                     (active
                       ? "min-w-[72px] md:min-w-[100px] bg-[#13999C] text-white"
-                      : "bg-[#F0F7F7]/80 text-[#13999C] hover:bg-[#13999C]/10")
+                      : "bg-[#F0F7F7]/80 text-[#0D7779] hover:bg-[#13999C]/10")
                   }
                 >
                   {t.label}

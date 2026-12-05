@@ -57,7 +57,7 @@ export default async function TraineeLayout({ children }: { children: ReactNode 
           {user ? (
             <div className="flex min-w-0 flex-col">{children}</div>
           ) : (
-            <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#14989A]">
+            <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#0D7779]">
               {unavailable[locale]}
             </p>
           )}

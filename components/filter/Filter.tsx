@@ -120,7 +120,7 @@ export default function FilterPrograms({ filters, selected, counts, onToggle, on
           <button
             type="button"
             onClick={onClear}
-            className="mb-4 justify-self-start rounded-full border-2 border-[#139a9d] px-5 py-1.5 text-[15px]! font-bold text-[#139a9d] transition hover:bg-[#139a9d] hover:text-white sm:col-span-2 lg:col-span-1"
+            className="mb-4 justify-self-start rounded-full border-2 border-[#139a9d] px-5 py-1.5 text-[15px]! font-bold text-[#0D7779] transition hover:bg-[#139a9d] hover:text-white sm:col-span-2 lg:col-span-1"
           >
             {t.programs.clearFilters}
           </button>

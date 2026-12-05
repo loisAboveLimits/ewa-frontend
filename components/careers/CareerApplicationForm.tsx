@@ -245,8 +245,8 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
       <div className="mx-auto w-full max-w-[860px]">
         <Panel bubbles="bottom">
           <div role="status" className="py-6 md:py-10 text-center">
-            <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#13999C]">{c.successTitle}</h2>
-            <p className="mt-3 text-base sm:text-lg md:text-2xl text-[#13999C]">{c.successText}</p>
+            <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#0D7779]">{c.successTitle}</h2>
+            <p className="mt-3 text-base sm:text-lg md:text-2xl text-[#0D7779]">{c.successText}</p>
           </div>
         </Panel>
       </div>
@@ -349,7 +349,7 @@ function FileInput({
           onChange={(e) => onChange(e.target.files?.[0] ?? null)}
         />
       </label>
-      <p id={`${id}-hint`} className="mt-1.5 px-2 text-sm text-[#13999C] sm:hidden">{hint}</p>
+      <p id={`${id}-hint`} className="mt-1.5 px-2 text-sm text-[#0D7779] sm:hidden">{hint}</p>
       {error && (
         <p id={`${id}-err`} role="alert" className="mt-1.5 px-2 text-sm text-[#E2582B]">
           {error}

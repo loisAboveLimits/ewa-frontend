@@ -152,7 +152,7 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
         </button>
 
         {/* Counter */}
-        <div className="absolute bottom-8 end-8 flex items-center gap-2 text-sm font-bold text-[#139a9d] lg:end-12 hidden">
+        <div className="absolute bottom-8 end-8 flex items-center gap-2 text-sm font-bold text-[#0D7779] lg:end-12 hidden">
           <span aria-hidden className="grid grid-cols-2 gap-[2px]">
             <i className="h-1.5 w-1.5 bg-[#f0763b]" />
             <i className="h-1.5 w-1.5" />

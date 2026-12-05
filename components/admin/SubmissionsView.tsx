@@ -56,7 +56,7 @@ export default function SubmissionsView({ webform, data, q, locale }: { webform:
   return (
     <AdminFrame trail={[{ title: c.title, path: ADMIN_PATH }, { title: page.title, path }]}>
       {!data ? (
-        <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#14989A]">{c.unavailable}</p>
+        <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#0D7779]">{c.unavailable}</p>
       ) : (
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">

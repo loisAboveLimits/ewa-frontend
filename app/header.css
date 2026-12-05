@@ -1033,3 +1033,112 @@
 .desktop-nav .nav-dropdown a.nav-nolink:hover {
   background: transparent;
 }
+
+/* =====================================================================
+   Transparent header (replaces the teal bar)
+   - Over the banner photo: no fill, no frosted glass, no glare — just the white
+     logo, links and icons, with a soft dark shadow, plus a faint dark fade over
+     the top of the photo so they read on bright images.
+   - Past the banner (".is-scrolled", set in Header.tsx when the banner has gone
+     under the bar, and on pages without a banner): a dark see-through glass
+     fades in behind them, so they stay readable over the white page.
+   ===================================================================== */
+#main-navigation {
+  --lg-fill: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0));
+  --lg-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  --nav-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.3);
+  --nav-icon-shadow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 8px rgba(0, 0, 0, 0.25));
+}
+#main-navigation.is-scrolled {
+  --lg-fill: linear-gradient(180deg, rgba(6, 34, 36, 0.62), rgba(6, 34, 36, 0.5));
+  --lg-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.45);
+  --nav-text-shadow: none;
+  --nav-icon-shadow: none;
+}
+
+/* the faint dark fade over the top of the banner photo, behind the bar */
+.header::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 170px;
+  z-index: 1; /* under the menu bar (#main-navigation: z-index 2) */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.header:has(#main-navigation.is-scrolled)::before,
+html[data-loading] .header::before {
+  opacity: 0;
+}
+
+@media (min-width: 1024px) {
+  /* no frosted glass while over the photo; it fades in once past it */
+  .nav-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background 0.35s ease, opacity 0.35s ease;
+  }
+  #main-navigation.is-scrolled .nav-glass {
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+  /* no glare on the edge while transparent */
+  #main-navigation:not(.is-scrolled) .nav-pill::before,
+  #main-navigation:not(.is-scrolled) .nav-pill::after {
+    opacity: 0;
+  }
+  .nav-pill .desktop-nav a,
+  .nav-pill .nav-icon {
+    text-shadow: var(--nav-text-shadow);
+  }
+  .nav-pill .nav-icon svg,
+  .nav-pill-logo img {
+    filter: var(--nav-icon-shadow);
+  }
+  /* dropdown panels always have their own dark glass, so their links read over any photo */
+  .nav-dropdown-panel {
+    background: linear-gradient(180deg, rgba(6, 34, 36, 0.72), rgba(6, 34, 36, 0.62));
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+/* phones / tablets: the same — transparent bar over the photo, dark glass past it.
+   The opened menu keeps its solid background. */
+@media (max-width: 1023px) {
+  .nav-mobile {
+    background: var(--lg-fill);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: var(--lg-shadow);
+  }
+  #main-navigation.is-scrolled .nav-mobile {
+    background: var(--lg-fill);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    box-shadow: var(--lg-shadow);
+  }
+  #main-navigation:not(.is-scrolled) .nav-mobile:not(.open)::before {
+    opacity: 0;
+  }
+  .nav-mobile.open,
+  #main-navigation.is-scrolled .nav-mobile.open {
+    background: rgba(19, 154, 157, 0.97);
+  }
+  .nav-mobile-logo img,
+  .nav-mobile-bar .nav-icon svg {
+    filter: var(--nav-icon-shadow);
+  }
+  .nav-mobile .menu-toggle span {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+  #main-navigation.is-scrolled .nav-mobile .menu-toggle span,
+  .nav-mobile.open .menu-toggle span {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header::before { transition: none; }
+}

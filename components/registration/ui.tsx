@@ -57,8 +57,8 @@ export function Panel({
 export function PanelHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
     <div className="mb-6 md:mb-10">
-      <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#13999C]">{title}</h2>
-      {subtitle && <p className="mt-1 text-base sm:text-lg md:text-2xl text-[#13999C]">{subtitle}</p>}
+      <h2 className="text-2xl sm:text-3xl md:text-[40px] font-bold leading-tight text-[#0D7779]">{title}</h2>
+      {subtitle && <p className="mt-1 text-base sm:text-lg md:text-2xl text-[#0D7779]">{subtitle}</p>}
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function SelectInput({
           aria-describedby={error ? `${id}-err` : undefined}
           className={
             `${fieldBase} ${error ? errorRing : ""} appearance-none cursor-pointer pe-14 truncate ` +
-            `${value ? "text-white" : "text-white/90"} [&>option]:text-[#13999C] [&>option]:bg-white`
+            `${value ? "text-white" : "text-white/90"} [&>option]:text-[#0D7779] [&>option]:bg-white`
           }
         >
           <option value="" disabled>
@@ -346,7 +346,7 @@ export function Checkbox({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm md:text-base text-[#13999C] leading-snug">
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm md:text-base text-[#0D7779] leading-snug">
         <span className="relative mt-0.5 inline-flex h-5 w-5 shrink-0">
           <input
             id={id}
@@ -421,7 +421,7 @@ export function BackButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 text-base md:text-lg font-medium text-[#13999C] hover:underline"
+      className="inline-flex items-center gap-2 text-base md:text-lg font-medium text-[#0D7779] hover:underline"
     >
       <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 rtl-flip" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="m15 6-6 6 6 6" strokeLinecap="round" strokeLinejoin="round" />

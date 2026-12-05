@@ -172,7 +172,7 @@ export default function ProgramsBrowser({ programs, filters }: ProgramsBrowserPr
       <div ref={listTop} className="min-w-0 scroll-mt-32 lg:col-start-2 lg:row-start-2 lg:px-8 lg:pb-8 lg:pt-6">
         {/* how many programs, and the checked filters as removable chips */}
         <div className="mb-5 flex flex-wrap items-center gap-2">
-          <p className="me-auto text-[15px]! font-bold text-[#139a9d]" role="status" aria-live="polite">
+          <p className="me-auto text-[15px]! font-bold text-[#0D7779]" role="status" aria-live="polite">
             {results.length ? fmt(t.programs.showing, { from, to, total: results.length }) : fmt(t.programs.found, { total: 0 })}
           </p>
           {chips.map((chip) => (
@@ -181,7 +181,7 @@ export default function ProgramsBrowser({ programs, filters }: ProgramsBrowserPr
               type="button"
               onClick={() => toggle(chip.group, chip.tid)}
               aria-label={fmt(t.programs.removeFilter, { name: chip.name })}
-              className="prog-chip inline-flex items-center gap-1.5 rounded-full bg-[#eaf4f4] py-1 pe-2 ps-3 text-[13px]! font-bold text-[#139a9d] transition hover:bg-[#139a9d] hover:text-white"
+              className="prog-chip inline-flex items-center gap-1.5 rounded-full bg-[#eaf4f4] py-1 pe-2 ps-3 text-[13px]! font-bold text-[#0D7779] transition hover:bg-[#139a9d] hover:text-white"
             >
               {chip.name}
               <svg viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
@@ -198,7 +198,7 @@ export default function ProgramsBrowser({ programs, filters }: ProgramsBrowserPr
 
         {shown.items.length === 0 ? (
           <div
-            className={`prog-empty rounded-xl bg-[#eaf4f4] px-6 py-12 text-center text-[15px]! text-[#139a9d] ${leaving ? "is-leaving" : ""}`}
+            className={`prog-empty rounded-xl bg-[#eaf4f4] px-6 py-12 text-center text-[15px]! text-[#0D7779] ${leaving ? "is-leaving" : ""}`}
           >
             <p>{search ? fmt(t.programs.noResults, { query: query.trim() }) : t.programs.noMatch}</p>
             {chips.length > 0 && (

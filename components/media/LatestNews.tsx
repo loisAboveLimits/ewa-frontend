@@ -33,10 +33,10 @@ export default function LatestNews({ items, locale }: { items: NewsItem[]; local
             {/* text */}
             <span className="flex min-w-0 flex-1 flex-col pe-7">
               <span className="text-xs sm:text-sm text-[#EE7A52] underline underline-offset-2">{item.category}</span>
-              <span className="mt-1 text-base sm:text-lg font-bold leading-snug text-[#13999C] line-clamp-2 group-hover:underline decoration-[#13999C]/40 underline-offset-4">
+              <span className="mt-1 text-base sm:text-lg font-bold leading-snug text-[#0D7779] line-clamp-2 group-hover:underline decoration-[#13999C]/40 underline-offset-4">
                 {item.title}
               </span>
-              <time dateTime={item.date} className="mt-auto pt-2 text-sm text-[#13999C]">
+              <time dateTime={item.date} className="mt-auto pt-2 text-sm text-[#0D7779]">
                 {formatNewsDate(item.date, locale)}
               </time>
             </span>

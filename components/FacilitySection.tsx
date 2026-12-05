@@ -87,8 +87,8 @@ export default function FacilitySection({ title, images = [], body, imageSide = 
       <div
         className={`${imageLeft ? "md:order-2 md:text-left" : "md:order-1 md:text-right"} md:pt-1`}
       >
-        <h2 className="mb-3 text-2xl font-bold text-[#139a9d] sm:text-3xl">{title}</h2>
-        <div className="text-justify text-sm leading-relaxed text-[#139a9d]/90 [text-align-last:left] [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:text-left">
+        <h2 className="mb-3 text-2xl font-bold text-[#0D7779] sm:text-3xl">{title}</h2>
+        <div className="text-justify text-sm leading-relaxed text-[#0D7779]/90 [text-align-last:left] [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:text-left">
           {body}
         </div>
       </div>

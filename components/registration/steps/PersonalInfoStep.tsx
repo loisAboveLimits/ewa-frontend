@@ -149,7 +149,7 @@ export default function PersonalInfoStep({ data, errors, update, mode }: StepPro
       </div>
 
       <div className="mt-8 md:mt-10 flex items-center justify-between gap-4">
-        <span className="text-sm md:text-base text-[#13999C]/80">{fmt(r.stepOf, { n: 1, total: 3 })}</span>
+        <span className="text-sm md:text-base text-[#0D7779]/80">{fmt(r.stepOf, { n: 1, total: 3 })}</span>
         <NextButton />
       </div>
     </>

@@ -33,13 +33,13 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
 
           <nav aria-label={policy.tocTitle} className="min-w-0 lg:sticky lg:top-32 lg:self-start">
-            <p className="mb-3 text-lg font-semibold text-[#14989A]">{policy.tocTitle}</p>
+            <p className="mb-3 text-lg font-semibold text-[#0D7779]">{policy.tocTitle}</p>
             <ol className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
               {policy.sections.map((s) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="block rounded-full bg-[#C8ECEA] px-4 py-1.5 text-sm text-[#14989A] transition hover:bg-[#14989A] hover:text-white lg:rounded-lg lg:bg-transparent lg:px-3 lg:py-2 lg:text-base"
+                    className="block rounded-full bg-[#C8ECEA] px-4 py-1.5 text-sm text-[#0D7779] transition hover:bg-[#14989A] hover:text-white lg:rounded-lg lg:bg-transparent lg:px-3 lg:py-2 lg:text-base"
                   >
                     {s.title}
                   </a>
@@ -49,7 +49,7 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
           </nav>
 
           <article className="min-w-0 overflow-hidden rounded-se-[50px] md:rounded-se-[80px] bg-[#C8ECEA] px-5 py-8 sm:px-8 md:px-10 md:py-14 lg:pe-24">
-            <p className="text-base md:text-lg text-[#14989A]">
+            <p className="text-base md:text-lg text-[#0D7779]">
               {policy.updatedLabel}: <time dateTime={policy.updated}>{formatDate(policy.updated, locale)}</time>
             </p>
 
@@ -61,7 +61,7 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
 
             {policy.sections.map((s) => (
               <section key={s.id} id={s.id} className="mt-10 scroll-mt-32 md:mt-12">
-                <h2 className="text-2xl md:text-3xl font-semibold leading-tight text-[#14989A]">{s.title}</h2>
+                <h2 className="text-2xl md:text-3xl font-semibold leading-tight text-[#0D7779]">{s.title}</h2>
                 <div className="mt-4 space-y-4 text-base md:text-lg leading-relaxed text-[#1E1E1E]">
                   {s.paragraphs?.map((p, i) => (
                     <p key={i}>
@@ -77,7 +77,7 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
                     </p>
                   ))}
                   {s.list && (
-                    <ul className="list-disc space-y-2 ps-6 marker:text-[#14989A]">
+                    <ul className="list-disc space-y-2 ps-6 marker:text-[#0D7779]">
                       {s.list.map((item, i) => (
                         <li key={i}>{item}</li>
                       ))}

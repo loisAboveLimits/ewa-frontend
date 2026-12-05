@@ -40,7 +40,7 @@ export default function NewsList({ items, perPage = 8, className = "" }: Props) 
   };
 
   if (!items.length) {
-    return <p className="py-10 text-center text-[#13999C]">{t.media.noNews}</p>;
+    return <p className="py-10 text-center text-[#0D7779]">{t.media.noNews}</p>;
   }
 
   return (
@@ -117,15 +117,15 @@ function NewsRow({ item, locale }: { item: NewsItem; locale: Locale }) {
       {/* text */}
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="text-xs sm:text-sm text-[#EE7A52] underline underline-offset-2">{item.category}</span>
-        <span className="mt-1 text-base sm:text-lg md:text-2xl font-bold leading-snug text-[#13999C] line-clamp-2 decoration-[#13999C]/40 underline-offset-4 group-hover:underline">
+        <span className="mt-1 text-base sm:text-lg md:text-2xl font-bold leading-snug text-[#0D7779] line-clamp-2 decoration-[#13999C]/40 underline-offset-4 group-hover:underline">
           {item.title}
         </span>
         {item.excerpt && (
-          <span className="mt-1 hidden sm:block text-xs md:text-sm leading-snug text-[#13999C]/90 line-clamp-2 md:line-clamp-3">
+          <span className="mt-1 hidden sm:block text-xs md:text-sm leading-snug text-[#0D7779]/90 line-clamp-2 md:line-clamp-3">
             {item.excerpt}
           </span>
         )}
-        <time dateTime={item.date} className="mt-1.5 text-sm md:text-base text-[#13999C]">
+        <time dateTime={item.date} className="mt-1.5 text-sm md:text-base text-[#0D7779]">
           {formatNewsDate(item.date, locale)}
         </time>
       </span>

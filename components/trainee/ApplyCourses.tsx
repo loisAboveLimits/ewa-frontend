@@ -78,8 +78,8 @@ export default function ApplyCourses({ applied }: { applied: string[] }) {
     return (
       <TraineeCard>
         <div role="status" aria-live="polite">
-          <h3 className="text-2xl md:text-3xl font-bold text-[#14989A]">{c.doneTitle}</h3>
-          <p className="mt-2 text-base md:text-lg leading-relaxed text-[#14989A]">{c.doneText}</p>
+          <h3 className="text-2xl md:text-3xl font-bold text-[#0D7779]">{c.doneTitle}</h3>
+          <p className="mt-2 text-base md:text-lg leading-relaxed text-[#0D7779]">{c.doneText}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" onClick={() => setSent(false)} className={traineeLinkClass + " cursor-pointer"}>
               {c.more}

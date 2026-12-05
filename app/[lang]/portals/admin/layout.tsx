@@ -42,7 +42,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
               <Link href={DASHBOARD_PATH} className="app-btn-orange app-btn-lg mt-7">{c.forbiddenCta}</Link>
             </section>
           ) : (
-            <p role="status" className="mt-10 rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#14989A]">{c.unavailable}</p>
+            <p role="status" className="mt-10 rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#0D7779]">{c.unavailable}</p>
           )}
         </div>
         <div className="spacer-40"></div>

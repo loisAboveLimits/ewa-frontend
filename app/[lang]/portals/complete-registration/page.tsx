@@ -81,7 +81,7 @@ export default async function CompleteRegistration() {
           {user ? (
             <RegistrationForm mode="complete" initial={initial} dashboardHref={DASHBOARD_PATH} />
           ) : (
-            <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#14989A]">{unavailable[locale]}</p>
+            <p role="status" className="rounded-2xl bg-[#C8ECEA] px-6 py-5 text-lg text-[#0D7779]">{unavailable[locale]}</p>
           )}
         </div>
         <div className="spacer-80"></div>

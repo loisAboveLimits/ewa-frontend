@@ -94,19 +94,19 @@ export default async function MyProfile() {
             {initials || "•"}
           </span>
           <div className="min-w-0">
-            <h3 className="text-2xl md:text-3xl font-semibold leading-tight text-[#14989A] break-words">{fullName || name}</h3>
-            {user.mail && <p className="mt-1 text-base md:text-lg text-[#14989A] break-words">{user.mail}</p>}
+            <h3 className="text-2xl md:text-3xl font-semibold leading-tight text-[#0D7779] break-words">{fullName || name}</h3>
+            {user.mail && <p className="mt-1 text-base md:text-lg text-[#0D7779] break-words">{user.mail}</p>}
           </div>
         </div>
 
-        <h3 className="mt-8 text-xl md:text-2xl font-bold text-[#14989A]">{c.account}</h3>
+        <h3 className="mt-8 text-xl md:text-2xl font-bold text-[#0D7779]">{c.account}</h3>
         <dl className="mt-4 grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
           {rows
             .filter(([, v]) => v)
             .map(([label, value]) => (
               <div key={label} className="min-w-0 rounded-2xl bg-white/70 px-5 py-4">
-                <dt className="text-sm text-[#14989A] opacity-80">{label}</dt>
-                <dd className="mt-0.5 text-base md:text-lg font-semibold text-[#14989A] break-words">{value}</dd>
+                <dt className="text-sm text-[#0D7779] opacity-80">{label}</dt>
+                <dd className="mt-0.5 text-base md:text-lg font-semibold text-[#0D7779] break-words">{value}</dd>
               </div>
             ))}
         </dl>
@@ -117,7 +117,7 @@ export default async function MyProfile() {
 
       {(
         <TraineeCard>
-          <h3 className="text-xl md:text-2xl font-bold text-[#14989A]">{c.programs}</h3>
+          <h3 className="text-xl md:text-2xl font-bold text-[#0D7779]">{c.programs}</h3>
           {p.programs?.length ? (
             <ul className="mt-4 flex flex-wrap gap-3">
               {p.programs.map((pr) => (
@@ -127,14 +127,14 @@ export default async function MyProfile() {
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-base md:text-lg text-[#14989A]">{c.noPrograms}</p>
+            <p className="mt-2 text-base md:text-lg text-[#0D7779]">{c.noPrograms}</p>
           )}
         </TraineeCard>
       )}
 
       <TraineeCard>
-        <h3 className="text-xl md:text-2xl font-bold text-[#14989A]">{c.security}</h3>
-        <p className="mt-2 text-base md:text-lg text-[#14989A]">{c.securityText}</p>
+        <h3 className="text-xl md:text-2xl font-bold text-[#0D7779]">{c.security}</h3>
+        <p className="mt-2 text-base md:text-lg text-[#0D7779]">{c.securityText}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link href="/forgot-password" className={traineeLinkClass}>
             {c.changePassword}

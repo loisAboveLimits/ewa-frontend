@@ -191,8 +191,9 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
     if (!menuOpen) setOpenSub(null);
   }, [menuOpen]);
 
-  // Once the page is scrolled the glass bar gets a stronger tint and a white edge all round,
-  // so it stays readable over the page (".is-scrolled", see app/header.css). No size change.
+  // The header is transparent while it sits over the page's banner photo. Once the banner has
+  // scrolled away under it (or on a page without a banner) it gets a dark glass backing, so the
+  // white logo, links and icons stay readable over the white page (".is-scrolled", app/header.css).
   const [scrolled, setScrolled] = useState(false);
   // the two light streaks on the bar's edge sit at the left and right ends, and travel round
   // the edge as the page scrolls (positions in --e1x/--e1y/--e2x/--e2y, see paintEdgeLights)
@@ -202,20 +203,23 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        setScrolled(window.scrollY >= SCROLLED_AFTER);
+        setScrolled(pastBanner());
         paintEdgeLights(pillRef.current, window.scrollY);
         paintEdgeLights(mobileRef.current, window.scrollY);
       });
     };
     update();
+    // the new page's banner may render a moment after the route changes
+    const late = window.setTimeout(update, 300);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
       cancelAnimationFrame(frame);
+      window.clearTimeout(late);
     };
-  }, []);
+  }, [pathname]);
   // the phone bar grows when its menu opens: place the lights again
   useEffect(() => {
     const t = window.setTimeout(() => paintEdgeLights(mobileRef.current, window.scrollY), 380);
@@ -485,8 +489,18 @@ function paintEdgeLights(el: HTMLElement | null, scrollY: number) {
   el.style.setProperty("--e2y", `${y2.toFixed(1)}px`);
 }
 
-/** Scroll distance (px) after which the bar switches to its "over the page" look. */
-const SCROLLED_AFTER = 40;
+/**
+ * Has the header left the banner photo? True once the bottom of the page's banner
+ * (<section class="banner">, components/ui/PageBanner.tsx) is above the bottom of the menu bar,
+ * and always on pages without a banner.
+ */
+function pastBanner(): boolean {
+  const banner = document.querySelector<HTMLElement>("section.banner");
+  if (!banner) return true;
+  const bars = document.querySelectorAll<HTMLElement>("#main-navigation .nav-pill, #main-navigation .nav-mobile-bar");
+  const navBottom = Math.max(0, ...Array.from(bars, (b) => b.getBoundingClientRect().bottom));
+  return banner.getBoundingClientRect().bottom <= navBottom + 8;
+}
 
 const isActiveLogin = (pathname: string) => pathname === "/login" || pathname.startsWith("/login/");
 

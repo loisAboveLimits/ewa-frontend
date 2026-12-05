@@ -132,7 +132,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 /*  Icons                                                              */
 /* ------------------------------------------------------------------ */
 const iconProps = {
-  className: "h-9 w-9 md:h-11 md:w-11 shrink-0 text-[#14989A]",
+  className: "h-9 w-9 md:h-11 md:w-11 shrink-0 text-[#0D7779]",
   fill: "none",
   stroke: "currentColor",
   strokeWidth: 1.6,
@@ -180,8 +180,8 @@ function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string;
     <div className="flex items-start gap-4">
       {icon}
       <div>
-        <h3 className="text-xl md:text-2xl font-semibold text-[#14989A] leading-tight">{label}</h3>
-        <p className="text-sm md:text-base text-[#14989A]">{value}</p>
+        <h3 className="text-xl md:text-2xl font-semibold text-[#0D7779] leading-tight">{label}</h3>
+        <p className="text-sm md:text-base text-[#0D7779]">{value}</p>
       </div>
     </div>
   );
@@ -190,8 +190,8 @@ function InfoRow({ icon, label, value }: { icon: React.ReactNode; label: string;
 function DetailItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <h3 className="text-xl md:text-2xl font-semibold text-[#14989A] leading-tight">{label}</h3>
-      <p className="mt-1 text-sm md:text-base text-[#14989A]">{value}</p>
+      <h3 className="text-xl md:text-2xl font-semibold text-[#0D7779] leading-tight">{label}</h3>
+      <p className="mt-1 text-sm md:text-base text-[#0D7779]">{value}</p>
     </div>
   );
 }
@@ -264,11 +264,11 @@ export default async function ProgramDetail({ params }: PageProps) {
               {program.html ? (
                 // Drupal "Content" field: intro, "What you will learn" list, career paths
                 <div
-                  className="program-content text-base md:text-lg font-semibold leading-relaxed text-[#14989A]"
+                  className="program-content text-base md:text-lg font-semibold leading-relaxed text-[#0D7779]"
                   dangerouslySetInnerHTML={{ __html: program.html }}
                 />
               ) : (
-                <p className="text-base md:text-lg font-semibold leading-relaxed text-[#14989A]">
+                <p className="text-base md:text-lg font-semibold leading-relaxed text-[#0D7779]">
                   {program.description}
                 </p>
               )}
@@ -303,7 +303,7 @@ export default async function ProgramDetail({ params }: PageProps) {
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
             <div className="order-2 lg:order-1 lg:col-span-8 flex items-center gap-4">
               <ModulesMark />
-              <h2 className="text-2xl md:text-4xl font-semibold text-[#14989A]">{d.modules}</h2>
+              <h2 className="text-2xl md:text-4xl font-semibold text-[#0D7779]">{d.modules}</h2>
             </div>
             <div className="order-1 lg:order-2 lg:col-span-4 lg:self-start">
               {/* visitors: Create your Account · signed in: applied straight away (Under Review) */}

@@ -77,7 +77,7 @@ export default function EligibilityStep({ data, errors, update, onBack, signInHr
           </p>
         )}
         <PrimaryButton disabled={submitting}>{submitting ? r.courses.submitting : r.confirmApplication}</PrimaryButton>
-        {!completing && <p className="text-base md:text-2xl text-[#13999C] text-center">
+        {!completing && <p className="text-base md:text-2xl text-[#0D7779] text-center">
           {r.alreadyRegistered}{" "}
           <Link href={signInHref} className="text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
             {r.signIn}

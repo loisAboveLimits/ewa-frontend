@@ -72,7 +72,7 @@ export default function ContactForm() {
         <p
           role={status.kind === "error" ? "alert" : "status"}
           aria-live="polite"
-          className={`md:col-span-2 rounded-lg px-4 py-3 text-[15px]! ${status.kind === "idle" || status.kind === "sending" ? "sr-only" : ""} ${status.kind === "error" ? "bg-[#fdeee8] text-[#E2582B]" : "bg-[#e6f5f5] text-[#139a9d] font-semibold"}`}
+          className={`md:col-span-2 rounded-lg px-4 py-3 text-[15px]! ${status.kind === "idle" || status.kind === "sending" ? "sr-only" : ""} ${status.kind === "error" ? "bg-[#fdeee8] text-[#E2582B]" : "bg-[#e6f5f5] text-[#0D7779] font-semibold"}`}
         >
           {status.kind === "sent" || status.kind === "error" ? status.message : ""}
         </p>
