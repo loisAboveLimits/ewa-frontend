@@ -311,7 +311,7 @@ export const ar: Dictionary = {
     pageTitle: "تواصل مع الأكاديمية",
     titleA: "تواصل معنا",
     titleHighlight: "ابقَ على اتصال",
-    helpTitle: "مرحبًا! نحن هنا دائمًا لمساعدتك",
+    helpTitle: "نحن هنا دائمًا لمساعدتك!",
     helpAria: "بيانات التواصل",
     telephone: "الهاتف:",
     whatsapp: "رسائل نصية / واتساب",

@@ -69,6 +69,9 @@ export default async function Contact() {
 
           <div className="spacer-20"></div>
 
+          {/* the page's content column (as in the design: 1024px wide on desktop, centred) */}
+          <div className={styles.column}>
+
           <SectionTitle className="lg:max-w-[60%]">
             {c.titleA}<br /><span className="fnt-orange">{c.titleHighlight}</span>
           </SectionTitle>
@@ -85,11 +88,8 @@ export default async function Contact() {
             <ContactForm />
           </div>
 
-          {/* Help card — floats over the banner on desktop (absolute, against this container);
-              below the form on phones and tablets. Kept a direct child of the container, not inside
-              the form's block: the scroll reveal (LocoReveal) slides that block with `translate`,
-              which would make it the card's positioning box and the card would jump on load. */}
-          <aside className={`${styles.helpCard} mt-10 mb-6 lg:my-0`} aria-label={c.helpAria}>
+          {/* "We are always here to help you!" — teal box under the form, the three ways to reach us side by side */}
+          <aside className={styles.helpCard} aria-label={c.helpAria}>
               <h3 className={styles.helpTitle}>{c.helpTitle}</h3>
               <div className={styles.helpList}>
                 {contactItems.map((item) => (
@@ -126,25 +126,26 @@ export default async function Contact() {
           <div className="spacer-40"></div>
 
           {/* Newsletter */}
-          <div className="lg:mx-[5%]">
+          <div>
             <h3 className={styles.newsletterTitle}>{c.newsletterTitle}</h3>
             <NewsletterForm />
           </div>
 
+          <div className="spacer-80"></div>
+
+          {/*<!--map: the column's width, sitting right on top of the footer-->*/}
+          <div className={styles.map} role="region" aria-label={c.mapLabel}>
+            <iframe
+              title={c.mapTitle}
+              src={`https://maps.google.com/maps?q=Energy%20and%20Water%20Academy%20Rabigh&z=14&output=embed&hl=${locale}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+
+          </div>
         </div>
-
-        <div className="spacer-60"></div>
-      </section>
-
-      {/*<!--map-->*/}
-      <section className={styles.map} aria-label={c.mapLabel}>
-        <iframe
-          title={c.mapTitle}
-          src={`https://maps.google.com/maps?q=Energy%20and%20Water%20Academy%20Rabigh&z=14&output=embed&hl=${locale}`}
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
       </section>
 
     </div>

@@ -313,7 +313,7 @@ export const en = {
     pageTitle: "Contact EWA",
     titleA: "Contact Us",
     titleHighlight: "Stay Connected",
-    helpTitle: "Hi! We are always here to help you",
+    helpTitle: "We are always here to help you!",
     helpAria: "Contact details",
     telephone: "Telephone:",
     whatsapp: "SMS / Whatsapp",
