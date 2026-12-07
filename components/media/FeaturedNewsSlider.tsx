@@ -113,7 +113,8 @@ function FeaturedSlide({ item, priority, readMore }: { item: NewsItem; priority:
           )}
 
           <div className="spacer-20"></div>
-          <div className="flex justify-end">
+          {/* button on the text's starting side: left in English, right in Arabic */}
+          <div className="flex justify-start">
             <Link href={item.href} className="relative z-10 btn btn-transparent font-bold text-[15px]! remPad">
               {item.ctaLabel ?? readMore}
               <ArrowIcon color="orange" />
