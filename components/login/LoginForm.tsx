@@ -5,13 +5,14 @@ import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { localizeHref } from "@/lib/i18n/config";
 import { ADMIN_PATH, DASHBOARD_PATH } from "@/lib/authCookies";
-import { Checkbox, Panel, PanelHeading, PasswordInput, PrimaryButton, TextInput } from "@/components/registration/ui";
+import { Input, PasswordField } from "@/components/registration/SignupForm";
 
 type LoginData = { identifier: string; password: string; remember: boolean };
 type LoginErrors = Partial<Record<"identifier" | "password" | "form", string>>;
 
 /**
- * Sign-in form — same panel, fields and buttons as the registration flow.
+ * Sign-in form — the same card, fields and button as "Create an EWA Account"
+ * (components/registration/SignupForm.tsx, styles .su-* in app/custom.css).
  * Signs in with Drupal through this site's /api/auth/login (username or e-mail + password).
  */
 export default function LoginForm({
@@ -70,59 +71,50 @@ export default function LoginForm({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[860px]">
-      <form ref={formRef} noValidate onSubmit={handleSubmit}>
-        <Panel bubbles="bottom">
-          <PanelHeading title={l.heading} subtitle={l.subheading} />
+    <form ref={formRef} className="su-card su-form" noValidate onSubmit={handleSubmit}>
+      <h2 className="su-title su-title--tight">{l.heading}</h2>
+      <p className="su-subtitle">{l.subheading}</p>
 
-          <div className="grid gap-4 md:gap-5">
-            <TextInput
-              label={l.identifier}
-              autoComplete="username"
-              value={data.identifier}
-              onChange={(e) => update("identifier", e.target.value)}
-              error={errors.identifier}
-            />
-            <PasswordInput
-              label={l.password}
-              value={data.password}
-              onChange={(v) => update("password", v)}
-              error={errors.password}
-              showLabel={l.showPassword}
-              hideLabel={l.hidePassword}
-            />
-          </div>
+      <Input
+        id="li-identifier"
+        label={l.identifier}
+        autoComplete="username"
+        value={data.identifier}
+        onChange={(e) => update("identifier", e.target.value)}
+        error={errors.identifier}
+      />
 
-          <div className="mt-5 md:mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Checkbox checked={data.remember} onChange={(v) => update("remember", v)}>
-              {l.remember}
-            </Checkbox>
-            <Link
-              href={forgotHref}
-              className="text-sm md:text-base text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]"
-            >
-              {l.forgot}
-            </Link>
-          </div>
+      <PasswordField
+        id="li-password"
+        label={l.password}
+        autoComplete="current-password"
+        value={data.password}
+        onChange={(v) => update("password", v)}
+        error={errors.password}
+        show={l.showPassword}
+        hide={l.hidePassword}
+      />
 
-          {errors.form && (
-            <p role="alert" className="mt-6 rounded-xl bg-white/60 px-4 py-3 text-sm md:text-base text-[#E2582B]">
-              {errors.form}
-            </p>
-          )}
+      <div className="su-row">
+        <label className="su-check">
+          <input type="checkbox" checked={data.remember} onChange={(e) => update("remember", e.target.checked)} />
+          <span>{l.remember}</span>
+        </label>
+        <Link href={forgotHref} className="su-link">
+          {l.forgot}
+        </Link>
+      </div>
 
-          <div className="mt-10 md:mt-12 flex flex-col items-center gap-5 md:gap-6">
-            <PrimaryButton disabled={submitting}>{submitting ? l.submitting : l.submit}</PrimaryButton>
-            <p className="text-base md:text-2xl text-[#0D7779] text-center">
-              {l.noAccount}{" "}
-              <Link href={registerHref} className="text-[#EE7A52] underline underline-offset-4 hover:text-[#E5683D]">
-                {l.register}
-              </Link>
-            </p>
-          </div>
-        </Panel>
-      </form>
-    </div>
+      {errors.form && <p className="su-error su-form-error" role="alert">{errors.form}</p>}
+
+      <button type="submit" className="su-submit" disabled={submitting} aria-busy={submitting || undefined}>
+        {submitting ? l.submitting : l.submit}
+      </button>
+
+      <p className="su-login su-login--ruled">
+        {l.noAccount} <Link href={registerHref}>{l.register}</Link>
+      </p>
+    </form>
   );
 }
 

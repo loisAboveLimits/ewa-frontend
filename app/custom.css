@@ -2724,3 +2724,28 @@ footer .footer-app strong { font-size: .8rem !important; font-weight: 700; lette
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(calc(-1 * var(--group-w,0px)),0,0)}
 }
+/* Sign in (components/login/LoginForm.tsx): the Create-your-Account card (.su-*) plus a
+   subtitle, the "Remember me / Forgot your password?" row and the ruled "no account" line */
+.su-title--tight { margin-bottom: .35em; }
+.su-subtitle { margin-bottom: 1.4em; color: #12403f; font-size: 15px !important; line-height: 1.45; }
+.su-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 2px 0 16px;
+}
+.su-check { display: inline-flex; align-items: center; gap: 8px; color: #12403f; font-size: 13px; cursor: pointer; }
+.su-check input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  accent-color: #0f7376;
+  cursor: pointer;
+}
+.su-check input:focus-visible { outline: 2px solid #0f7376; outline-offset: 2px; }
+.su-link { color: #12403f; font-size: 13px !important; text-decoration: underline; text-underline-offset: 2px; }
+.su-link:hover { color: #0f7376; }
+.su-login--ruled { margin-top: 22px; padding-top: 12px; border-top: 1.5px solid #18999b; }

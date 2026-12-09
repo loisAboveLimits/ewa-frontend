@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import LoginForm from "@/components/login/LoginForm";
 import PageBanner from "@/components/ui/PageBanner";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
@@ -18,14 +19,26 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
       {/*<!--banner-->*/}
       <PageBanner page="login" image="/imgs/banners/banner-programs.png" title={t.pages.login.title} subtitle={t.pages.login.desc} />
 
-      {/*<!--content-body-->*/}
-      <section id="content-body" className="relative -top-10 md:-top-15">
+      {/*<!--breadcrumbs-->*/}
+      <section className="breadcrumps">
+        <div className="spacer-20"></div>
+        <div className="container mx-auto h-full px-4">
+          <Breadcrumbs />
+        </div>
+        <div className="spacer-20"></div>
+      </section>
+
+      {/*<!--sign in: the same card as Create your Account (/join/registration)-->*/}
+      <section id="content-body">
+        <div className="spacer-40"></div>
 
         <div className="container mx-auto px-4">
-          <LoginForm registerHref="/join/registration" forgotHref="/forgot-password" redirectTo={redirectTo} />
+          <div className="su-single">
+            <LoginForm registerHref="/join/registration" forgotHref="/forgot-password" redirectTo={redirectTo} />
+          </div>
         </div>
 
-        <div className="spacer-40"></div>
+        <div className="spacer-80"></div>
       </section>
 
     </div>

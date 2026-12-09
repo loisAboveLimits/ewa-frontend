@@ -208,7 +208,7 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
   );
 }
 
-function Input({ id, label, error, ...rest }: { id: string; label: string; error?: string } & InputHTMLAttributes<HTMLInputElement>) {
+export function Input({ id, label, error, ...rest }: { id: string; label: string; error?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="su-field">
       <label htmlFor={id} className="su-label">{label}</label>
@@ -224,7 +224,7 @@ function Input({ id, label, error, ...rest }: { id: string; label: string; error
   );
 }
 
-function PasswordField({
+export function PasswordField({
   id,
   label,
   error,
