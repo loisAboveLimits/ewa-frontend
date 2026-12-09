@@ -2708,3 +2708,19 @@ footer .footer-app strong { font-size: .8rem !important; font-weight: 700; lette
   background: linear-gradient(180deg, rgba(238, 123, 82, 0.95), rgba(214, 96, 58, 0.85));
   border-color: rgba(255, 210, 190, 0.85);
 }
+
+/* Media center gallery ticker (components/media/GalleryTicker.tsx): a CSS marquee that moves one
+   image group per loop at a constant speed from the first frame and pauses on hover / focus /
+   while the lightbox is open. Runs left-to-right in both languages (photos only, no text). */
+.gallery-row{overflow:hidden;direction:ltr}
+.gallery-track{display:flex;width:max-content}
+.gallery-track.is-moving{animation:gallery-marquee var(--ticker-duration,60s) linear infinite;will-change:transform}
+.gallery-track.is-reverse.is-moving{animation-direction:reverse}
+.gallery-row:hover .gallery-track,
+.gallery-row:focus-within .gallery-track,
+.gallery-row.is-paused .gallery-track{animation-play-state:paused}
+.gallery-row.is-static{overflow-x:auto;scrollbar-width:thin}
+@keyframes gallery-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(calc(-1 * var(--group-w,0px)),0,0)}
+}

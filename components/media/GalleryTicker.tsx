@@ -1,19 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 import Image from "next/image";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperType } from "swiper";
-import { Autoplay } from "swiper/modules";
 import Lightbox from "./Lightbox";
 import { getGalleryRows, type GalleryImage } from "@/lib/gallery";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { fmt } from "@/lib/i18n/config";
 
-import "swiper/css";
-
-/** how many times each row's image group is repeated so the loop never shows a gap */
-const COPIES = 4;
+/** at least this many copies of each row's image group, so the loop never shows a gap */
+const COPIES = 3;
 
 type Props = {
   rows?: GalleryImage[][];
@@ -22,7 +17,7 @@ type Props = {
   className?: string;
 };
 
-export default function GalleryTicker({ rows: rowsProp, speed = 45, className = "" }: Props) {
+export default function GalleryTicker({ rows: rowsProp, speed = 18, className = "" }: Props) {
   const { locale, t } = useI18n();
   const rows = useMemo(() => rowsProp ?? getGalleryRows(locale), [rowsProp, locale]);
   const viewLarger = (alt: string) => fmt(t.media.viewLarger, { alt });
@@ -66,6 +61,13 @@ export default function GalleryTicker({ rows: rowsProp, speed = 45, className = 
 
 /* ------------------------------------------------------------------ */
 
+/**
+ * One ticker row: the row's photos repeated side by side, moved by a CSS animation by exactly one
+ * group's width per loop, so it never jumps. The speed (px/second) is turned into the animation's
+ * duration once the group's real width is known, so it runs at the same pace from the very first
+ * frame. It pauses while the pointer is over the row, a photo has keyboard focus, or the lightbox
+ * is open (styles: .gallery-row / .gallery-track in app/custom.css).
+ */
 function TickerRow({
   images,
   reverse,
@@ -83,90 +85,60 @@ function TickerRow({
   reduceMotion: boolean;
   onOpen: (index: number) => void;
 }) {
-  const swiperRef = useRef<SwiperType | null>(null);
-  const ready = useRef(false); // true once the speed has been worked out from a real width
-  const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  const rowRef = useRef<HTMLDivElement>(null);
+  const groupRef = useRef<HTMLUListElement>(null);
+  const [groupWidth, setGroupWidth] = useState(0); // 0 = not measured yet → no movement
+  const [copies, setCopies] = useState(COPIES);
 
-  // Each slide is a whole group of images, so every autoplay step moves the same distance.
-  // Swiper's `speed` is per slide, so derive it from the group width → constant px/second.
-  // Returns false while the slide has no width yet (page still laying out / hidden).
-  const syncSpeed = useCallback(
-    (s: SwiperType) => {
-      const slide = s.slides?.[0] as HTMLElement | undefined;
-      const width = slide?.offsetWidth ?? 0;
-      if (width < 50) return false;
-      s.params.speed = (width / pxPerSecond) * 1000;
-      return true;
-    },
-    [pxPerSecond]
-  );
-
-  // Don't let autoplay run until the real speed is known: before the layout is ready the width
-  // is 0, which gave a 1-second pass — the "fast at load" jump. Start once a width is measured.
+  // measure one group (its photos + the gap after it); enough copies to always fill the row
   useEffect(() => {
-    const s = swiperRef.current;
-    if (!s || reduceMotion || !s.autoplay) return;
-    s.autoplay.stop();
-    ready.current = false;
-
-    const tryStart = () => {
-      if (ready.current || !syncSpeed(s)) return;
-      ready.current = true;
-      if (!pausedRef.current) s.autoplay.start();
+    const row = rowRef.current;
+    const group = groupRef.current;
+    if (!row || !group) return;
+    const measure = () => {
+      const w = group.offsetWidth;
+      if (w < 50) return; // still laying out
+      setGroupWidth(w);
+      setCopies(Math.max(COPIES, Math.ceil(row.offsetWidth / w) + 2));
     };
-    tryStart();
-
-    // re-measure whenever the row changes size (images laid out, page revealed, window resized)
-    const observer = new ResizeObserver(() => {
-      if (ready.current) syncSpeed(s);
-      else tryStart();
-    });
-    const slide = s.slides?.[0];
-    if (slide) observer.observe(slide);
-    observer.observe(s.el);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(group);
+    observer.observe(row);
     return () => observer.disconnect();
-  }, [syncSpeed, reduceMotion]);
+  }, []);
 
-  // pause while the lightbox is open
-  useEffect(() => {
-    const s = swiperRef.current;
-    if (!s || reduceMotion || !s.autoplay || !ready.current) return;
-    if (paused) s.autoplay.stop();
-    else s.autoplay.start();
-  }, [paused, reduceMotion]);
+  const moving = !reduceMotion && groupWidth > 0;
+  const trackStyle = {
+    "--group-w": `${groupWidth}px`,
+    "--ticker-duration": `${(groupWidth / pxPerSecond).toFixed(2)}s`,
+  } as CSSProperties;
 
   return (
-    <Swiper
-      modules={[Autoplay]}
-      key={reduceMotion ? "static" : "ticker"}
-      slidesPerView="auto"
-      loop
-      speed={20000}
-      spaceBetween={12}
-      breakpoints={{ 640: { spaceBetween: 16 }, 1024: { spaceBetween: 24 } }}
-      allowTouchMove={reduceMotion}
-      autoplay={
-        reduceMotion ? false : { delay: 0, disableOnInteraction: false, reverseDirection: reverse }
-      }
-      onSwiper={(s) => {
-        swiperRef.current = s;
-        s.autoplay?.stop(); // started by the effect above once the speed is known
-      }}
-      className="w-full [&_.swiper-wrapper]:[transition-timing-function:linear!important]"
+    <div
+      ref={rowRef}
+      className={`gallery-row ${reduceMotion ? "is-static" : ""} ${paused ? "is-paused" : ""}`}
     >
-      {Array.from({ length: COPIES }, (_, copy) => (
-        <SwiperSlide key={copy} style={{ width: "auto" }} aria-hidden={copy > 0 ? true : undefined}>
-          <ul className="flex gap-3 sm:gap-4 lg:gap-6">
+      <div
+        className={`gallery-track ${moving ? "is-moving" : ""} ${reverse ? "is-reverse" : ""}`}
+        style={trackStyle}
+      >
+        {Array.from({ length: reduceMotion ? 1 : copies }, (_, copy) => (
+          <ul
+            key={copy}
+            ref={copy === 0 ? groupRef : undefined}
+            aria-hidden={copy > 0 ? true : undefined}
+            className="gallery-group flex shrink-0 gap-3 pe-3 sm:gap-4 sm:pe-4 lg:gap-6 lg:pe-6"
+          >
             {images.map((img, i) => (
               <li key={img.src + i} className="shrink-0">
                 <Thumb image={img} onClick={() => onOpen(i)} focusable={copy === 0} label={viewLarger(img.alt)} />
               </li>
             ))}
           </ul>
-        </SwiperSlide>
-      ))}
-    </Swiper>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -211,14 +183,16 @@ function Thumb({ image, onClick, focusable, label }: { image: GalleryImage; onCl
   );
 }
 
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
 function usePrefersReducedMotion() {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduce(mq.matches);
-    const onChange = () => setReduce(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-  return reduce;
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(REDUCED_MOTION);
+      mq.addEventListener("change", onChange);
+      return () => mq.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false // server render: assume motion is fine
+  );
 }

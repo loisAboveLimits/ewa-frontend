@@ -109,7 +109,7 @@ export default async function MediaCenter() {
         <div className="spacer-40"></div>
 
         {/* speed = pixels per second */}
-        <GalleryTicker speed={30} rows={galleryRows ?? undefined} />
+        <GalleryTicker speed={18} rows={galleryRows ?? undefined} />
 
          <div className="spacer-80"></div>
       </section>
