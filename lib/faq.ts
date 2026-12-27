@@ -10,8 +10,10 @@ export type FaqItem = {
   answer: string[];
   /** Bullet list under the paragraphs (e.g. the admission requirements). */
   list?: string[];
-  /** A link to another page of the site under the answer. */
-  link?: { page: PageKey; label: string };
+  /** Answer as HTML (questions from Drupal); shown instead of `answer` / `list`. */
+  html?: string;
+  /** A link under the answer: a page of the site (`page`), or an address from Drupal (`href`). */
+  link?: { page?: PageKey; href?: string; external?: boolean; label: string };
 };
 
 export type FaqContent = {

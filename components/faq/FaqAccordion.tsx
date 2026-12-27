@@ -44,21 +44,20 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
             <div id={panelId} role="region" aria-labelledby={buttonId} className="faq-panel" inert={!isOpen}>
               <div className="faq-panel-inner">
                 <div className="faq-answer">
-                  {item.answer.map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-                  {item.list && (
+                  {item.html ? (
+                    // from Drupal (content type "FAQ")
+                    <div className="faq-answer-html" dangerouslySetInnerHTML={{ __html: item.html }} />
+                  ) : (
+                    item.answer.map((p, i) => <p key={i}>{p}</p>)
+                  )}
+                  {!item.html && item.list && (
                     <ul>
                       {item.list.map((li, i) => (
                         <li key={i}>{li}</li>
                       ))}
                     </ul>
                   )}
-                  {item.link && (
-                    <Link href={pagePaths[item.link.page]} className="faq-link">
-                      {item.link.label}
-                    </Link>
-                  )}
+                  {item.link && <AnswerLink link={item.link} />}
                 </div>
               </div>
             </div>
@@ -66,5 +65,23 @@ export default function FaqAccordion({ items }: { items: FaqItem[] }) {
         );
       })}
     </div>
+  );
+}
+
+/** The link under an answer: a page of this site (in the visitor's language), or another website. */
+function AnswerLink({ link }: { link: NonNullable<FaqItem["link"]> }) {
+  const href = link.href ?? (link.page ? pagePaths[link.page] : "");
+  if (!href) return null;
+  if (link.external || /^https?:\/\//i.test(href)) {
+    return (
+      <a href={href} className="faq-link" target="_blank" rel="noopener noreferrer">
+        {link.label}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className="faq-link">
+      {link.label}
+    </Link>
   );
 }

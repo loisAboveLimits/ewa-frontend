@@ -5,12 +5,15 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import FaqAccordion from "@/components/faq/FaqAccordion";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import { getFaq } from "@/lib/faq";
+import { getDrupalFaq } from "@/lib/faqApi";
 import { assetBg } from "@/lib/assets";
 import { pagePaths } from "@/lib/pages";
 
 export const generateMetadata = () => pageMetadata("faq");
 
 /**
+ * Questions and answers: from Drupal (content type "FAQ", GET /api/faq/{lang}), else the built-in
+ * ones in lib/faq.ts. Page texts (title, intro, "Still have questions?") stay in lib/faq.ts.
  * Frequently Asked Questions — content in lib/faq.ts (English + Arabic).
  * Layout: banner, breadcrumbs, title + intro, then the questions with a "Still have questions?"
  * box beside them (under them on phones and tablets). Styles: .faq-* in app/custom.css.
@@ -18,17 +21,18 @@ export const generateMetadata = () => pageMetadata("faq");
 export default async function FaqPage() {
   const { locale, t } = await getI18n();
   const faq = getFaq(locale);
+  const items = (await getDrupalFaq(locale)) ?? faq.items;
 
   // Search engines can show the answers directly (schema.org FAQPage)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: faq.items.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: [...item.answer, ...(item.list ?? [])].join(" "),
+        text: item.html ? plainText(item.html) : [...item.answer, ...(item.list ?? [])].join(" "),
       },
     })),
   };
@@ -62,7 +66,7 @@ export default async function FaqPage() {
           <div className="spacer-40"></div>
 
           <div className="faq-layout">
-            <FaqAccordion items={faq.items} />
+            <FaqAccordion items={items} />
 
             {/* "Still have questions?" */}
             <aside className="faq-aside">
@@ -89,4 +93,18 @@ export default async function FaqPage() {
       />
     </div>
   );
+}
+
+/** Answer HTML as one line of plain text (for the search-engine data). */
+function plainText(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
 }

@@ -2749,3 +2749,6 @@ footer .footer-app strong { font-size: .8rem !important; font-weight: 700; lette
 .su-link { color: #12403f; font-size: 13px !important; text-decoration: underline; text-underline-offset: 2px; }
 .su-link:hover { color: #0f7376; }
 .su-login--ruled { margin-top: 22px; padding-top: 12px; border-top: 1.5px solid #18999b; }
+/* FAQ answers from Drupal (components/faq/FaqAccordion.tsx): links typed into the answer */
+.faq-answer-html a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.faq-answer-html > :first-child { margin-top: 0; }
