@@ -329,7 +329,7 @@ export const en = {
     email: "E-Mail:",
     messageTitle: "Send us a message",
     messageLead:
-      "Do you have a question? a concern? Feel free to contact us and we will get back to you as soon as possible.",
+      "We’re here to help. Whether you’re a prospective trainee, a partner company, or have a general inquiry, reach out and our team will get back to you as soon as possible.",
     newsletterTitle: "Subscribe to Our Newsletter",
     subscribe: "Subscribe",
     mapLabel: "EWA location map",

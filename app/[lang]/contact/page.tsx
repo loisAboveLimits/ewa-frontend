@@ -7,6 +7,7 @@ import Link from "@/components/i18n/Link";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import type { Localized } from "@/lib/i18n/config";
 import { pagePaths } from "@/lib/pages";
+import { workingHours } from "@/lib/workingHours";
 
 export const generateMetadata = () => pageMetadata("contact");
 
@@ -48,6 +49,7 @@ export default async function Contact() {
   const { locale, t } = await getI18n();
   const c = t.contact;
   const sp = sponsorsCopy[locale];
+  const hours = workingHours[locale];
 
   const contactItems = [
     { key: "phone", label: c.telephone, value: "+966 12 422 2322", href: "tel:+966124222322", icon: icons.phone },
@@ -106,6 +108,19 @@ export default async function Contact() {
                     </span>
                   </a>
                 ))}
+              </div>
+
+              {/* working hours (text in lib/workingHours.ts, shared with the footer) */}
+              <div className={styles.hours}>
+                <span className={styles.hoursTitle}>{hours.title}</span>
+                <span className={styles.hoursItem}>
+                  <svg className={styles.hoursIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+                  {hours.time}
+                </span>
+                <span className={styles.hoursItem}>
+                  <svg className={styles.hoursIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M8 3.5v4M16 3.5v4M4 10h16" /></svg>
+                  {hours.days}
+                </span>
               </div>
           </aside>
 

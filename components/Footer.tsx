@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getI18n } from "@/lib/i18n/server";
 import type { Localized } from "@/lib/i18n/config";
 import { assetBg } from "@/lib/assets";
+import { workingHours } from "@/lib/workingHours";
 import { getNavMenu, MENUS, type NavItem } from "@/lib/menus";
 
 import DrupalSection from "@/components/drupal/DrupalSection";
@@ -72,10 +73,8 @@ const APP_LINKS = {
 /** Store links open in a new tab; the "#" placeholders don't. */
 const newTab = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
-const hoursCopy: Localized<{ title: string; time: string; days: string }> = {
-  en: { title: "Working Hours", time: "7:30 AM to 4:00 PM", days: "Sunday to Thursday" },
-  ar: { title: "ساعات العمل", time: "من 7:30 صباحًا إلى 4:00 مساءً", days: "من الأحد إلى الخميس" },
-};
+// working hours text: lib/workingHours.ts (shared with the Contact page)
+const hoursCopy = workingHours;
 
 const appCopy: Localized<{ label: string; appStoreTop: string; playStoreTop: string }> = {
   en: { label: "Download the EWA app", appStoreTop: "Download on the", playStoreTop: "Get it on" },
