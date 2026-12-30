@@ -6,9 +6,9 @@ import Link from "@/components/i18n/Link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperType } from "swiper";
 import { A11y, Autoplay, EffectFade, Keyboard } from "swiper/modules";
-import { MAX_SLIDER_POSTS, type NewsItem } from "@/lib/news";
+import { formatNewsDate, MAX_SLIDER_POSTS, type NewsItem } from "@/lib/news";
 import { useI18n } from "@/components/i18n/I18nProvider";
-import { fmt } from "@/lib/i18n/config";
+import { fmt, type Locale } from "@/lib/i18n/config";
 import { ArrowIcon } from "@/components/ui/ArrowLink";
 
 import "swiper/css";
@@ -16,7 +16,7 @@ import "swiper/css/effect-fade";
 
 export default function FeaturedNewsSlider({ items: all }: { items: NewsItem[] }) {
   const items = all.slice(0, MAX_SLIDER_POSTS); // 5 slides at most
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [active, setActive] = useState(0);
   const multiple = items.length > 1;
@@ -46,7 +46,7 @@ export default function FeaturedNewsSlider({ items: all }: { items: NewsItem[] }
         >
           {items.map((item, i) => (
             <SwiperSlide key={item.id} className="h-full">
-              <FeaturedSlide item={item} priority={i === 0} readMore={t.common.readMore} />
+              <FeaturedSlide item={item} priority={i === 0} readMore={t.common.readMore} locale={locale} />
             </SwiperSlide>
           ))}
         </Swiper>
@@ -78,7 +78,7 @@ export default function FeaturedNewsSlider({ items: all }: { items: NewsItem[] }
   );
 }
 
-function FeaturedSlide({ item, priority, readMore }: { item: NewsItem; priority: boolean; readMore: string }) {
+function FeaturedSlide({ item, priority, readMore, locale }: { item: NewsItem; priority: boolean; readMore: string; locale: Locale }) {
   return (
     <article className="relative h-full w-full">
       <Image
@@ -108,6 +108,11 @@ function FeaturedSlide({ item, priority, readMore }: { item: NewsItem; priority:
           <h3 className="mt-1 text-2xl md:text-[28px] lg:text-[26px] xl:text-[30px] font-bold leading-tight">
             {item.title}
           </h3>
+          {item.date && (
+            <time dateTime={item.date} className="mt-2 block text-sm md:text-base text-white/90">
+              {formatNewsDate(item.date, locale)}
+            </time>
+          )}
           {item.excerpt && (
             <p className="mt-4 text-sm leading-snug text-white/95 line-clamp-4">{item.excerpt}</p>
           )}

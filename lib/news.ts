@@ -9,8 +9,9 @@ export type NewsItem = {
   category: string;
   title: string;
   excerpt?: string;
-  date: string; // ISO date, e.g. "2023-09-08"
-  /** publishing date (Drupal "Authored on") — differs from `date` for events */
+  /** ISO date, e.g. "2023-09-08" — the post's Date (Drupal field_date): shown and sorted by */
+  date: string;
+  /** publishing date (Drupal "Authored on") — not shown */
   published?: string;
   image: string;
   href: string;

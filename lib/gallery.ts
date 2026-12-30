@@ -6,6 +6,8 @@ export type GalleryImage = {
   src: string;
   alt: string;
   ratio: number;
+  /** Date (Drupal field_date) of the Media Center post the photo belongs to, ISO */
+  date?: string;
 };
 
 const rows: { src: string; ratio: number; alt: Localized<string> }[][] = [

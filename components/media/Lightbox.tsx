@@ -8,6 +8,7 @@ import type { Swiper as SwiperType } from "swiper";
 import { A11y, Keyboard } from "swiper/modules";
 import type { GalleryImage } from "@/lib/gallery";
 import { useI18n } from "@/components/i18n/I18nProvider";
+import { formatDate } from "@/lib/i18n/config";
 
 import "swiper/css";
 
@@ -18,7 +19,7 @@ type Props = {
 };
 
 export default function Lightbox({ images, startIndex, onClose }: Props) {
-  const { t, dir } = useI18n();
+  const { t, dir, locale } = useI18n();
   const [swiper, setSwiper] = useState<SwiperType | null>(null);
   const [current, setCurrent] = useState(startIndex);
   const [shown, setShown] = useState(false);
@@ -105,7 +106,14 @@ export default function Lightbox({ images, startIndex, onClose }: Props) {
 
       {/* bottom bar: caption, counter, close */}
       <div className="flex flex-col items-center gap-3 px-4 pb-5 md:gap-4 md:pb-8 text-white">
-        <p className="max-w-3xl text-center text-sm md:text-base text-white/85">{images[current]?.alt}</p>
+        <p className="max-w-3xl text-center text-sm md:text-base text-white/85">
+          {images[current]?.alt}
+          {images[current]?.date && (
+            <time dateTime={images[current].date} className="block mt-1 text-xs md:text-sm text-white/70">
+              {formatDate(images[current].date!, locale)}
+            </time>
+          )}
+        </p>
         <div className="flex items-center gap-4 md:gap-5">
           <span
             className="min-w-[64px] rounded-full bg-white/10 px-4 py-2 text-center text-sm md:text-base font-semibold tabular-nums ltr-text"

@@ -37,7 +37,7 @@ type Card = {
 
 /**
  * Media carousel (Community page). With `items` (Media Center posts from Drupal) each card shows
- * the category, title, publishing date, excerpt and a Read More link — the only link on the card.
+ * the category, title, Date (Drupal field_date), excerpt and a Read More link — the only link on the card.
  */
 export default function MediaCarousel({ items }: { items?: NewsItem[] }) {
   const { locale, t } = useI18n();
@@ -48,7 +48,8 @@ export default function MediaCarousel({ items }: { items?: NewsItem[] }) {
         image: item.image,
         title: item.title,
         category: item.category,
-        published: item.published ?? item.date,
+        // the post's Date (Drupal field_date)
+        published: item.date,
         excerpt: item.excerpt,
         href: item.href,
       }))
