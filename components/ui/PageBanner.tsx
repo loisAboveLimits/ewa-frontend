@@ -59,10 +59,12 @@ export default async function PageBanner({ page, align = "bottom", titleClassNam
             "banner-inner h-[30svh] min-h-[210px] md:min-h-[240px] lg:min-h-[276px]")
       }
     >
-      {/* background on its own layer so it can be mirrored in Arabic without flipping the text */}
+      {/* background on its own layer. A photo from Drupal (the page's Banner field) is never
+          mirrored in Arabic; only the built-in fallback pictures are (data-mirrored). */}
       <div
         aria-hidden
-        className="banner-bg absolute inset-0 bg-cover bg-center rtl:-scale-x-100"
+        className={`banner-bg absolute inset-0 bg-cover bg-center ${drupal.image ? "" : "rtl:-scale-x-100"}`}
+        data-mirrored={drupal.image ? undefined : ""}
         style={{ backgroundImage: `url('${image}')` }}
       />
       <div

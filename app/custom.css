@@ -1186,6 +1186,12 @@ section.banner:has(.home-hero-title) .banner-bg::after {
   background:
     linear-gradient(90deg, rgba(8, 52, 54, 0.5) 0%, rgba(8, 52, 54, 0.28) 38%, rgba(8, 52, 54, 0.06) 68%, rgba(8, 52, 54, 0) 100%);
 }
+/* Arabic, with a banner photo from Drupal (not mirrored): the shade goes on the right, where the
+   title is. The built-in pictures are still mirrored (data-mirrored), which already moves it. */
+[dir="rtl"] section.banner:has(.home-hero-title) .banner-bg:not([data-mirrored])::after {
+  background:
+    linear-gradient(270deg, rgba(8, 52, 54, 0.5) 0%, rgba(8, 52, 54, 0.28) 38%, rgba(8, 52, 54, 0.06) 68%, rgba(8, 52, 54, 0) 100%);
+}
 
 /* ------------------------------------------------------------------ */
 /* Programs page — filter counts and the filtering effect              */

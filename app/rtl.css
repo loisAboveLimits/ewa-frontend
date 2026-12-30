@@ -51,7 +51,10 @@ html[lang="ar"] body {
    Not flipped:
    - .rtl-flip images (they already mirror themselves)
    - logos and partner logos (their text would read backwards)
+   - photos uploaded in Drupal (image fields and galleries: news, events, gallery, programs, team,
+     awards, campus…) — real photos must not be mirrored. Their address has /sites/default/files/
+     (also URL-encoded inside next/image) or /drupal-files/ (the files proxy)
    - anything with class "no-flip" — add it to keep a picture as it is (e.g. images with text) */
-[dir="rtl"] img:is([src*=".jpg" i], [src*=".jpeg" i], [src*=".png" i], [src*=".svg" i], [src*=".bmp" i], [src*=".webp" i]):not(.rtl-flip, .no-flip, [src*="logos"], [src*="partners"]) {
+[dir="rtl"] img:is([src*=".jpg" i], [src*=".jpeg" i], [src*=".png" i], [src*=".svg" i], [src*=".bmp" i], [src*=".webp" i]):not(.rtl-flip, .no-flip, [src*="logos"], [src*="partners"], [src*="sites/default/files" i], [src*="sites%2Fdefault%2Ffiles" i], [src*="drupal-files" i]) {
   scale: -1 1;
 }
