@@ -14,7 +14,7 @@ const copy: Localized<{ banner: string; bannerSub: string; crumb: string; badge:
     badge: "Sponsors & partners",
     titleA: "Submit your company's",
     titleB: "technical staff needs",
-    intro: "Choose the specializations and the number of trainees you need. Our partnerships team will contact you to design the right training program for your company.",
+    intro: "Partner with EWA to build a qualified Saudi workforce for your business. We design and deliver training around your needs, from day one to employment.",
   },
   ar: {
     banner: "احتياج الشركات",
@@ -23,7 +23,7 @@ const copy: Localized<{ banner: string; bannerSub: string; crumb: string; badge:
     badge: "الرعاة والشركاء",
     titleA: "قدّم احتياج شركتك",
     titleB: "من الكوادر الفنية",
-    intro: "اختر التخصصات وعدد المتدربين المطلوبين، وسيتواصل معك فريق الشراكات لتصميم البرنامج التدريبي المناسب لشركتك.",
+    intro: "كن شريكاً لأكاديمية الطاقة والمياه في بناء كوادر سعودية مؤهلة لأعمالك. نصمم برامج تدريبية حسب احتياجك وننفذها، من اليوم الأول حتى التوظيف.",
   },
 };
 
