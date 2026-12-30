@@ -38,6 +38,8 @@ type Props = {
   subTitle?: ReactNode;
   /** Shown instead when Drupal has nothing (e.g. the current hard-coded section). */
   fallback?: ReactNode;
+  /** Changes the Drupal body HTML before it is shown (e.g. the footer puts in the current year). */
+  transform?: (html: string) => string;
   /** Extra content under the Drupal text (buttons, sliders…). */
   children?: ReactNode;
 };
@@ -67,6 +69,7 @@ export default function DrupalSection({
   title: customTitle,
   subTitle: customSubTitle,
   fallback,
+  transform,
   children,
 }: Props) {
   return (
@@ -74,7 +77,8 @@ export default function DrupalSection({
       {([row]) => {
         const title = showTitle ? inlineHtml(row.field_main_title) || inlineHtml(row.title) : "";
         const subTitle = showSubTitle ? inlineHtml(row.field_sub_title) : "";
-        const content = showContent ? drupalHtml(row.field_content).trim() : "";
+        const html = showContent ? drupalHtml(row.field_content).trim() : "";
+        const content = html && transform ? transform(html) : html;
         const hasTitle = showTitle && (customTitle != null || !!title);
         const hasSubTitle = showSubTitle && (customSubTitle != null || !!subTitle);
 

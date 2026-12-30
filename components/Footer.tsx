@@ -87,6 +87,12 @@ export default async function Footer() {
   const f = t.footer;
   const apps = appCopy[locale];
   const hours = hoursCopy[locale];
+  const year = String(new Date().getFullYear());
+  // copyright line from Drupal: the year after "©" (or a {year} placeholder) is always the current year
+  const currentYear = (html: string) =>
+    html
+      .replace(/(©|&copy;|&#169;)((?:\s|&nbsp;|<!--[\s\S]*?-->)*)\d{4}/gi, (_m, sign: string, between: string) => `${sign}${between}${year}`)
+      .replace(/\{year\}/gi, year);
   const drupalColumns = await getNavMenu(MENUS.footer, locale);
   const columns = drupalColumns.length ? drupalColumns : fallbackColumns(f);
 
@@ -236,6 +242,7 @@ export default async function Footer() {
           <DrupalSection 
             nid={79} 
             id="footer-copyright" 
+            transform={currentYear}
             showSubTitle={false} 
             showTitle={false}
             fallback={

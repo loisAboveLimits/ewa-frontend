@@ -2922,14 +2922,14 @@ footer .footer-hours-icon {
 }
 footer .footer-hours-icon svg { width: 20px; height: 20px; stroke-width: 1.6; }
 
+/* social icons on top, app store buttons under them (as before), at the far edge */
 footer .footer-follow {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
-  gap: .9rem 1.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9rem;
 }
-@media (min-width: 1024px) { footer .footer-follow { justify-content: flex-end; } }
+@media (min-width: 1024px) { footer .footer-follow { align-items: flex-end; } }
 footer .footer-follow .social-media,
 footer .footer-follow .footer-apps {
   margin-top: 0;
