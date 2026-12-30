@@ -72,6 +72,11 @@ const APP_LINKS = {
 /** Store links open in a new tab; the "#" placeholders don't. */
 const newTab = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
+const hoursCopy: Localized<{ title: string; time: string; days: string }> = {
+  en: { title: "Working Hours", time: "7:30 AM to 4:00 PM", days: "Sunday to Thursday" },
+  ar: { title: "ساعات العمل", time: "من 7:30 صباحًا إلى 4:00 مساءً", days: "من الأحد إلى الخميس" },
+};
+
 const appCopy: Localized<{ label: string; appStoreTop: string; playStoreTop: string }> = {
   en: { label: "Download the EWA app", appStoreTop: "Download on the", playStoreTop: "Get it on" },
   ar: { label: "حمّل تطبيق الأكاديمية", appStoreTop: "حمّله من", playStoreTop: "احصل عليه من" },
@@ -81,6 +86,7 @@ export default async function Footer() {
   const { locale, t } = await getI18n();
   const f = t.footer;
   const apps = appCopy[locale];
+  const hours = hoursCopy[locale];
   const drupalColumns = await getNavMenu(MENUS.footer, locale);
   const columns = drupalColumns.length ? drupalColumns : fallbackColumns(f);
 
@@ -89,7 +95,7 @@ export default async function Footer() {
       className="text-white bg-bottom-right bg-no-repeat"
       style={{ backgroundImage: assetBg("footer-bg.png", locale) }}
     >
-      <div className="spacer-80"></div>
+      <div className="spacer-40"></div>
 
       <div className="container mx-auto px-6 lg:px-4">
         {/* brand block about a third wide, the 4 link columns share the rest (Figma) */}
@@ -138,8 +144,53 @@ export default async function Footer() {
 
              />
 
-            <div className="spacer-20"></div>
+            {/* working hours (with the contact lines; text in hoursCopy above) */}
+            <div className="footer-hours">
+              <p className="footer-hours-title">{hours.title}</p>
+              <ul className="list-none">
+                <li>
+                  <span className="footer-hours-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+                  </span>
+                  <span>{hours.time}</span>
+                </li>
+                <li>
+                  <span className="footer-hours-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2" /><path d="M8 3.5v4M16 3.5v4M4 10h16" /></svg>
+                  </span>
+                  <span>{hours.days}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
 
+          {/* Link columns: 2 per row on phones, 4 from tablets up */}
+          <div className="flex flex-col gap-8 lg:py-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+            {columns.map((col) => (
+              <div key={col.key} className="footer-column">
+                <h3 className="mb-3 text-[18px]! xl:text-[20px]! font-semibold leading-tight! xl:whitespace-nowrap">
+                  {/* a heading that points somewhere real becomes a link */}
+                  {col.href && col.href !== "#" && col.children.length === 0 ? (
+                    <FooterLink item={col} />
+                  ) : (
+                    col.label
+                  )}
+                </h3>
+                {col.children.length > 0 && (
+                  <ul className="space-y-0.5">
+                    {col.children.map((link) => (
+                      <li key={link.key}>
+                        <FooterLink item={link} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+          {/* social icons + app store buttons: one row under the link columns, at the far edge */}
+          <div className="footer-follow">
             <DrupalSection 
               nid={78} 
               id="footer-social-media" 
@@ -177,33 +228,7 @@ export default async function Footer() {
                 <span><small>{apps.playStoreTop}</small><strong>Play Store</strong></span>
               </a>
             </div>
-
-
           </div>
-
-          {/* Link columns: 2 per row on phones, 4 from tablets up */}
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:py-8">
-            {columns.map((col) => (
-              <div key={col.key} className="footer-column">
-                <h3 className="mb-3 text-[18px]! xl:text-[20px]! font-semibold leading-tight! xl:whitespace-nowrap">
-                  {/* a heading that points somewhere real becomes a link */}
-                  {col.href && col.href !== "#" && col.children.length === 0 ? (
-                    <FooterLink item={col} />
-                  ) : (
-                    col.label
-                  )}
-                </h3>
-                {col.children.length > 0 && (
-                  <ul className="space-y-0.5">
-                    {col.children.map((link) => (
-                      <li key={link.key}>
-                        <FooterLink item={link} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
           </div>
 
         </div>
