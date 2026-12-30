@@ -2781,3 +2781,110 @@ footer .footer-app strong { font-size: .8rem !important; font-weight: 700; lette
 .policy-html h3 { margin-top: 2rem; font-size: 1.2rem; line-height: 1.35; font-weight: 600; color: #0D7779; scroll-margin-top: 8rem; }
 @media (min-width: 768px) { .policy-html h3 { font-size: 1.35rem; } }
 .policy-html > h3:first-child { margin-top: 0; }
+
+/* ------------------------------------------------------------------ */
+/* Cookie banner (components/CookieBanner.tsx): slides up at the bottom */
+/* of every page; the three buttons look the same (equal visibility).   */
+/* ------------------------------------------------------------------ */
+.ck-banner {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60; /* above the page and header, under the photo lightbox (z-100) */
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom));
+  pointer-events: none;
+  animation: ck-up .5s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: .6s;
+}
+html[data-loading] .ck-banner { visibility: hidden; }
+.ck-card {
+  pointer-events: auto;
+  margin-inline: auto;
+  max-width: 1120px;
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 18px;
+  border-start-end-radius: 44px;
+  background: #0D7779;
+  color: #fff;
+  box-shadow: 0 -6px 30px -10px rgba(0, 40, 42, .45);
+  max-height: calc(100svh - 24px);
+  overflow-y: auto;
+}
+@media (min-width: 768px) {
+  .ck-banner { padding: 0 20px calc(20px + env(safe-area-inset-bottom)); }
+  .ck-card { padding: 24px 32px; border-start-end-radius: 60px; }
+}
+@media (min-width: 1024px) {
+  .ck-banner[data-view="main"] .ck-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 32px; }
+  .ck-banner[data-view="main"] .ck-actions { flex-direction: column; min-width: 230px; }
+}
+.ck-title { color: #fff; font-weight: 700; font-size: 18px !important; line-height: 1.3; outline: none; }
+@media (min-width: 768px) { .ck-title { font-size: 21px !important; } }
+.ck-text { margin-top: 6px; color: #fff; font-size: 14px !important; line-height: 1.55; }
+@media (min-width: 768px) { .ck-text { font-size: 15px !important; } }
+.ck-link { color: #fff !important; font-size: inherit !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.ck-link:hover { color: #FFD7C7 !important; }
+.ck-actions { display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 640px) { .ck-actions { flex-direction: row; flex-wrap: wrap; } .ck-actions .ck-btn { flex: 1 1 0; } }
+.ck-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: #fff;
+  color: #0D7779 !important;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.ck-btn:hover { background: #E6F5F4; }
+.ck-btn:focus-visible, .ck-switch:focus-visible { outline: 3px solid #EE7A52; outline-offset: 2px; }
+.ck-options { margin-top: 14px; display: grid; gap: 10px; }
+.ck-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .1);
+}
+.ck-option label { display: grid; gap: 2px; cursor: pointer; }
+.ck-option-name { display: block; color: #fff; font-weight: 700; font-size: 15px !important; }
+.ck-option-text { display: block; color: #fff; opacity: .9; font-size: 13px !important; line-height: 1.45; }
+.ck-always { flex-shrink: 0; font-size: 13px; font-weight: 600; color: #fff; opacity: .9; white-space: nowrap; }
+/* on / off switch */
+.ck-switch {
+  appearance: none;
+  flex-shrink: 0;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .35);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.ck-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate .2s ease;
+}
+.ck-switch:checked { background: #EE7A52; }
+.ck-switch:checked::after { translate: 20px 0; }
+[dir="rtl"] .ck-switch:checked::after { translate: -20px 0; }
+@keyframes ck-up { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ck-banner { animation: none; }
+  .ck-btn, .ck-switch, .ck-switch::after { transition: none; }
+}

@@ -13,6 +13,7 @@ import Preloader from "@/components/preloader/Preloader";
 import CountUp from "@/components/ui/CountUp";
 import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import LocoReveal from "@/components/ui/LocoReveal";
+import CookieBanner from "@/components/CookieBanner";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import { dirOf } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
@@ -108,6 +109,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {children}
 
          <Footer />
+
+          {/* cookie banner at the bottom of every page until the visitor chooses (PDPL) */}
+          <CookieBanner />
 
           {/* counts numbers up when they scroll into view (.counter, [data-counter], #glance h4) */}
           <CountUp />
