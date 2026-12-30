@@ -1,5 +1,5 @@
 import { absoluteUrl, drupalHtml } from "@/lib/drupal";
-import { awardImages, type Award } from "@/lib/awards";
+import { AWARD_PLACEHOLDER, type Award } from "@/lib/awards";
 import { intlLocale, type Locale } from "@/lib/i18n/config";
 
 /** One item of GET /api/awards/{langcode} (Drupal module "ewa_content_api", content type "awards"). */
@@ -37,7 +37,7 @@ export async function getDrupalAwards(locale: Locale): Promise<Award[] | null> {
     const rows: AwardJson[] = await res.json();
     if (!Array.isArray(rows) || !rows.length) return null;
 
-    return rows.map((a, i) => {
+    return rows.map((a) => {
       const iso = a.date || a.published || "";
       const html = a.content || (a.excerpt ? `<p>${a.excerpt}</p>` : "");
       return {
@@ -45,7 +45,8 @@ export async function getDrupalAwards(locale: Locale): Promise<Award[] | null> {
         date: iso ? monthYear(iso, locale) : "",
         dateTime: iso || undefined,
         title: a.main_title || a.title,
-        image: a.image?.image ? absoluteUrl(a.image.image) : awardImages[i % awardImages.length],
+        // no image in Drupal → a neutral placeholder (never a photo of another award)
+        image: a.image?.image ? absoluteUrl(a.image.image) : AWARD_PLACEHOLDER,
         body: null,
         html: drupalHtml(html),
       };

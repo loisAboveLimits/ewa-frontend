@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice">
+  <!-- Neutral placeholder for awards without an image in Drupal -->
+  <rect width="600" height="800" fill="#E6F4F4"/>
+  <g fill="none" stroke="#13999C" stroke-opacity="0.35" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M250 300 L225 220 M350 300 L375 220 M225 220 H375"/>
+    <circle cx="300" cy="420" r="105"/>
+    <circle cx="300" cy="420" r="62"/>
+    <path d="M300 385 l11 22 24 3.5 -17.5 17 4 24 -21.5 -11.3 -21.5 11.3 4 -24 -17.5 -17 24 -3.5 z" stroke-width="7"/>
+  </g>
+</svg>

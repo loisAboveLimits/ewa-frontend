@@ -136,5 +136,5 @@ const copy: Localized<Record<AwardId, AwardCopy>> = {
 
 export const getAwards = (locale: Locale): Award[] => base.map((a) => ({ ...a, ...copy[locale][a.id] }));
 
-/** Built-in photos, used for Drupal awards that have no image. */
-export const awardImages = base.map((a) => a.image);
+/** Neutral placeholder (light teal panel, medal outline) for Drupal awards that have no image. */
+export const AWARD_PLACEHOLDER = "/imgs/awards/award-placeholder.svg";
