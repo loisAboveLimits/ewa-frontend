@@ -8,7 +8,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  type MotionValue,
 } from "motion/react";
 import { getAwards, type Award } from "@/lib/awards";
 import { useI18n } from "@/components/i18n/I18nProvider";
@@ -53,8 +52,9 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
     offset: [`start ${PIN_TOP / 100}`, `end ${(PIN_TOP + PIN_H) / 100}`],
   });
 
-  // Spring smoothing gives the soft, weighted glide from the reference
-  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.6 });
+  // Spring smoothing: a light glide that settles quickly once scrolling stops
+  // (was stiffness 120 / damping 28 / mass 0.6, which kept moving for a while after scrolling)
+  const progress = useSpring(scrollYProgress, { stiffness: 320, damping: 40, mass: 0.35, restDelta: 0.001 });
   const position = useTransform(progress, (v) => v * last); // 0 … last
   const columnY = useTransform(position, (p) => `${-p * STEP}vh`);
 
@@ -117,7 +117,7 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
               style={{ y: columnY, top: `calc(50% - ${IMG_H / 2}vh)` }}
             >
               {awards.map((a, i) => (
-                <ColumnImage key={a.id} award={a} index={i} position={position} />
+                <ColumnImage key={a.id} award={a} active={i === active} />
               ))}
             </motion.div>
           </div>
@@ -129,7 +129,7 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
                 key={active}
                 className="absolute inset-0 flex text-sm leading-relaxed text-neutral-500 [&_b]:font-semibold [&_b]:text-neutral-700 fnt-green"
                 initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.7, delay: 0.12, ease } }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, delay: 0.04, ease } }}
                 exit={{ opacity: 0, y: -24, filter: "blur(6px)", transition: { duration: 0.4, ease } }}
               >
                 {item.html ? (
@@ -179,25 +179,15 @@ function PinnedHistory({ awards, label, skipLabel }: { awards: Award[]; label: s
   );
 }
 
-/** One photo in the column: full colour when centred, dimmed greyscale as it moves away. */
-function ColumnImage({
-  award,
-  index,
-  position,
-}: {
-  award: Award;
-  index: number;
-  position: MotionValue<number>;
-}) {
-  const distance = useTransform(position, (p) => Math.min(1, Math.abs(p - index)));
-  const filter = useTransform(distance, (d) => `grayscale(${d}) brightness(${1 + d * 0.08})`);
-  const opacity = useTransform(distance, [0, 1], [1, 0.3]);
-  const scale = useTransform(distance, [0, 1], [1, 0.92]);
-
+/**
+ * One photo in the column: the active award is fully visible, the others are faded.
+ * A plain CSS fade when the active award changes — nothing is recalculated while scrolling.
+ */
+function ColumnImage({ award, active }: { award: Award; active: boolean }) {
   return (
-    <motion.figure
-      className="overflow-hidden"
-      style={{ height: `${IMG_H}vh`, marginBottom: `${GAP}vh`, filter, opacity, scale }}
+    <figure
+      className={`overflow-hidden transition-opacity duration-300 ease-out motion-reduce:transition-none ${active ? "opacity-100" : "opacity-35"}`}
+      style={{ height: `${IMG_H}vh`, marginBottom: `${GAP}vh` }}
     >
       <img
         src={award.image}
@@ -205,7 +195,7 @@ function ColumnImage({
         draggable={false}
         className="h-full w-full object-cover box"
       />
-    </motion.figure>
+    </figure>
   );
 }
 
