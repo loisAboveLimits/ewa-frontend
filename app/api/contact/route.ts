@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n/config";
+import { consentData, parseConsents } from "@/lib/consent";
 
 /**
  * Contact forms → Drupal webform "ewa_contact_us" (ewa_content_api: /api/webform/{id}).
  *
  * GET  /api/contact?lang=ar  → { options } (the webform's select options; the forms no longer use them)
- * POST /api/contact          { fname, lname, email, phone, message, lang, page, website }
+ * POST /api/contact          { fname, lname, email, phone, message, consents, lang, page, website }
+ *   consents: { terms, privacy, marketing } — Terms and Privacy must be ticked (400 fields.consent_*)
  * The Sponsorship select was removed: sponsors use the Company Needs form at /sponsors.
  *   201 { ok } · 400 { error: "invalid", fields } · 403 closed · 429 too_many · 503 unavailable
  */
@@ -59,6 +61,12 @@ export async function POST(request: NextRequest) {
     const value = body[name];
     if (typeof value === "string") data[key] = value.trim().slice(0, 5000);
   }
+  // consent checkboxes: Terms + Privacy required; the record is saved with the submission
+  const consent = consentData(parseConsents(body.consents), "contact", isLocale(body.lang) ? body.lang : "en");
+  if (consent.missing.length) {
+    return NextResponse.json({ error: "invalid", fields: Object.fromEntries(consent.missing.map((k) => [k, "required"])) }, { status: 400 });
+  }
+  Object.assign(data, consent.data);
 
   try {
     const res = await fetch(`${base()}/api/webform/${WEBFORM}?_format=json`, {
@@ -79,7 +87,8 @@ export async function POST(request: NextRequest) {
     if (res.ok) return NextResponse.json({ ok: true }, { status: 201 });
     if (res.status === 400 && result.fields) {
       // Drupal's element keys → this site's field names
-      const fields: Partial<Record<FieldName, string>> = {};
+      const fields: Partial<Record<FieldName | "consent_terms" | "consent_privacy", string>> = {};
+      for (const key of ["consent_terms", "consent_privacy"] as const) if (result.fields[key]) fields[key] = result.fields[key];
       for (const [name, key] of Object.entries(FIELDS) as [FieldName, string][]) {
         if (result.fields[key]) fields[name] = result.fields[key];
       }

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n/config";
+import { consentData, parseConsents } from "@/lib/consent";
 
 /**
  * Career applications → Drupal webform "ewa_careers" (ewa_content_api: /api/webform/{id}).
@@ -10,7 +11,7 @@ import { isLocale } from "@/lib/i18n/config";
  *     the file element may be keyed "cv" or "resume" (or be the webform's only file element)
  * POST /api/careers/apply   multipart form data:
  *   careerId (career node id), name, email, phone (5XXXXXXXX), experience, message, cv (file),
- *   lang, page, website (spam trap)
+ *   lang, page, website (spam trap), consents (JSON { terms, privacy, marketing } — Terms + Privacy required)
  *   201 { ok } · 400 { error: "invalid", fields } · 403 closed · 429 too_many · 503 unavailable
  * Drupal fills in "position" from the career's Main Title.
  */
@@ -103,6 +104,16 @@ export async function POST(request: NextRequest) {
     years_of_experience: text("experience"),
     cover_letter: text("message"),
   };
+  // consent checkboxes: Terms + Privacy required; the record is saved with the submission
+  let rawConsents: unknown = null;
+  try {
+    rawConsents = JSON.parse(text("consents") || "null");
+  } catch {}
+  const consent = consentData(parseConsents(rawConsents), "careers", isLocale(lang) ? lang : "en");
+  if (consent.missing.length) {
+    return NextResponse.json({ error: "invalid", fields: Object.fromEntries(consent.missing.map((k) => [k, "required"])) }, { status: 400 });
+  }
+  Object.assign(data, consent.data);
 
   const files: Record<string, { name: string; data: string }> = {};
   const cv = form.get("cv");

@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import type { Locale, Localized } from "@/lib/i18n/config";
 import { Checkbox, Panel, PanelHeading, PhoneInput, PrimaryButton, SelectInput, TextInput } from "@/components/registration/ui";
+import ConsentFields from "@/components/consent/ConsentFields";
+import { consentCopy, consentErrors, noConsents, type ConsentErrors, type ConsentKey, type Consents } from "@/lib/consent";
 
 /* Same field look as the login / registration forms (components/registration/ui.tsx) */
 const fieldBase =
@@ -150,6 +152,12 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
+  const [consents, setConsents] = useState<Consents>(noConsents);
+  const [consentErrs, setConsentErrs] = useState<ConsentErrors>({});
+  const setConsent = (key: ConsentKey, checked: boolean) => {
+    setConsents((p) => ({ ...p, [key]: checked }));
+    if (key !== "marketing") setConsentErrs((p) => ({ ...p, [key]: undefined }));
+  };
   const formRef = useRef<HTMLFormElement>(null);
   const pathname = usePathname();
 
@@ -199,7 +207,9 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const found = validate();
-    if (Object.keys(found).length) {
+    const missing = consentErrors(consents, consentCopy[locale as Locale].required);
+    setConsentErrs(missing);
+    if (Object.keys(found).length || Object.keys(missing).length) {
       setErrors(found);
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
       return;
@@ -217,6 +227,7 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
       body.append("lang", locale);
       body.append("page", pathname);
       body.append("website", honeypot);
+      body.append("consents", JSON.stringify(consents));
       const res = await fetch("/api/careers/apply", { method: "POST", body });
       if (res.ok) return setSent(true);
       const result: { error?: string; fields?: Record<string, string> } = await res.json().catch(() => ({}));
@@ -224,7 +235,11 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
         // our own wording for each field; Drupal's message when we have none
         const found: Errors = { form: c.errors.invalid };
         for (const [key, message] of Object.entries(result.fields)) {
-          if (key === "careerId") found.form = c.errors.careerId;
+          if (key === "consent_terms" || key === "consent_privacy") {
+            const which = key === "consent_terms" ? "terms" : "privacy";
+            setConsentErrs((p) => ({ ...p, [which]: consentCopy[locale as Locale].required }));
+          }
+          else if (key === "careerId") found.form = c.errors.careerId;
           else if (key === "cv") found.cv = message === "size" ? c.errors.cvSize : message === "type" ? c.errors.cvType : message || c.errors.cvType;
           else if (key in data) found[key as Field] = c.errors[key as Field] || message;
         }
@@ -289,6 +304,7 @@ export default function CareerApplicationForm({ careerId }: { careerId: string; 
             <Checkbox checked={data.consent} onChange={(v) => update("consent", v)} error={errors.consent}>
               {c.consent}
             </Checkbox>
+            <ConsentFields className="mt-3" value={consents} onChange={setConsent} errors={consentErrs} />
           </div>
 
           {errors.form && (

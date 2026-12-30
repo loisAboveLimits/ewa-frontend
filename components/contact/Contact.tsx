@@ -5,18 +5,22 @@ import Image from "next/image";
 import styles from "./Contact.module.css";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { useContactForm } from "@/components/contact/useContactForm";
+import ConsentFields from "@/components/consent/ConsentFields";
+import ThankYouDialog from "@/components/ui/ThankYouDialog";
 
 export default function ContactForm() {
   const { t } = useI18n();
   const f = t.contact.form;
 
-  const { values: formData, errors, status, sending, handleChange, handleSubmit, honeypotProps } = useContactForm();
+  const { values: formData, errors, status, sending, handleChange, handleSubmit, honeypotProps, consents, consentErrors, setConsent, thanks, thanksMessage, closeThanks } = useContactForm();
   const err = (name: keyof typeof errors) =>
     errors[name] ? <p id={`cf-${name}-err`} role="alert" className="mt-1 px-1 text-sm text-[#E2582B]">{errors[name]}</p> : null;
   const invalid = (name: keyof typeof errors) =>
     errors[name] ? { "aria-invalid": true, "aria-describedby": `cf-${name}-err` } : {};
 
   return (
+    <>
+    <ThankYouDialog open={thanks} message={thanksMessage} onClose={closeThanks} />
     <form onSubmit={handleSubmit} className={`${styles.form} relative`}>
       {/* spam trap — hidden from people, bots fill it in */}
       <div className="absolute -start-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -68,13 +72,16 @@ export default function ContactForm() {
           {err("message")}
         </div>
 
-        {/* result of sending */}
+        {/* consent checkboxes (Terms and Privacy required, marketing optional) */}
+        <ConsentFields className="md:col-span-2" value={consents} onChange={setConsent} errors={consentErrors} />
+
+        {/* errors of sending (a sent message opens the "thank you" pop-up) */}
         <p
-          role={status.kind === "error" ? "alert" : "status"}
+          role="alert"
           aria-live="polite"
-          className={`md:col-span-2 rounded-lg px-4 py-3 text-[15px]! ${status.kind === "idle" || status.kind === "sending" ? "sr-only" : ""} ${status.kind === "error" ? "bg-[#fdeee8] text-[#E2582B]" : "bg-[#e6f5f5] text-[#0D7779] font-semibold"}`}
+          className={`md:col-span-2 rounded-lg px-4 py-3 text-[15px]! ${status.kind === "error" ? "bg-[#fdeee8] text-[#E2582B]" : "sr-only"}`}
         >
-          {status.kind === "sent" || status.kind === "error" ? status.message : ""}
+          {status.kind === "error" ? status.message : ""}
         </p>
 
         {/* Submit */}
@@ -87,6 +94,7 @@ export default function ContactForm() {
 
       </div>
     </form>
+    </>
   );
 }
 

@@ -1,11 +1,19 @@
 "use client";
 
 import { useId, useMemo, useRef, useState, type FormEvent } from "react";
-import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { Checkbox, DateInput, Panel, PhoneInput, SelectInput, TextInput } from "@/components/registration/ui";
 import { COHORT, SECTORS, SPECIALIZATIONS } from "@/lib/companyNeeds";
 import { fmt, type Localized } from "@/lib/i18n/config";
+import ConsentFields from "@/components/consent/ConsentFields";
+import ThankYouDialog from "@/components/ui/ThankYouDialog";
+import { consentCopy, consentErrors, noConsents, type ConsentErrors, type ConsentKey, type Consents } from "@/lib/consent";
+
+/** "thank you" pop-up after a request was sent */
+const thanksText: Localized<string> = {
+  en: "Thank you for your interest in partnering with Energy & Water Academy. Our partnerships team will contact you shortly.",
+  ar: "شكرًا لاهتمامك بالشراكة مع أكاديمية الطاقة والمياه. سيتواصل معك فريق الشراكات قريبًا.",
+};
 
 type Picked = { key: string; men: number; women: number };
 type Values = {
@@ -123,7 +131,13 @@ export default function CompanyNeedsForm() {
   const [picked, setPicked] = useState<Picked[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(false);
+  const [thanks, setThanks] = useState(false);
+  const [consents, setConsents] = useState<Consents>(noConsents);
+  const [consentErrs, setConsentErrs] = useState<ConsentErrors>({});
+  const setConsent = (key: ConsentKey, checked: boolean) => {
+    setConsents((p) => ({ ...p, [key]: checked }));
+    if (key !== "marketing") setConsentErrs((p) => ({ ...p, [key]: undefined }));
+  };
   const [website, setWebsite] = useState("");
   const formRef = useRef<HTMLFormElement>(null);
   const notesId = useId();
@@ -160,7 +174,9 @@ export default function CompanyNeedsForm() {
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     const found = validate();
-    if (Object.keys(found).length) {
+    const missing = consentErrors(consents, consentCopy[locale].required);
+    setConsentErrs(missing);
+    if (Object.keys(found).length || Object.keys(missing).length) {
       setErrors({ ...found, form: c.errors.check });
       requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true'], .cn-pick[aria-invalid='true']")?.focus());
       return;
@@ -170,17 +186,27 @@ export default function CompanyNeedsForm() {
       const res = await fetch("/api/company-needs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, specializations: picked.filter((p) => p.men + p.women > 0), lang: locale, website }),
+        body: JSON.stringify({ ...values, specializations: picked.filter((p) => p.men + p.women > 0), consents, lang: locale, website }),
       });
       if (res.ok) {
-        setDone(true);
-        window.scrollTo({ top: formRef.current ? formRef.current.getBoundingClientRect().top + window.scrollY - 140 : 0, behavior: "smooth" });
+        // "thank you" pop-up; the form starts again empty underneath
+        setValues(empty);
+        setPicked([]);
+        setConsents(noConsents);
+        setErrors({});
+        setSending(false);
+        setThanks(true);
         return;
       }
       const result = await res.json().catch(() => ({}));
       if (res.status === 400 && result.fields) {
         const fieldErrors: Errors = {};
-        for (const key of Object.keys(result.fields as Record<string, string>)) {
+        const fieldKeys = Object.keys(result.fields as Record<string, string>);
+        setConsentErrs({
+          terms: fieldKeys.includes("consent_terms") ? consentCopy[locale].required : undefined,
+          privacy: fieldKeys.includes("consent_privacy") ? consentCopy[locale].required : undefined,
+        });
+        for (const key of fieldKeys.filter((k) => !k.startsWith("consent_"))) {
           fieldErrors[key as keyof Errors] = key === "specializations" ? c.errors.specializations : key === "mobile" ? c.errors.mobile : key === "email" ? c.errors.email : key === "consent" ? c.errors.consent : c.errors.required;
         }
         setErrors({ ...fieldErrors, form: c.errors.check });
@@ -196,29 +222,12 @@ export default function CompanyNeedsForm() {
 
   const summary = { c, totals, count: picked.length };
 
-  if (done) {
-    return (
-      <Panel bubbles="bottom" className="cn-done">
-        <div role="status" className="flex flex-col items-center text-center">
-          <span aria-hidden className="app-message-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9.5" /><path d="m7.5 12.5 3 3 6-6.5" /></svg>
-          </span>
-          <h2 className="mt-6 text-2xl md:text-4xl font-bold text-[#0D7779]">{c.doneTitle}</h2>
-          <p className="mt-4 max-w-[40rem] text-base md:text-xl leading-relaxed text-[#0D7779]">{c.doneText}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <button type="button" className="sponsors-cta cn-btn" onClick={() => { setValues(empty); setPicked([]); setDone(false); setSending(false); }}>{c.doneAgain}</button>
-            <Link href="/" className="cn-link">{c.doneHome}</Link>
-          </div>
-        </div>
-      </Panel>
-    );
-  }
-
   const two = COHORT * 2;
   const three = COHORT * 3;
 
   return (
     <div className="cn-layout">
+      <ThankYouDialog open={thanks} message={thanksText[locale]} onClose={() => setThanks(false)} />
       <form ref={formRef} onSubmit={submit} noValidate className="cn-form">
         {/* steps */}
         <ol className="cn-steps" aria-hidden>
@@ -328,6 +337,7 @@ export default function CompanyNeedsForm() {
 
           <div className="mt-8">
             <Checkbox checked={values.consent} onChange={(v) => set("consent", v)} error={errors.consent}>{c.consent}</Checkbox>
+            <ConsentFields className="mt-3" value={consents} onChange={setConsent} errors={consentErrs} />
           </div>
           {errors.form && <p role="alert" className="cn-error mt-5">{errors.form}</p>}
           <div className="mt-6">

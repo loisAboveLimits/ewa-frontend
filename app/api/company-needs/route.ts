@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n/config";
+import { consentData, parseConsents } from "@/lib/consent";
 import { SECTORS, SPECIALIZATIONS } from "@/lib/companyNeeds";
 
 /**
@@ -43,6 +44,12 @@ export async function POST(request: NextRequest) {
       .map((s: { key: string; men: number; women: number }) => ({ key: s.key, men: Math.max(0, Math.floor(Number(s.men) || 0)), women: Math.max(0, Math.floor(Number(s.women) || 0)) }))
   );
   data.consent = body.consent === true ? "1" : "";
+  // consent checkboxes: Terms + Privacy required; the record is saved with the submission
+  const consent = consentData(parseConsents(body.consents), "sponsors", isLocale(body.lang) ? body.lang : "en");
+  if (consent.missing.length) {
+    return NextResponse.json({ error: "invalid", fields: Object.fromEntries(consent.missing.map((k) => [k, "required"])) }, { status: 400 });
+  }
+  Object.assign(data, consent.data);
 
   try {
     const res = await fetch(`${base}/api/webform/${WEBFORM}?_format=json`, {

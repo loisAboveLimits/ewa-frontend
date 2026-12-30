@@ -5,6 +5,8 @@ import Link from "@/components/i18n/Link";
 import { useI18n } from "@/components/i18n/I18nProvider";
 import { fmt } from "@/lib/i18n/config";
 import { pagePaths } from "@/lib/pages";
+import ConsentFields from "@/components/consent/ConsentFields";
+import { consentCopy, consentErrors, noConsents, type ConsentErrors, type ConsentKey, type Consents } from "@/lib/consent";
 
 type Field = "email" | "mobile" | "password" | "passwordConfirm";
 type Errors = Partial<Record<Field | "form", string>>;
@@ -34,6 +36,12 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
   const [errors, setErrors] = useState<Errors>({});
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<null | "pending" | "ready">(null);
+  const [consents, setConsents] = useState<Consents>(noConsents);
+  const [consentErrs, setConsentErrs] = useState<ConsentErrors>({});
+  const setConsent = (key: ConsentKey, checked: boolean) => {
+    setConsents((p) => ({ ...p, [key]: checked }));
+    if (key !== "marketing") setConsentErrs((p) => ({ ...p, [key]: undefined }));
+  };
 
   const check = (v = values): Errors => {
     const e: Errors = {};
@@ -63,10 +71,13 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
     e.preventDefault();
     const found = check();
     setErrors(found);
+    const missing = consentErrors(consents, consentCopy[locale].required);
+    setConsentErrs(missing);
     if (Object.keys(found).length) {
       document.getElementById(`su-${Object.keys(found)[0]}`)?.focus();
       return;
     }
+    if (Object.keys(missing).length) return;
     setBusy(true);
     try {
       const res = await fetch("/api/auth/signup", {
@@ -78,6 +89,7 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
           password: values.password,
           passwordConfirm: values.passwordConfirm,
           program: program?.slug ?? "",
+          consents,
           lang: locale,
         }),
       });
@@ -88,6 +100,10 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
       }
       const f = (result.fields ?? {}) as Record<string, string>;
       if (res.status === 400 && Object.keys(f).length) {
+        setConsentErrs({
+          terms: f.consent_terms ? consentCopy[locale].required : undefined,
+          privacy: f.consent_privacy ? consentCopy[locale].required : undefined,
+        });
         setErrors({
           email: f.email ? c.errEmail : undefined,
           mobile: f.mobile ? c.errMobile : undefined,
@@ -190,18 +206,18 @@ export default function SignupForm({ program }: { program?: { slug: string; titl
         hide={c.hidePassword}
       />
 
+      {/* consent checkboxes (Terms and Privacy required, marketing optional) */}
+      <ConsentFields variant="card" className="su-consent" value={consents} onChange={setConsent} errors={consentErrs} />
+
       {errors.form && <p className="su-error su-form-error" role="alert">{errors.form}</p>}
 
       <button type="submit" className="su-submit" disabled={busy} aria-busy={busy || undefined}>
         {busy ? c.submitting : program ? c.submitApply : c.submit}
       </button>
 
-      <p className="su-terms">
-        {c.termsBefore} <Link href={pagePaths.terms}>{c.termsLink}</Link> {c.and}{" "}
-        <Link href={pagePaths.privacy}>{c.privacyLink}</Link>.{program && <> {c.termsAfterApply}</>}
-      </p>
+      {program && <p className="su-terms su-terms--note">{c.termsAfterApply}</p>}
 
-      <p className="su-login">
+      <p className="su-login su-login--ruled">
         {c.haveAccount} <Link href={pagePaths.login}>{c.logIn}</Link>
       </p>
     </form>

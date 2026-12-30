@@ -1,10 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isLocale } from "@/lib/i18n/config";
+import { consentData, parseConsents } from "@/lib/consent";
 
 const MIN_PASSWORD = 8;
 
 /**
- * POST /api/auth/signup  { email, mobile, password, passwordConfirm, program?, lang }
+ * POST /api/auth/signup  { email, mobile, password, passwordConfirm, program?, consents, lang }
+ *   consents: { terms, privacy, marketing } — Terms and Privacy must be ticked; saved on the account
  * "Create your Account" page → creates the Drupal account (ewa_content_api: POST /api/auth/signup).
  *   201 { status: "active" }    the trainee logs in next, then completes the registration
  *   201 { status: "pending" }   waiting for an administrator to approve it
@@ -28,6 +30,8 @@ export async function POST(request: NextRequest) {
   const fields: Record<string, string> = {};
   if (password.length < MIN_PASSWORD) fields.password = "invalid";
   if (password !== String(data.passwordConfirm ?? "")) fields.passwordConfirm = "mismatch";
+  const consent = consentData(parseConsents(data.consents), "registration", lang);
+  for (const key of consent.missing) fields[key] = "required";
   if (Object.keys(fields).length) return NextResponse.json({ error: "invalid", fields }, { status: 400 });
 
   let res: Response;
@@ -39,7 +43,15 @@ export async function POST(request: NextRequest) {
         Accept: "application/json",
         "X-Forwarded-For": request.headers.get("x-forwarded-for") ?? "",
       },
-      body: JSON.stringify({ email, mobile, password, program, lang }),
+      body: JSON.stringify({
+        email,
+        mobile,
+        password,
+        program,
+        lang,
+        // kept on the Drupal account (user data "ewa_content_api" / "consent")
+        consent: { marketing: consent.data.consent_marketing === "1", record: consent.data.consent_record },
+      }),
       cache: "no-store",
     });
   } catch (error) {
