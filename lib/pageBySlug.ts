@@ -38,7 +38,10 @@ export async function getPageBySlug(slug: string, locale: Locale): Promise<SlugP
     return {
       ...page,
       banner: page.banner ? absoluteUrl(page.banner) : "",
-      content: normalizeContentHtml(page.content),
+      // tables get a wrapper that scrolls sideways on phones (styles: .policy-table in app/custom.css)
+      content: normalizeContentHtml(page.content)
+        .replace(/<table\b/gi, '<div class="policy-table"><table')
+        .replace(/<\/table>/gi, "</table></div>"),
     };
   } catch (error) {
     console.error(`Drupal page "${slug}" could not be loaded`, error);

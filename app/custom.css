@@ -2771,7 +2771,8 @@ footer .footer-app strong { font-size: .8rem !important; font-weight: 700; lette
 .policy-html a:hover { color: #0D7779; }
 
 /* tables in legal pages from Drupal (e.g. the Cookie Notice cookie list): scroll sideways on phones */
-.policy-html table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .95em; background: #fff; border-radius: 14px; }
+.policy-html .policy-table { max-width: 100%; overflow-x: auto; border-radius: 14px; background: #fff; }
+.policy-html table { width: 100%; border-collapse: collapse; font-size: .95em; }
 .policy-html th, .policy-html td { padding: .6rem .8rem; border: 1px solid #A9D9D7; text-align: start; vertical-align: top; min-width: 7.5rem; }
 .policy-html th { background: #14989A; color: #fff; font-weight: 600; white-space: nowrap; }
 .policy-html td[dir="ltr"] { text-align: end; }
