@@ -29,9 +29,10 @@ export default function FacilitySection({ id, title, images, children, imageSide
 
         {/* text */}
         <div className={`min-w-0 lg:col-span-5 lg:pt-2 ${imageRight ? "lg:order-1" : "lg:order-2"}`}>
+          {/* always on the text's starting side: left in English, right in Arabic */}
           <h2
             id={`${id}-title`}
-            className={"text-[28px] md:text-[35px] fnt-green font-bold " + (imageRight ? "lg:text-end" : "")}
+            className="text-[28px] md:text-[35px] fnt-green font-bold text-start"
           >
             {title}
           </h2>
