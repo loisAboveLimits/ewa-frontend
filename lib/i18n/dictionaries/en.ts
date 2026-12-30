@@ -96,6 +96,7 @@ export const en = {
         links: {
           rules: "Rules and Regulations",
           privacy: "Privacy Policy",
+    cookies: "Cookie Notice",
           terms: "Terms & Conditions",
           accessibility: "Accessibility",
           faq: "FAQ's",
@@ -127,6 +128,7 @@ export const en = {
     graduate: { title: "Graduate Projects", desc: "Explore the moments, milestones and those behind them." },
     gallery: { title: "Gallery", desc: "Explore the moments, milestones and those behind them." },
     privacy: { title: "Privacy Policy", desc: "How We Protect Your Personal Data" },
+    cookies: { title: "Cookie Notice", desc: "How We Use Cookies" },
     terms: { title: "Terms & Conditions", desc: "Using the EWA Website" },
     accessibility: { title: "Accessibility", desc: "A Website for Everyone" },
     faq: { title: "FAQs", desc: "Answers to Your Most Common Questions" },

@@ -5,6 +5,15 @@ import PolicyDocument from "@/components/policy/PolicyDocument";
 import { getI18n, pageMetadata } from "@/lib/i18n/server";
 import { getPrivacyPolicy } from "@/lib/privacy";
 import { pagePaths } from "@/lib/pages";
+import { redirect } from "next/navigation";
+import { localizeHref } from "@/lib/i18n/config";
+
+/**
+ * HIDDEN: this built-in Privacy Policy is replaced by the PDPL Privacy Policy from Drupal at
+ * /privacy (app/[lang]/privacy/page.tsx). The page is kept, not deleted: visits are sent to
+ * /privacy. Set to false to show it again.
+ */
+const HIDDEN = true;
 
 export const generateMetadata = () => pageMetadata("privacy");
 
@@ -17,6 +26,7 @@ const PRIVACY_NID: number | null = null;
 
 export default async function PrivacyPolicyPage() {
   const { locale, t } = await getI18n();
+  if (HIDDEN) redirect(localizeHref(pagePaths.privacy, locale));
   const policy = getPrivacyPolicy(locale);
   // the "Contact us" section links to the Contact page
   const withLinks = {

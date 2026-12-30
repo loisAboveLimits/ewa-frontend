@@ -39,8 +39,9 @@ const hrefs = {
   },
   support: {
     rules: "/rules-regulations",
-    privacy: "/privacy-policy",
-    terms: "/terms-conditions",
+    // Privacy Policy: hidden from the footer (the page /privacy is still online); Cookie Notice in its place
+    cookies: "/cookie-notice",
+    // Terms & Conditions: hidden from the footer (the page /terms-conditions is still online)
     accessibility: "/accessibility",
     faq: "/faq",
     contact: "/contact",

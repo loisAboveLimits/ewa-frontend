@@ -8,6 +8,8 @@ export type PolicySection = {
   list?: string[];
   /** adds a link after the last paragraph (e.g. to the Contact Us page) */
   link?: { href: string; label: string };
+  /** the section body as HTML (pages from Drupal); shown after paragraphs / list */
+  html?: string;
 };
 
 export type PolicyText = {
@@ -16,6 +18,8 @@ export type PolicyText = {
   updated: string;
   tocTitle: string;
   intro: string[];
+  /** intro as HTML (pages from Drupal) */
+  introHtml?: string;
   sections: PolicySection[];
 };
 
@@ -53,10 +57,11 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
               {policy.updatedLabel}: <time dateTime={policy.updated}>{formatDate(policy.updated, locale)}</time>
             </p>
 
-            <div className="mt-5 space-y-4 text-base md:text-lg leading-relaxed text-[#1E1E1E]">
+            <div className="mt-5 space-y-4 text-base md:text-lg leading-relaxed text-[#1E1E1E] empty:hidden">
               {policy.intro.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
+              {policy.introHtml && <div className="policy-html" dangerouslySetInnerHTML={{ __html: policy.introHtml }} />}
             </div>
 
             {policy.sections.map((s) => (
@@ -83,6 +88,7 @@ export default function PolicyDocument({ id, policy, locale }: { id: string; pol
                       ))}
                     </ul>
                   )}
+                  {s.html && <div className="policy-html" dangerouslySetInnerHTML={{ __html: s.html }} />}
                 </div>
               </section>
             ))}

@@ -24,7 +24,11 @@ function queryAndHash(url?: string): string {
  * Menu links whose target moved on this site. The "Sponsors" items in Drupal's menus point to the
  * logo section of the About page; sponsors now go to the Company Needs form (/sponsors).
  */
-const MENU_REDIRECTS: Record<string, string> = { "/about#sponsors": "/sponsors" };
+const MENU_REDIRECTS: Record<string, string> = {
+  "/about#sponsors": "/sponsors",
+  // the old Privacy Policy page is hidden; the PDPL Privacy Policy is at /privacy
+  "/privacy-policy": "/privacy",
+};
 
 /** One link, ready for the localized <Link>. */
 export type NavItem = {

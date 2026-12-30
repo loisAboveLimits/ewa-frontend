@@ -22,8 +22,9 @@ export const pagePaths = {
   stories: "/media-center/success-stories",
   graduate: "/media-center/graduate-projects",
   gallery: "/media-center/gallery",
-  privacy: "/privacy-policy",
+  privacy: "/privacy", // Privacy Policy (PDPL) from Drupal; the old /privacy-policy page is hidden (redirects here)
   terms: "/terms-conditions",
+  cookies: "/cookie-notice", // Cookie Notice from Drupal (in the footer where the Privacy Policy was)
   accessibility: "/accessibility",
   faq: "/faq",
   dashboard: "/portals/dashboard",
