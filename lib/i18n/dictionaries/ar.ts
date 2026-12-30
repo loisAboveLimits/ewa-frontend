@@ -335,6 +335,8 @@ export const ar: Dictionary = {
       sponsorshipOptions: ["الخيار 1", "الخيار 2", "الخيار 3"],
       firstName: "الاسم الأول",
       lastName: "اسم العائلة",
+      fullName: "الاسم الكامل",
+      subject: "الموضوع",
       email: "البريد الإلكتروني",
       phone: "رقم الجوال",
       phoneAlt: "الهاتف / الجوال",

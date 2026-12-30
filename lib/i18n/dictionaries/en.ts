@@ -339,6 +339,8 @@ export const en = {
       sponsorshipOptions: ["Option 1", "Option 2", "Option 3"],
       firstName: "First Name",
       lastName: "Last Name",
+      fullName: "Full Name",
+      subject: "Subject",
       email: "E-Mail",
       phone: "Phone Number",
       phoneAlt: "Telephone / Mobile",

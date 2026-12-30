@@ -13,10 +13,10 @@ import { consentCopy, consentErrors, noConsents, type ConsentErrors, type Consen
  * has been sent, the form shows the "thank you" pop-up (components/ui/ThankYouDialog.tsx).
  */
 
-export type ContactValues = { fname: string; lname: string; email: string; phone: string; message: string };
+export type ContactValues = { name: string; email: string; phone: string; subject: string; message: string };
 type Field = keyof ContactValues;
 
-const empty: ContactValues = { fname: "", lname: "", email: "", phone: "", message: "" };
+const empty: ContactValues = { name: "", email: "", phone: "", subject: "", message: "" };
 
 const copy: Localized<{ sending: string; sent: string; invalid: string; closed: string; tooMany: string; unavailable: string }> = {
   en: {

@@ -29,13 +29,13 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-4">
 
-        {/* Row 1: First Name | E-Mail */}
+        {/* Row 1: Full Name | E-Mail */}
         <div>
-          <label className="sr-only" htmlFor="cf-fname">{f.firstName}</label>
-          <input id="cf-fname" type="text" name="fname" value={formData.fname} onChange={handleChange}
-            placeholder={f.firstName} autoComplete="given-name" className={styles.field} required
-            {...invalid("fname")} />
-          {err("fname")}
+          <label className="sr-only" htmlFor="cf-name">{f.fullName}</label>
+          <input id="cf-name" type="text" name="name" value={formData.name} onChange={handleChange}
+            placeholder={f.fullName} autoComplete="name" maxLength={255} className={styles.field} required
+            {...invalid("name")} />
+          {err("name")}
         </div>
 
         <div>
@@ -46,21 +46,21 @@ export default function ContactForm() {
           {err("email")}
         </div>
 
-        {/* Row 2: Last Name | Phone Number */}
-        <div>
-          <label className="sr-only" htmlFor="cf-lname">{f.lastName}</label>
-          <input id="cf-lname" type="text" name="lname" value={formData.lname} onChange={handleChange}
-            placeholder={f.lastName} autoComplete="family-name" className={styles.field} required
-            {...invalid("lname")} />
-          {err("lname")}
-        </div>
-
+        {/* Row 2: Phone Number | Subject */}
         <div>
           <label className="sr-only" htmlFor="cf-phone">{f.phone}</label>
           <input id="cf-phone" type="tel" name="phone" value={formData.phone} onChange={handleChange}
             placeholder={f.phone} autoComplete="tel" className={styles.field} required
             {...invalid("phone")} />
           {err("phone")}
+        </div>
+
+        <div>
+          <label className="sr-only" htmlFor="cf-subject">{f.subject}</label>
+          <input id="cf-subject" type="text" name="subject" value={formData.subject} onChange={handleChange}
+            placeholder={f.subject} maxLength={255} className={styles.field} required
+            {...invalid("subject")} />
+          {err("subject")}
         </div>
 
         {/* Comments */}

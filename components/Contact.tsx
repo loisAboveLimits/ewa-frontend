@@ -30,38 +30,22 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-        {/* First Name */}
+        {/* Full Name */}
         <div>
           <input
             type="text"
-            name="fname"
-            {...invalid("fname")}
-            value={formData.fname}
+            name="name"
+            {...invalid("name")}
+            value={formData.name}
             onChange={handleChange}
-            placeholder={f.firstName}
-            aria-label={f.firstName}
-            autoComplete="given-name"
+            placeholder={f.fullName}
+            aria-label={f.fullName}
+            autoComplete="name"
+            maxLength={255}
             className="w-full px-4 py-3 border  rounded-lg"
             required
           />
-          {err("fname")}
-        </div>
-
-        {/* Last Name */}
-        <div>
-          <input
-            type="text"
-            name="lname"
-            {...invalid("lname")}
-            value={formData.lname}
-            onChange={handleChange}
-            placeholder={f.lastName}
-            aria-label={f.lastName}
-            autoComplete="family-name"
-            className="w-full px-4 py-3 border  rounded-lg"
-            required
-          />
-          {err("lname")}
+          {err("name")}
         </div>
 
         {/* Email */}
@@ -96,6 +80,23 @@ export default function ContactForm() {
             required
           />
           {err("phone")}
+        </div>
+
+        {/* Subject */}
+        <div>
+          <input
+            type="text"
+            name="subject"
+            {...invalid("subject")}
+            value={formData.subject}
+            onChange={handleChange}
+            placeholder={f.subject}
+            aria-label={f.subject}
+            maxLength={255}
+            className="w-full px-4 py-3 border  rounded-lg"
+            required
+          />
+          {err("subject")}
         </div>
 
         {/* Message */}

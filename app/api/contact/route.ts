@@ -6,7 +6,7 @@ import { consentData, parseConsents } from "@/lib/consent";
  * Contact forms → Drupal webform "ewa_contact_us" (ewa_content_api: /api/webform/{id}).
  *
  * GET  /api/contact?lang=ar  → { options } (the webform's select options; the forms no longer use them)
- * POST /api/contact          { fname, lname, email, phone, message, consents, lang, page, website }
+ * POST /api/contact          { name, email, phone, subject, message, consents, lang, page, website }
  *   consents: { terms, privacy, marketing } — Terms and Privacy must be ticked (400 fields.consent_*)
  * The Sponsorship select was removed: sponsors use the Company Needs form at /sponsors.
  *   201 { ok } · 400 { error: "invalid", fields } · 403 closed · 429 too_many · 503 unavailable
@@ -15,10 +15,10 @@ const WEBFORM = "ewa_contact_us";
 
 /** form field name on the site → webform element key in Drupal */
 const FIELDS = {
-  fname: "first_name",
-  lname: "last_name",
+  name: "full_name",
   email: "email",
   phone: "telephone_mobile",
+  subject: "subject",
   message: "comments",
 } as const;
 type FieldName = keyof typeof FIELDS;
