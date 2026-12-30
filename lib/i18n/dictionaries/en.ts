@@ -191,6 +191,13 @@ export const en = {
       safeEthics: "Safe Ethics",
       professionalism: "Professionalism",
     },
+    /** Our Values fallback (when Drupal section node 30 is unreachable): name + description */
+    valuesList: [
+      { icon: "safe-ethics", name: "Safety", text: "Protecting every life we touch: our trainees, our people, our partners and the communities around us, so that everyone returns home safe, every day." },
+      { icon: "professionalism", name: "Performance", text: "Earning the trust of our sponsors and stakeholders by delivering excellence they can measure, and raising the standard every year." },
+      { icon: "collaboration", name: "People", text: "Unlocking the potential of every trainee and employee, and inspiring a generation to build the Kingdom’s energy and water future." },
+      { icon: "impact", name: "Impact", text: "Creating meaningful and lasting value for people, communities and the environment, by developing the workforce that powers the Kingdom and protects its water, safely and sustainably." },
+    ],
     teamTitle: "Our Team",
     chairmanA: "Chairman",
     chairmanB: "Message",

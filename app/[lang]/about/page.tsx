@@ -14,15 +14,6 @@ import ChairmanMessage from "@/components/about/ChairmanMessage";
 
 export const generateMetadata = () => pageMetadata("about");
 
-const values = [
-  { key: "excellence", icon: "excellence" },
-  { key: "integrity", icon: "integrity" },
-  { key: "collaboration", icon: "collaboration" },
-  { key: "impact", icon: "impact" },
-  { key: "safeEthics", icon: "safe-ethics" },
-  { key: "professionalism", icon: "professionalism" },
-] as const;
-
 export default async function About() {
   const { t } = await getI18n();
   const a = t.about;
@@ -130,11 +121,12 @@ export default async function About() {
 
                   <div className="spacer-40"></div>
 
-                  <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-                    {values.map((v) => (
-                      <div key={v.key} className="text-center">
+                  <div className="values-grid">
+                    {a.valuesList.map((v) => (
+                      <div key={v.icon} className="values-item">
                         <Image src={`/imgs/icons/${v.icon}.svg`} alt="" width={150} height={150} className="mx-auto h-auto w-24 md:w-auto"/>
-                        <p className="fnt-green font-bold">{a.values[v.key]}</p>
+                        <h3 className="values-name">{v.name}</h3>
+                        <p className="values-desc">{v.text}</p>
                       </div>
                     ))}
                   </div>
