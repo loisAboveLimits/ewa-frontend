@@ -60,6 +60,31 @@ export async function getBanner(page: PageKey, locale: Locale): Promise<BannerDa
 }
 
 /**
+ * The Gallery images (field_gallery) of the page's Drupal node, in order, as absolute URLs —
+ * ewa_content_api GET /api/page-gallery/{nid}/{lang}. [] when the page has none, isn't mapped,
+ * or Drupal can't be reached (the banner then stays a single image).
+ */
+export async function getBannerGallery(page: PageKey, locale: Locale): Promise<string[]> {
+  const nid = pageNids[page];
+  const base = process.env.DRUPAL_BASE_URL;
+  if (!nid || !base) return [];
+  try {
+    const res = await fetch(`${base}/api/page-gallery/${nid}/${locale}?_format=json`, {
+      next: { revalidate: 60, tags: [`page-gallery:${nid}`] },
+    });
+    if (!res.ok) return [];
+    const rows: unknown = await res.json();
+    if (!Array.isArray(rows)) return [];
+    return rows
+      .map((r: { image?: string }) => (typeof r?.image === "string" && r.image.trim() ? absoluteUrl(r.image.trim()) : ""))
+      .filter(Boolean);
+  } catch (error) {
+    console.error(`Drupal gallery of page "${page}" (node ${nid}) could not be loaded`, error);
+    return [];
+  }
+}
+
+/**
  * <title> and meta description of a page: main title and sub title as plain text.
  * Empty when the page isn't mapped, has no translation in this language, or Drupal is down —
  * the caller then keeps the dictionary text.

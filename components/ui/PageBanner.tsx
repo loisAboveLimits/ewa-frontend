@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { getBanner } from "@/lib/banners";
+import BannerFader from "@/components/ui/BannerFader";
+import { getBanner, getBannerGallery } from "@/lib/banners";
 import { getLocale } from "@/lib/i18n/server";
 import type { PageKey } from "@/lib/pages";
 
@@ -19,6 +20,11 @@ type Props = {
   actions?: ReactNode;
   /** Title lines in two colours: the last line orange, the lines above white (home page). */
   accentLastLine?: boolean;
+  /**
+   * With `page`: when the Drupal page's Gallery has images, the background becomes a fading
+   * slider (Banner image first, then the Gallery). Banner image only → a single still image.
+   */
+  gallerySlider?: boolean;
 };
 
 /**
@@ -27,9 +33,17 @@ type Props = {
  * Has a real height on every screen size (the old markup collapsed to 0px on phones
  * because the caption was absolutely positioned inside an `height: auto` section).
  */
-export default async function PageBanner({ page, align = "bottom", titleClassName = "", actions, accentLastLine, ...fallback }: Props) {
-  const drupal = page ? await getBanner(page, await getLocale()) : {};
+export default async function PageBanner({ page, align = "bottom", titleClassName = "", actions, accentLastLine, gallerySlider, ...fallback }: Props) {
+  const locale = await getLocale();
+  const [drupal, gallery] = await Promise.all([
+    page ? getBanner(page, locale) : Promise.resolve({} as Awaited<ReturnType<typeof getBanner>>),
+    page && gallerySlider ? getBannerGallery(page, locale) : Promise.resolve([] as string[]),
+  ]);
   const image = drupal.image || fallback.image;
+  // fading slider: the Banner image, then the Gallery images (no repeats) — only when the
+  // Gallery has images; a Banner image alone stays a single still image
+  const slides = gallery.length ? [...new Set([...(drupal.image ? [drupal.image] : []), ...gallery])] : [];
+  const fromDrupal = Boolean(drupal.image) || slides.length > 0;
   let title = drupal.title ?? fallback.title;
   // "Empowering Generation<br>Powering The Nation" → white first line, orange last line
   if (accentLastLine && drupal.titleHtml) {
@@ -63,10 +77,12 @@ export default async function PageBanner({ page, align = "bottom", titleClassNam
           mirrored in Arabic; only the built-in fallback pictures are (data-mirrored). */}
       <div
         aria-hidden
-        className={`banner-bg absolute inset-0 bg-cover bg-center ${drupal.image ? "" : "rtl:-scale-x-100"}`}
-        data-mirrored={drupal.image ? undefined : ""}
-        style={{ backgroundImage: `url('${image}')` }}
-      />
+        className={`banner-bg absolute inset-0 bg-cover bg-center ${fromDrupal ? "" : "rtl:-scale-x-100"}`}
+        data-mirrored={fromDrupal ? undefined : ""}
+        style={slides.length > 1 ? undefined : { backgroundImage: `url('${slides[0] ?? image}')` }}
+      >
+        {slides.length > 1 && <BannerFader images={slides} />}
+      </div>
       <div
         className={
           "banner-caption absolute inset-x-0 " +

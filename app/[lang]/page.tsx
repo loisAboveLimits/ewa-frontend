@@ -50,6 +50,7 @@ export default async function Home() {
         page="home"
         image="/imgs/banners/banner-home.png"
         align="center"
+        gallerySlider
         titleClassName="home-hero-title"
         accentLastLine
         title={<><span className="text-white">{t.home.bannerLine1}</span><br /><span className="fnt-orange">{t.home.bannerLine2}</span></>}
