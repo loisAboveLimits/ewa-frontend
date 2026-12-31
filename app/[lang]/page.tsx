@@ -15,15 +15,17 @@ import LogoTicker from "@/components/ui/LogoTicker";
 import ArrowLink from "@/components/ui/ArrowLink";
 import type { Metadata } from "next";
 import { getI18n } from "@/lib/i18n/server";
+import { SITE_TITLE } from "@/lib/i18n/config";
 import { getPageMeta } from "@/lib/banners";
 
 import DrupalSection from "@/components/drupal/DrupalSection";
 
-/* Home: the tab title is just "EWA" (absolute = no " | site name" suffix); description from the Drupal sub title */
+/* Home: the tab title is "Energy & Water Academy | أكاديمية الطاقة والمياه" in both languages
+   (absolute = no " | site name" suffix); description from the Drupal sub title */
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
   const { description } = await getPageMeta("home", locale);
-  return { title: { absolute: "EWA" }, ...(description && { description }) };
+  return { title: { absolute: SITE_TITLE }, ...(description && { description }) };
 }
 
 /* sections

@@ -14,6 +14,9 @@ export const isLocale = (value: unknown): value is Locale =>
 const envDefault = process.env.NEXT_PUBLIC_DEFAULT_LOCALE;
 export const defaultLocale: Locale = isLocale(envDefault) ? envDefault : "en";
 
+/** Browser tab title of the home page (and pages without their own title), in both languages. */
+export const SITE_TITLE = "Energy & Water Academy | أكاديمية الطاقة والمياه";
+
 /** Request header the proxy sets so Server Components know the language (read in lib/i18n/server.ts). */
 export const LOCALE_HEADER = "x-locale";
 

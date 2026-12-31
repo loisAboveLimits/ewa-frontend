@@ -15,7 +15,7 @@ import RevealOnScroll from "@/components/ui/RevealOnScroll";
 import LocoReveal from "@/components/ui/LocoReveal";
 import CookieBanner from "@/components/CookieBanner";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
-import { dirOf } from "@/lib/i18n/config";
+import { dirOf, SITE_TITLE } from "@/lib/i18n/config";
 import { getI18n } from "@/lib/i18n/server";
 import { getNavMenu, MENUS } from "@/lib/menus";
 
@@ -55,7 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return {
     title: {
-      default: t.meta.siteName,
+      default: SITE_TITLE,
       template: t.meta.titleTemplate,
     },
   };

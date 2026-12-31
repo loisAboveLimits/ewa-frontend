@@ -4,7 +4,8 @@
 export const en = {
   meta: {
     siteName: "EWA",
-    titleTemplate: "EWA | %s",
+    // other pages: "Contact EWA | Energy & Water Academy" (the home page has its own title)
+    titleTemplate: "%s | Energy & Water Academy",
   },
 
   common: {
