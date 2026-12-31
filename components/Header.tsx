@@ -113,7 +113,7 @@ export default function Header({ menu = [] }: { menu?: NavItem[] }) {
   const dashboardHref = isAdmin ? ADMIN_PATH : DASHBOARD_PATH;
   const accountHref = userName ? dashboardHref : "/login";
   const accountLabel = userName ? `${t.header.hello} ${userName}` : `${t.header.welcome} ${t.header.signIn}`;
-  const accountLink = (
+  const accountLink = SHOW_ACCOUNT_ICON && (
     <Link
       href={accountHref}
       className="nav-icon"
@@ -501,6 +501,12 @@ function pastBanner(): boolean {
   const navBottom = Math.max(0, ...Array.from(bars, (b) => b.getBoundingClientRect().bottom));
   return banner.getBoundingClientRect().bottom <= navBottom + 8;
 }
+
+/**
+ * The account (login) icon in the bar, desktop and mobile. Hidden for now: set to true to show it
+ * again (Sign in, or the dashboard when signed in). The /login page itself still works.
+ */
+const SHOW_ACCOUNT_ICON = false;
 
 const isActiveLogin = (pathname: string) => pathname === "/login" || pathname.startsWith("/login/");
 

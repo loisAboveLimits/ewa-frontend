@@ -79,7 +79,9 @@ export function ProgramCard({ program }: { program: Program }) {
           alt=""
           width={14}
           height={26}
-          className="absolute bottom-3 end-3 h-[26px] w-auto"
+          // flipped horizontally in both languages: mirrored in English, as drawn in Arabic
+          // (no-flip: left out of the automatic Arabic mirroring in rtl.css)
+          className="no-flip absolute bottom-3 end-3 h-[26px] w-auto -scale-x-100 rtl:scale-x-100"
         />
       </div>
     </Link>

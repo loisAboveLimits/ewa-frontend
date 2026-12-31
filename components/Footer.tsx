@@ -65,6 +65,9 @@ function fallbackColumns(f: Awaited<ReturnType<typeof getI18n>>["t"]["footer"]):
   });
 }
 
+/** App Store / Play Store buttons in the footer: hidden for now — set to true to show them again. */
+const SHOW_APP_BUTTONS = false;
+
 /** The EWA app's store pages — replace "#" with the real links when the app is published. */
 const APP_LINKS = {
   appStore: "#",
@@ -211,7 +214,9 @@ export default async function Footer() {
 
              />
 
-            {/* Mobile app store buttons (set the links in APP_LINKS above) */}
+            {/* Mobile app store buttons (set the links in APP_LINKS above; hidden while
+                SHOW_APP_BUTTONS is false) */}
+            {SHOW_APP_BUTTONS && (<>
             {/* colours for the Play icon (used by .fa-google-play in app/custom.css) */}
             <svg width="0" height="0" aria-hidden="true" className="absolute">
               <defs>
@@ -233,6 +238,7 @@ export default async function Footer() {
                 <span><small>{apps.playStoreTop}</small><strong>Play Store</strong></span>
               </a>
             </div>
+            </>)}
           </div>
           </div>
 
