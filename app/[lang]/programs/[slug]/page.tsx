@@ -86,6 +86,14 @@ type ProgramView = {
   modules: Module[];
 };
 
+/** A field value, or "" when it is empty (only spaces / tags, or a "—" placeholder). */
+const clean = (value?: string | null) => {
+  const text = (value ?? "").replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+  return text === "" || text === "—" || text === "-" ? "" : (value ?? "").trim();
+};
+/** Drupal HTML that has no visible text (e.g. "<p></p>" or "<p>&nbsp;</p>") counts as empty. */
+const hasText = (html?: string) => Boolean(html && clean(html));
+
 /** Cached per request, so the metadata and the page share one Drupal call. */
 const loadProgram = cache(async (slug: string) => {
   const { locale, t } = await getI18n();
@@ -108,12 +116,13 @@ const loadProgram = cache(async (slug: string) => {
     subtitle,
     html: live.content,
     description: live.summary,
-    duration: live.terms.duration?.name ?? "—",
-    type: live.terms.program_type?.name ?? "—",
-    eligibility: live.terms.eligibility?.name ?? "—",
-    nextIntake: live.nextIntake ?? "—",
-    credits: live.credits ?? "—",
-    location: live.location ?? "—",
+    // empty fields stay "" and are hidden on the page
+    duration: clean(live.terms.duration?.name),
+    type: clean(live.terms.program_type?.name),
+    eligibility: clean(live.terms.eligibility?.name),
+    nextIntake: clean(live.nextIntake),
+    credits: clean(live.credits),
+    location: clean(live.location),
     mapLink: live.mapLink,
     image: live.image,
     // Create your Account page with this program's details ("You are applying to…")
@@ -206,6 +215,28 @@ export default async function ProgramDetail({ params }: PageProps) {
   const program: ProgramView = await loadProgram(slug);
   const modules = program.modules;
 
+  // empty fields are hidden; a box whose fields are all empty is hidden, and its neighbour
+  // then takes the full width
+  const infoRows = [
+    { key: "duration", icon: <ClockIcon />, label: d.duration, value: program.duration },
+    { key: "type", icon: <CalendarIcon />, label: d.type, value: program.type },
+    { key: "eligibility", icon: <CertificateIcon />, label: d.eligibility, value: program.eligibility },
+  ].filter((r) => r.value);
+  const details = [
+    { key: "nextIntake", label: d.nextIntake, value: program.nextIntake },
+    { key: "credits", label: d.credits, value: program.credits },
+  ].filter((r) => r.value);
+  const showLocation = Boolean(program.location || program.mapLink);
+  const showImage = Boolean(program.image);
+  const showCard = infoRows.length > 0;
+  const descriptionHtml = hasText(program.html) ? program.html : "";
+  const descriptionText = descriptionHtml ? "" : (program.description ?? "").trim();
+  const showDescription = Boolean(descriptionHtml || descriptionText);
+  const showDetails = details.length > 0 || showLocation;
+  const showModules = modules.length > 0;
+  /** lg width of a box: 8 / 4 next to its neighbour, the full 12 when the neighbour is hidden */
+  const span = (wide: boolean, neighbour: boolean) => (!neighbour ? "lg:col-span-12" : wide ? "lg:col-span-8" : "lg:col-span-4");
+
   return (
     <div className="w-full wrapper bg-white">
 
@@ -233,7 +264,8 @@ export default async function ProgramDetail({ params }: PageProps) {
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-12">
 
             {/* Image */}
-            <div className="lg:col-span-8">
+            {showImage && (
+            <div className={span(true, showCard)}>
               <div className="relative aspect-[16/9] md:aspect-[16/7] w-full overflow-hidden rounded-ss-[60px] rounded-ee-[60px] md:rounded-ss-[90px] md:rounded-ee-[90px]">
                 <Image
                   src={program.image}
@@ -247,39 +279,49 @@ export default async function ProgramDetail({ params }: PageProps) {
                 />
               </div>
             </div>
+            )}
 
             {/* Info card */}
-            <aside className="lg:col-span-4">
+            {showCard && (
+            <aside className={span(false, showImage)}>
               <div className="h-full rounded-se-[60px] rounded-es-[60px] border-2 border-[#14989A] border-b-[#F07B52] border-s-[#F07B52] bg-[#C8ECEA] px-6 py-8 md:rounded-se-[90px] md:rounded-es-[90px] md:px-12 md:py-10">
-                <div className="flex flex-col justify-center gap-6 h-full">
-                  <InfoRow icon={<ClockIcon />} label={d.duration} value={program.duration} />
-                  <InfoRow icon={<CalendarIcon />} label={d.type} value={program.type} />
-                  <InfoRow icon={<CertificateIcon />} label={d.eligibility} value={program.eligibility} />
+                <div className={`flex gap-6 h-full ${showImage ? "flex-col justify-center" : "flex-col sm:flex-row sm:flex-wrap sm:justify-between"}`}>
+                  {infoRows.map((r) => (
+                    <InfoRow key={r.key} icon={r.icon} label={r.label} value={r.value} />
+                  ))}
                 </div>
               </div>
             </aside>
+            )}
 
             {/* Description */}
-            <div className="lg:col-span-8">
-              {program.html ? (
+            {showDescription && (
+            <div className={span(true, showDetails)}>
+              {descriptionHtml ? (
                 // Drupal "Content" field: intro, "What you will learn" list, career paths
                 <div
                   className="program-content text-base md:text-lg font-semibold leading-relaxed text-[#0D7779]"
-                  dangerouslySetInnerHTML={{ __html: program.html }}
+                  dangerouslySetInnerHTML={{ __html: descriptionHtml }}
                 />
               ) : (
                 <p className="text-base md:text-lg font-semibold leading-relaxed text-[#0D7779]">
-                  {program.description}
+                  {descriptionText}
                 </p>
               )}
             </div>
+            )}
 
             {/* Details + CTA */}
-            <div className="lg:col-span-4 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:flex lg:flex-col lg:px-16">
-              <DetailItem label={d.nextIntake} value={program.nextIntake} />
-              <DetailItem label={d.credits} value={program.credits} />
+            {showDetails && (
+            <div className={`${span(false, showDescription)} grid grid-cols-2 gap-6 sm:grid-cols-3 ${showDescription ? "lg:flex lg:flex-col lg:px-16" : ""}`}>
+              {details.map((r) => (
+                <DetailItem key={r.key} label={r.label} value={r.value} />
+              ))}
+              {showLocation && (
               <div>
-                <DetailItem label={d.location} value={program.location} />
+                {program.location ? <DetailItem label={d.location} value={program.location} /> : (
+                  <h3 className="text-xl md:text-2xl font-semibold text-[#0D7779] leading-tight">{d.location}</h3>
+                )}
                 {program.mapLink && (
                   <a
                     href={program.mapLink.url}
@@ -296,16 +338,20 @@ export default async function ProgramDetail({ params }: PageProps) {
                   </a>
                 )}
               </div>
+              )}
             </div>
+            )}
           </div>
 
-          {/* Modules heading + Apply */}
+          {/* Modules heading + Apply (the heading and list are hidden when there are no modules) */}
           <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-x-10">
+            {showModules && (
             <div className="order-2 lg:order-1 lg:col-span-8 flex items-center gap-4">
               <ModulesMark />
               <h2 className="text-2xl md:text-4xl font-semibold text-[#0D7779]">{d.modules}</h2>
             </div>
-            <div className="order-1 lg:order-2 lg:col-span-4 lg:self-start">
+            )}
+            <div className={`order-1 lg:order-2 lg:col-span-4 lg:self-start ${showModules ? "" : "lg:col-start-9"}`}>
               {/* visitors: Create your Account · signed in: applied straight away (Under Review) */}
               <ProgramApplyButton
                 program={slug}
@@ -317,9 +363,11 @@ export default async function ProgramDetail({ params }: PageProps) {
           </div>
 
           {/* Accordion */}
+          {showModules && (
           <div className="mt-8">
             <ProgramModules modules={modules} creditsLabel={d.creditsSuffix} />
           </div>
+          )}
 
         </div>
 

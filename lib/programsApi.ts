@@ -210,7 +210,8 @@ export async function getProgram(slug: string, locale: Locale): Promise<ProgramD
       id: String(p.nid),
       title: p.title,
       summary: p.summary,
-      image: p.image?.image ? absoluteUrl(p.image.image) : p.gallery?.[0]?.image ? absoluteUrl(p.gallery[0].image) : FALLBACK_IMAGE,
+      // "" when the program has no Image and no Gallery: the program page then hides the photo
+      image: p.image?.image ? absoluteUrl(p.image.image) : p.gallery?.[0]?.image ? absoluteUrl(p.gallery[0].image) : "",
       terms: {
         program_type: p.program_type ?? null,
         duration: p.duration ?? null,
